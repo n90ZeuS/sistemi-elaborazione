@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autovalutazione — T12: Dizionari, set e mutabilità — Sistemi di Elaborazione</title>
+    <title>Autovalutazione — T12: Funzioni: fondamenti — Sistemi di Elaborazione</title>
     <style>
 :root {
     --accent: #2563eb;
@@ -204,196 +204,256 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T12_dizionari_set_mutabilita.html">Dispensa</a> &bull; <a href="../errori_comuni/T12_errori.html">Errori comuni</a></nav>
-<h1>Autovalutazione — T12: Dizionari, set e mutabilità</h1>
+<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T12_funzioni_fondamenti.html">Dispensa</a> &bull; <a href="../errori_comuni/T12_errori.html">Errori comuni</a></nav>
+<h1>Autovalutazione — T12: Funzioni: fondamenti</h1>
 
-<h1>Autovalutazione — T12: Dizionari e Insiemi</h1>
+<h1>Autovalutazione — T12: Funzioni — Scope, Return e Buone Pratiche</h1>
 <p>Metti alla prova la tua comprensione! Per ogni esercizio, prova a rispondere <strong>prima</strong> di guardare la soluzione.</p>
 <hr>
 <h2>Cosa stampa questo codice?</h2>
 <h3>Esercizio 1</h3>
-<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Alice&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Bob&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Carla&quot;</span>: <span class="mi">25</span>}
-<span class="nb">print</span>(voti.get(<span class="st">&quot;Diana&quot;</span>, <span class="st">&quot;non trovato&quot;</span>))
-<span class="nb">print</span>(voti.get(<span class="st">&quot;Alice&quot;</span>, <span class="mi">0</span>))</code></pre>
+<pre><code>x <span class="op">=</span> <span class="mi">10</span>
+
+<span class="kw">def</span> <span class="fn">modifica</span>():
+    x <span class="op">=</span> <span class="mi">20</span>
+    <span class="nb">print</span>(<span class="st">&quot;Dentro:&quot;</span>, x)
+
+modifica()
+<span class="nb">print</span>(<span class="st">&quot;Fuori:&quot;</span>, x)</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
 <p><strong>Output:</strong></p>
-<pre><code>non trovato
-<span class="mi">28</span></code></pre>
-<p><strong>Spiegazione:</strong> Il metodo <code>.get(chiave, valore_default)</code> restituisce il valore associato alla chiave se questa esiste nel dizionario, altrimenti restituisce il valore di default. <code>"Diana"</code> non esiste, quindi viene restituito <code>"non trovato"</code>. <code>"Alice"</code> esiste con valore <code>28</code>, quindi viene restituito <code>28</code> (il default <code>0</code> viene ignorato).</p>
+<pre><code>Dentro: <span class="mi">20</span>
+Fuori: <span class="mi">10</span></code></pre>
+<p><strong>Spiegazione:</strong> Quando assegniamo <code>x = 20</code> dentro la funzione, Python crea una variabile <strong>locale</strong> che esiste solo all'interno di <code>modifica()</code>. La variabile globale <code>x</code> rimane invariata a <code>10</code>. Questo e' il principio dello <strong>scope</strong>: le variabili definite dentro una funzione sono locali e non modificano quelle esterne con lo stesso nome.</p>
 <p></details></p>
 <hr>
 <h3>Esercizio 2</h3>
-<pre><code>A <span class="op">=</span> {<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>, <span class="mi">4</span>}
-B <span class="op">=</span> {<span class="mi">3</span>, <span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>}
-<span class="nb">print</span>(A <span class="op">|</span> B)
-<span class="nb">print</span>(A <span class="op">&amp;</span> B)
-<span class="nb">print</span>(A <span class="op">-</span> B)</code></pre>
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">valore</span>, lista<span class="op">=</span>[]):
+    lista.append(valore)
+    <span class="kw">return</span> lista
+
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
 <p><strong>Output:</strong></p>
-<pre><code>{<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>, <span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>}
-{<span class="mi">3</span>, <span class="mi">4</span>}
-{<span class="mi">1</span>, <span class="mi">2</span>}</code></pre>
-<p><strong>Spiegazione:</strong></p>
-<ul>
-<li><code>A | B</code> calcola l'<strong>unione</strong>: tutti gli elementi presenti in almeno uno dei due insiemi.</li>
-<li><code>A & B</code> calcola l'<strong>intersezione</strong>: solo gli elementi presenti in entrambi.</li>
-<li><code>A - B</code> calcola la <strong>differenza</strong>: gli elementi di <code>A</code> che non sono in <code>B</code>.</li>
-</ul>
+<pre><code>[<span class="mi">1</span>]
+[<span class="mi">1</span>, <span class="mi">2</span>]
+[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]</code></pre>
+<p><strong>Spiegazione:</strong> Questo e' uno dei tranelli piu' famosi di Python! Il valore di default <code>[]</code> viene creato <strong>una sola volta</strong>, quando la funzione viene definita, non ad ogni chiamata. Quindi tutte le chiamate senza argomento <code>lista</code> condividono la <strong>stessa lista</strong>. Gli elementi si accumulano tra una chiamata e l'altra. Questo e' il problema dei <strong>default mutabili</strong>.</p>
 <p></details></p>
 <hr>
 <h3>Esercizio 3</h3>
-<pre><code>d1 <span class="op">=</span> {<span class="st">&quot;x&quot;</span>: [<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]}
-d2 <span class="op">=</span> d1
-d2[<span class="st">&quot;x&quot;</span>].append(<span class="mi">4</span>)
-<span class="nb">print</span>(d1[<span class="st">&quot;x&quot;</span>])
-<span class="nb">print</span>(d1 <span class="kw">is</span> d2)</code></pre>
+<pre><code><span class="kw">def</span> <span class="fn">calcola_doppio</span>(<span class="fn">n</span>):
+    risultato <span class="op">=</span> n <span class="op">*</span> <span class="mi">2</span>
+
+valore <span class="op">=</span> calcola_doppio(<span class="mi">5</span>)
+<span class="nb">print</span>(valore)
+<span class="nb">print</span>(<span class="nb">type</span>(valore))</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
 <p><strong>Output:</strong></p>
-<pre><code>[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>, <span class="mi">4</span>]
-<span class="kw">True</span></code></pre>
-<p><strong>Spiegazione:</strong> L'assegnamento <code>d2 = d1</code> <strong>non</strong> crea una copia del dizionario: <code>d1</code> e <code>d2</code> sono due nomi che puntano allo <strong>stesso oggetto</strong> in memoria (aliasing). Modificare la lista tramite <code>d2["x"]</code> modifica lo stesso oggetto visibile anche tramite <code>d1["x"]</code>. L'operatore <code>is</code> conferma che si tratta dello stesso identico oggetto.</p>
+<pre><code><span class="kw">None</span>
+<span class="op">&lt;</span><span class="kw">class</span> <span class="st">&#x27;NoneType&#x27;</span><span class="op">&gt;</span></code></pre>
+<p><strong>Spiegazione:</strong> La funzione <code>calcola_doppio</code> calcola <code>n * 2</code> e lo assegna a <code>risultato</code>, ma <strong>non ha un'istruzione <code>return</code></strong>. In Python, una funzione senza <code>return</code> esplicito restituisce automaticamente <code>None</code>. Il fatto che il calcolo sia corretto non basta: bisogna restituire il valore con <code>return risultato</code>.</p>
 <p></details></p>
 <hr>
+<h2>Trova l'errore</h2>
 <h3>Esercizio 4</h3>
-<pre><code>parole <span class="op">=</span> <span class="st">&quot;ciao come ciao stai ciao&quot;</span>.split()
-contatore <span class="op">=</span> {}
-<span class="kw">for</span> p <span class="kw">in</span> parole:
-    contatore[p] <span class="op">=</span> contatore.get(p, <span class="mi">0</span>) <span class="op">+</span> <span class="mi">1</span>
+<pre><code><span class="kw">def</span> <span class="fn">registra_studente</span>(<span class="fn">nome</span>, corsi<span class="op">=</span>[]):
+    corsi.append(nome)
+    <span class="kw">return</span> corsi
+
+gruppo_a <span class="op">=</span> registra_studente(<span class="st">&quot;Statistica&quot;</span>)
+gruppo_b <span class="op">=</span> registra_studente(<span class="st">&quot;Informatica&quot;</span>)
+<span class="nb">print</span>(<span class="st">&quot;Gruppo A:&quot;</span>, gruppo_a)
+<span class="nb">print</span>(<span class="st">&quot;Gruppo B:&quot;</span>, gruppo_b)</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Errore:</strong> Entrambi i gruppi mostrano <code>['Statistica', 'Informatica']</code> invece di essere liste separate.</p>
+<p><strong>Problema:</strong> Il default mutabile <code>[]</code> viene condiviso tra tutte le chiamate. <code>gruppo_a</code> e <code>gruppo_b</code> puntano alla stessa lista.</p>
+<p><strong>Correzione:</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">registra_studente</span>(<span class="fn">nome</span>, corsi<span class="op">=</span><span class="kw">None</span>):
+    <span class="kw">if</span> corsi <span class="kw">is</span> <span class="kw">None</span>:
+        corsi <span class="op">=</span> []
+    corsi.append(nome)
+    <span class="kw">return</span> corsi
+
+gruppo_a <span class="op">=</span> registra_studente(<span class="st">&quot;Statistica&quot;</span>)
+gruppo_b <span class="op">=</span> registra_studente(<span class="st">&quot;Informatica&quot;</span>)
+<span class="nb">print</span>(<span class="st">&quot;Gruppo A:&quot;</span>, gruppo_a)  <span class="cm"># [&#x27;Statistica&#x27;]</span>
+<span class="nb">print</span>(<span class="st">&quot;Gruppo B:&quot;</span>, gruppo_b)  <span class="cm"># [&#x27;Informatica&#x27;]</span></code></pre>
+<p><strong>Lezione:</strong> Non usate mai oggetti mutabili (ad esempio liste) come valori di default. Usate <code>None</code> e create l'oggetto dentro la funzione.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 5</h3>
+<pre><code>x <span class="op">=</span> <span class="mi">100</span>
+
+<span class="kw">def</span> <span class="fn">mostra</span>():
+    <span class="nb">print</span>(x)
+    x <span class="op">=</span> <span class="mi">200</span>
+
+mostra()</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Errore:</strong> <code>UnboundLocalError: cannot access local variable 'x' where it is not associated with a value</code></p>
+<p><strong>Problema:</strong> Python analizza l'intera funzione <strong>prima</strong> di eseguirla. Vede che <code>x = 200</code> esiste, quindi considera <code>x</code> come variabile locale. Ma il <code>print(x)</code> avviene <strong>prima</strong> dell'assegnamento, quando <code>x</code> locale non ha ancora un valore. Questo si chiama <strong>shadowing</strong> della variabile globale.</p>
+<p><strong>Correzione (leggere solo la globale):</strong></p>
+<pre><code>x <span class="op">=</span> <span class="mi">100</span>
+
+<span class="kw">def</span> <span class="fn">mostra</span>():
+    <span class="nb">print</span>(x)  <span class="cm"># Legge la variabile globale</span>
+
+mostra()  <span class="cm"># Stampa: 100</span></code></pre>
+<p><strong>Lezione:</strong> Se una variabile viene assegnata in qualsiasi punto della funzione, Python la considera locale nell'intera funzione.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 6</h3>
+<pre><code><span class="kw">def</span> <span class="fn">media</span>(<span class="fn">numeri</span>):
+    <span class="st">&quot;&quot;&quot;Calcola la media di una lista di numeri.&quot;&quot;&quot;</span>
+    somma <span class="op">=</span> <span class="nb">sum</span>(numeri)
+    n <span class="op">=</span> <span class="nb">len</span>(numeri)
+    media <span class="op">=</span> somma <span class="op">/</span> n
+
+risultato <span class="op">=</span> media([<span class="mi">10</span>, <span class="mi">20</span>, <span class="mi">30</span>])
+<span class="nb">print</span>(<span class="st">f&quot;La media e&#x27;: {risultato}&quot;</span>)</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Output indesiderato:</strong></p>
+<pre><code>La media e<span class="st">&#x27;: None</span></code></pre>
+<p><strong>Problema:</strong> La funzione calcola correttamente la media ma <strong>dimentica il <code>return</code></strong>. Senza <code>return</code>, la funzione restituisce <code>None</code>.</p>
+<p><strong>Correzione:</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">media</span>(<span class="fn">numeri</span>):
+    <span class="st">&quot;&quot;&quot;Calcola la media di una lista di numeri.&quot;&quot;&quot;</span>
+    somma <span class="op">=</span> <span class="nb">sum</span>(numeri)
+    n <span class="op">=</span> <span class="nb">len</span>(numeri)
+    <span class="kw">return</span> somma <span class="op">/</span> n
+
+risultato <span class="op">=</span> media([<span class="mi">10</span>, <span class="mi">20</span>, <span class="mi">30</span>])
+<span class="nb">print</span>(<span class="st">f&quot;La media e&#x27;: {risultato}&quot;</span>)
+<span class="cm"># Output: La media e&#x27;: 20.0</span></code></pre>
+<p><strong>Lezione:</strong> Controllate sempre che le vostre funzioni abbiano un <code>return</code> esplicito se devono restituire un valore. Il <code>return</code> implicito (<code>None</code>) e' una fonte comune di bug.</p>
+<p></details></p>
+<hr>
+<h2>Completa il codice</h2>
+<h3>Esercizio 7</h3>
+<p>Completa la funzione con una docstring appropriata, gestione corretta dei default e un <code>return</code> esplicito.</p>
+<pre><code><span class="kw">def</span> <span class="fn">statistiche_base</span>(<span class="fn">dati</span>):
+    <span class="cm"># --- COMPLETA: aggiungi una docstring ---</span>
+
+    <span class="kw">if</span> <span class="kw">not</span> dati:
+        <span class="cm"># --- COMPLETA: cosa restituire se la lista e&#x27; vuota? ---</span>
+        <span class="kw">pass</span>
+
+    media <span class="op">=</span> <span class="nb">sum</span>(dati) <span class="op">/</span> <span class="nb">len</span>(dati)
+    minimo <span class="op">=</span> <span class="nb">min</span>(dati)
+    massimo <span class="op">=</span> <span class="nb">max</span>(dati)
+
+    <span class="cm"># --- COMPLETA: restituisci i tre valori come tupla ---</span>
+    <span class="kw">pass</span>
+
+<span class="cm"># Test</span>
+<span class="nb">print</span>(statistiche_base([<span class="mi">4</span>, <span class="mi">8</span>, <span class="mi">15</span>, <span class="mi">16</span>, <span class="mi">23</span>, <span class="mi">42</span>]))
+<span class="cm"># Output atteso: (18.0, 4, 42)</span>
+<span class="nb">print</span>(statistiche_base([]))
+<span class="cm"># Output atteso: None</span></code></pre>
+<p><details></p>
+<p><summary>Mostra la soluzione</summary></p>
+<pre><code><span class="kw">def</span> <span class="fn">statistiche_base</span>(<span class="fn">dati</span>):
+    <span class="st">&quot;&quot;&quot;Calcola media, minimo e massimo di una lista di numeri.
+
+    Args:
+        dati: lista di numeri.
+
+    Returns:
+        Tupla (media, minimo, massimo), oppure None se la lista
+        e&#x27; vuota.
+    &quot;&quot;&quot;</span>
+    <span class="kw">if</span> <span class="kw">not</span> dati:
+        <span class="kw">return</span> <span class="kw">None</span>
+
+    media <span class="op">=</span> <span class="nb">sum</span>(dati) <span class="op">/</span> <span class="nb">len</span>(dati)
+    minimo <span class="op">=</span> <span class="nb">min</span>(dati)
+    massimo <span class="op">=</span> <span class="nb">max</span>(dati)
+
+    <span class="kw">return</span> media, minimo, massimo
+
+<span class="nb">print</span>(statistiche_base([<span class="mi">4</span>, <span class="mi">8</span>, <span class="mi">15</span>, <span class="mi">16</span>, <span class="mi">23</span>, <span class="mi">42</span>]))
+<span class="cm"># Output: (18.0, 4, 42)</span>
+<span class="nb">print</span>(statistiche_base([]))
+<span class="cm"># Output: None</span></code></pre>
+<p><strong>Spiegazione:</strong> La docstring descrive cosa fa la funzione, i parametri e il valore restituito. Il <code>return None</code> nel caso di lista vuota e' esplicito per chiarezza. La tupla finale raccoglie i tre risultati.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 8</h3>
+<p>Completa la funzione evitando il problema del default mutabile.</p>
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">voto</span>, registro<span class="op">=</span>???):
+    <span class="st">&quot;&quot;&quot;Aggiunge un voto al registro.
+
+    Args:
+        voto: voto da aggiungere.
+        registro: lista dei voti (opzionale).
+
+    Returns:
+        La lista aggiornata.
+    &quot;&quot;&quot;</span>
+    <span class="cm"># --- COMPLETA: gestisci il default in modo sicuro ---</span>
+
+    registro.append(voto)
+    <span class="kw">return</span> registro
+
+<span class="cm"># Test</span>
+r1 <span class="op">=</span> aggiungi_voto(<span class="mi">28</span>)
+r2 <span class="op">=</span> aggiungi_voto(<span class="mi">30</span>)
+<span class="nb">print</span>(r1)  <span class="cm"># [28]</span>
+<span class="nb">print</span>(r2)  <span class="cm"># [30]  (NON deve contenere 28!)</span></code></pre>
+<p><details></p>
+<p><summary>Mostra la soluzione</summary></p>
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">voto</span>, registro<span class="op">=</span><span class="kw">None</span>):
+    <span class="st">&quot;&quot;&quot;Aggiunge un voto al registro.
+
+    Args:
+        voto: voto da aggiungere.
+        registro: lista dei voti (opzionale).
+
+    Returns:
+        La lista aggiornata.
+    &quot;&quot;&quot;</span>
+    <span class="kw">if</span> registro <span class="kw">is</span> <span class="kw">None</span>:
+        registro <span class="op">=</span> []
+
+    registro.append(voto)
+    <span class="kw">return</span> registro
+
+r1 <span class="op">=</span> aggiungi_voto(<span class="mi">28</span>)
+r2 <span class="op">=</span> aggiungi_voto(<span class="mi">30</span>)
+<span class="nb">print</span>(r1)  <span class="cm"># [28]</span>
+<span class="nb">print</span>(r2)  <span class="cm"># [30]</span></code></pre>
+<p><strong>Spiegazione:</strong> Usiamo <code>None</code> come valore di default e creiamo una nuova lista <code>[]</code> dentro la funzione ad ogni chiamata. In questo modo ogni chiamata senza argomento <code>registro</code> ottiene una lista indipendente. Il confronto <code>is None</code> e' preferibile a <code>== None</code> perche' e' piu' efficiente e idiomatico.</p>
+<p></details></p>
+<hr>
+<h2>Fuori programma</h2>
+<blockquote>
+<p>Queste voci non fanno parte del programma d'esame.</p>
+</blockquote>
+<h3>Esercizio 1</h3>
+<pre><code>contatore <span class="op">=</span> <span class="mi">0</span>
+
+<span class="kw">def</span> <span class="fn">incrementa</span>():
+    <span class="kw">global</span> contatore
+    contatore <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+
+incrementa()
+incrementa()
+incrementa()
 <span class="nb">print</span>(contatore)</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
 <p><strong>Output:</strong></p>
-<pre><code>{<span class="st">&#x27;ciao&#x27;</span>: <span class="mi">3</span>, <span class="st">&#x27;come&#x27;</span>: <span class="mi">1</span>, <span class="st">&#x27;stai&#x27;</span>: <span class="mi">1</span>}</code></pre>
-<p><strong>Spiegazione:</strong> Per ogni parola, <code>.get(p, 0)</code> restituisce il conteggio attuale (o <code>0</code> se la parola non e' ancora nel dizionario), poi aggiunge 1. Questo e' un pattern molto comune per contare le frequenze. La parola <code>"ciao"</code> appare 3 volte, <code>"come"</code> e <code>"stai"</code> una volta ciascuna.</p>
-<p></details></p>
-<hr>
-<h2>Trova l'errore</h2>
-<h3>Esercizio 5</h3>
-<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;eta&quot;</span>: <span class="mi">20</span>}
-<span class="nb">print</span>(studente[<span class="st">&quot;matricola&quot;</span>])</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Errore:</strong> <code>KeyError: 'matricola'</code></p>
-<p><strong>Problema:</strong> Accedere a una chiave inesistente con <code>[]</code> causa un <code>KeyError</code>.</p>
-<p><strong>Correzione:</strong></p>
-<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;eta&quot;</span>: <span class="mi">20</span>}
-<span class="cm"># Usare .get() con un valore di default</span>
-<span class="nb">print</span>(studente.get(<span class="st">&quot;matricola&quot;</span>, <span class="st">&quot;non disponibile&quot;</span>))</code></pre>
-<p><strong>Lezione:</strong> Quando non siete sicuri che una chiave esista, usate <code>.get()</code> con un valore di default, oppure controllate prima con <code>if "matricola" in studente:</code>.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 6</h3>
-<pre><code><span class="cm"># Vogliamo creare un insieme di liste</span>
-gruppi <span class="op">=</span> {[<span class="mi">1</span>, <span class="mi">2</span>], [<span class="mi">3</span>, <span class="mi">4</span>], [<span class="mi">5</span>, <span class="mi">6</span>]}
-<span class="nb">print</span>(gruppi)</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Errore:</strong> <code>TypeError: unhashable type: 'list'</code></p>
-<p><strong>Problema:</strong> Gli insiemi (<code>set</code>) possono contenere solo elementi <strong>hashable</strong> (immutabili). Le liste sono mutabili e quindi non possono essere inserite in un insieme.</p>
-<p><strong>Correzione:</strong></p>
-<pre><code><span class="cm"># Usare tuple al posto delle liste</span>
-gruppi <span class="op">=</span> {(<span class="mi">1</span>, <span class="mi">2</span>), (<span class="mi">3</span>, <span class="mi">4</span>), (<span class="mi">5</span>, <span class="mi">6</span>)}
-<span class="nb">print</span>(gruppi)</code></pre>
-<p><strong>Lezione:</strong> Se avete bisogno di sequenze come elementi di un insieme (o come chiavi di un dizionario), usate le <strong>tuple</strong>, che sono immutabili e quindi hashable.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 7</h3>
-<pre><code>config_default <span class="op">=</span> {<span class="st">&quot;tema&quot;</span>: <span class="st">&quot;chiaro&quot;</span>, <span class="st">&quot;lingua&quot;</span>: <span class="st">&quot;it&quot;</span>, <span class="st">&quot;opzioni&quot;</span>: [<span class="mi">1</span>, <span class="mi">2</span>]}
-config_utente <span class="op">=</span> config_default  <span class="cm"># &quot;copia&quot; per l&#x27;utente</span>
-config_utente[<span class="st">&quot;tema&quot;</span>] <span class="op">=</span> <span class="st">&quot;scuro&quot;</span>
-config_utente[<span class="st">&quot;opzioni&quot;</span>].append(<span class="mi">3</span>)
-
-<span class="nb">print</span>(<span class="st">&quot;Default:&quot;</span>, config_default)
-<span class="nb">print</span>(<span class="st">&quot;Utente:&quot;</span>, config_utente)</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Problema:</strong> Entrambi i <code>print</code> mostrano le stesse modifiche, perche' <code>config_utente</code> e <code>config_default</code> puntano allo stesso dizionario (aliasing).</p>
-<p><strong>Output indesiderato:</strong></p>
-<pre><code>Default: {<span class="st">&#x27;tema&#x27;</span>: <span class="st">&#x27;scuro&#x27;</span>, <span class="st">&#x27;lingua&#x27;</span>: <span class="st">&#x27;it&#x27;</span>, <span class="st">&#x27;opzioni&#x27;</span>: [<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]}
-Utente: {<span class="st">&#x27;tema&#x27;</span>: <span class="st">&#x27;scuro&#x27;</span>, <span class="st">&#x27;lingua&#x27;</span>: <span class="st">&#x27;it&#x27;</span>, <span class="st">&#x27;opzioni&#x27;</span>: [<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]}</code></pre>
-<p><strong>Correzione:</strong></p>
-<pre><code><span class="kw">import</span> copy
-config_default <span class="op">=</span> {<span class="st">&quot;tema&quot;</span>: <span class="st">&quot;chiaro&quot;</span>, <span class="st">&quot;lingua&quot;</span>: <span class="st">&quot;it&quot;</span>, <span class="st">&quot;opzioni&quot;</span>: [<span class="mi">1</span>, <span class="mi">2</span>]}
-<span class="cm"># Usare copy.deepcopy per creare una copia indipendente</span>
-config_utente <span class="op">=</span> copy.deepcopy(config_default)
-config_utente[<span class="st">&quot;tema&quot;</span>] <span class="op">=</span> <span class="st">&quot;scuro&quot;</span>
-config_utente[<span class="st">&quot;opzioni&quot;</span>].append(<span class="mi">3</span>)
-
-<span class="nb">print</span>(<span class="st">&quot;Default:&quot;</span>, config_default)
-<span class="cm"># Output: Default: {&#x27;tema&#x27;: &#x27;chiaro&#x27;, &#x27;lingua&#x27;: &#x27;it&#x27;, &#x27;opzioni&#x27;: [1, 2]}</span>
-<span class="nb">print</span>(<span class="st">&quot;Utente:&quot;</span>, config_utente)
-<span class="cm"># Output: Utente: {&#x27;tema&#x27;: &#x27;scuro&#x27;, &#x27;lingua&#x27;: &#x27;it&#x27;, &#x27;opzioni&#x27;: [1, 2, 3]}</span></code></pre>
-<p><strong>Lezione:</strong> Per copiare un dizionario che contiene oggetti mutabili (come liste), usate <code>copy.deepcopy()</code>. Il semplice <code>dict.copy()</code> crea solo una copia superficiale.</p>
-<p></details></p>
-<hr>
-<h2>Completa il codice</h2>
-<h3>Esercizio 8</h3>
-<p>Completa la funzione che conta la frequenza di ogni parola in una frase.</p>
-<pre><code><span class="kw">def</span> <span class="fn">conta_frequenze</span>(<span class="fn">frase</span>):
-    <span class="st">&quot;&quot;&quot;Restituisce un dizionario con la frequenza di ogni parola.&quot;&quot;&quot;</span>
-    parole <span class="op">=</span> frase.lower().split()
-    frequenze <span class="op">=</span> {}
-    <span class="kw">for</span> parola <span class="kw">in</span> parole:
-        <span class="cm"># --- COMPLETA QUI ---</span>
-        <span class="kw">pass</span>
-        <span class="cm"># --------------------</span>
-    <span class="kw">return</span> frequenze
-
-<span class="cm"># Test</span>
-risultato <span class="op">=</span> conta_frequenze(<span class="st">&quot;il gatto e il cane e il pesce&quot;</span>)
-<span class="nb">print</span>(risultato)
-<span class="cm"># Output atteso: {&#x27;il&#x27;: 3, &#x27;gatto&#x27;: 1, &#x27;e&#x27;: 2, &#x27;cane&#x27;: 1, &#x27;pesce&#x27;: 1}</span></code></pre>
-<p><details></p>
-<p><summary>Mostra la soluzione</summary></p>
-<pre><code><span class="kw">def</span> <span class="fn">conta_frequenze</span>(<span class="fn">frase</span>):
-    <span class="st">&quot;&quot;&quot;Restituisce un dizionario con la frequenza di ogni parola.&quot;&quot;&quot;</span>
-    parole <span class="op">=</span> frase.lower().split()
-    frequenze <span class="op">=</span> {}
-    <span class="kw">for</span> parola <span class="kw">in</span> parole:
-        frequenze[parola] <span class="op">=</span> frequenze.get(parola, <span class="mi">0</span>) <span class="op">+</span> <span class="mi">1</span>
-    <span class="kw">return</span> frequenze
-
-risultato <span class="op">=</span> conta_frequenze(<span class="st">&quot;il gatto e il cane e il pesce&quot;</span>)
-<span class="nb">print</span>(risultato)
-<span class="cm"># Output: {&#x27;il&#x27;: 3, &#x27;gatto&#x27;: 1, &#x27;e&#x27;: 2, &#x27;cane&#x27;: 1, &#x27;pesce&#x27;: 1}</span></code></pre>
-<p><strong>Spiegazione:</strong> Usiamo il pattern <code>.get(parola, 0) + 1</code> per incrementare il contatore. Se la parola non esiste ancora nel dizionario, <code>.get()</code> restituisce <code>0</code>, e aggiungiamo <code>1</code>. Se esiste gia', restituisce il valore attuale e aggiungiamo <code>1</code>.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 9</h3>
-<p>Completa la funzione che trova gli studenti iscritti a entrambi i corsi.</p>
-<pre><code><span class="kw">def</span> <span class="fn">studenti_in_comune</span>(<span class="fn">corso_A</span>, corso_B):
-    <span class="st">&quot;&quot;&quot;
-    Riceve due liste di nomi di studenti.
-    Restituisce un insieme con i nomi presenti in entrambi i corsi.
-    &quot;&quot;&quot;</span>
-    <span class="cm"># --- COMPLETA QUI ---</span>
-    <span class="kw">pass</span>
-    <span class="cm"># --------------------</span>
-
-<span class="cm"># Test</span>
-statistica <span class="op">=</span> [<span class="st">&quot;Alice&quot;</span>, <span class="st">&quot;Bob&quot;</span>, <span class="st">&quot;Carla&quot;</span>, <span class="st">&quot;Diana&quot;</span>]
-informatica <span class="op">=</span> [<span class="st">&quot;Bob&quot;</span>, <span class="st">&quot;Eva&quot;</span>, <span class="st">&quot;Carla&quot;</span>, <span class="st">&quot;Franco&quot;</span>]
-<span class="nb">print</span>(studenti_in_comune(statistica, informatica))
-<span class="cm"># Output atteso: {&#x27;Bob&#x27;, &#x27;Carla&#x27;}</span></code></pre>
-<p><details></p>
-<p><summary>Mostra la soluzione</summary></p>
-<pre><code><span class="kw">def</span> <span class="fn">studenti_in_comune</span>(<span class="fn">corso_A</span>, corso_B):
-    <span class="st">&quot;&quot;&quot;
-    Riceve due liste di nomi di studenti.
-    Restituisce un insieme con i nomi presenti in entrambi i corsi.
-    &quot;&quot;&quot;</span>
-    insieme_A <span class="op">=</span> <span class="nb">set</span>(corso_A)
-    insieme_B <span class="op">=</span> <span class="nb">set</span>(corso_B)
-    <span class="kw">return</span> insieme_A <span class="op">&amp;</span> insieme_B
-
-statistica <span class="op">=</span> [<span class="st">&quot;Alice&quot;</span>, <span class="st">&quot;Bob&quot;</span>, <span class="st">&quot;Carla&quot;</span>, <span class="st">&quot;Diana&quot;</span>]
-informatica <span class="op">=</span> [<span class="st">&quot;Bob&quot;</span>, <span class="st">&quot;Eva&quot;</span>, <span class="st">&quot;Carla&quot;</span>, <span class="st">&quot;Franco&quot;</span>]
-<span class="nb">print</span>(studenti_in_comune(statistica, informatica))
-<span class="cm"># Output: {&#x27;Bob&#x27;, &#x27;Carla&#x27;}</span></code></pre>
-<p><strong>Spiegazione:</strong> Convertiamo le due liste in insiemi con <code>set()</code>, poi usiamo l'operatore <code>&</code> per calcolare l'intersezione, cioe' gli elementi presenti in entrambi. In alternativa si poteva usare <code>insieme_A.intersection(insieme_B)</code>.</p>
+<pre><code><span class="mi">3</span></code></pre>
+<p><strong>Spiegazione:</strong> La parola chiave <code>global</code> dice a Python che <code>contatore</code> dentro la funzione si riferisce alla variabile globale, non a una nuova variabile locale. Senza <code>global</code>, la riga <code>contatore += 1</code> causerebbe un <code>UnboundLocalError</code>, perche' Python interpreterebbe <code>contatore</code> come variabile locale non ancora definita. Con <code>global</code>, la modifica si riflette sulla variabile esterna. Nota: l'uso di <code>global</code> e' generalmente <strong>sconsigliato</strong> perche' rende il codice difficile da seguire.</p>
 <p></details></p>
 <nav class="bottom-nav"><span></span><span><a href="../index.html">Home</a></span><span></span></nav>
 </body>

@@ -5,7 +5,7 @@ Questo programma analizza dati meteorologici di tre citta' italiane
 (Roma, Milano, Napoli) nel mese di gennaio 2024.
 Include analisi con Python base, NumPy, Pandas e visualizzazioni Matplotlib.
 
-Argomenti trattati: T09, T10, T11, T12, T13, T15, T17
+Argomenti trattati: T09, T10, T11, T17, T12, T18, T20
 """
 
 import csv

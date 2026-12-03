@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cicli annidati e ordinamento</title>
+    <link rel="stylesheet" href="vendor/reveal.css">
+    <link rel="stylesheet" href="vendor/theme/white.css">
+    <link rel="stylesheet" href="vendor/plugin/highlight/monokai.css">
+    <link rel="stylesheet" href="proiettore.css">
+    <style>
+        /* ===== TEMA PERSONALIZZATO — Sistemi di Elaborazione ===== */
+
+        :root {
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --accent-dark: #1e40af;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --code-bg: #1e293b;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        .reveal {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 28px;
+            color: var(--text);
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        /* === TITOLI === */
+        .reveal h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 0.3em;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h2 {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.4em;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.2em;
+        }
+
+        .reveal h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.3em;
+        }
+
+        /* === SLIDE TITOLO === */
+        .reveal .title-slide {
+            text-align: center;
+        }
+
+        .reveal .title-slide h1 {
+            font-size: 2.6em;
+            border: none;
+            margin-bottom: 0.1em;
+        }
+
+        .reveal .title-slide .subtitle {
+            font-size: 1.3em;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 1em;
+        }
+
+        .reveal .title-slide .course-info {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-top: 2em;
+        }
+
+        /* === TESTO === */
+        .reveal p {
+            line-height: 1.6;
+            margin-bottom: 0.6em;
+        }
+
+        .reveal li {
+            margin-bottom: 0.4em;
+            line-height: 1.5;
+        }
+
+        .reveal ul, .reveal ol {
+            margin-left: 0.5em;
+        }
+
+        .reveal strong {
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .reveal em {
+            color: var(--text-muted);
+        }
+
+        /* === CODICE === */
+        .reveal pre {
+            width: 100%;
+            margin: 0.6em 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-size: 0.72em;
+        }
+
+        .reveal pre code {
+            padding: 1em 1.2em;
+            line-height: 1.5;
+            max-height: 520px;
+            border-radius: 8px;
+        }
+
+        .reveal code:not(pre code) {
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            padding: 0.15em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        /* === TABELLE === */
+        .reveal table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 0.6em 0;
+            font-size: 0.85em;
+        }
+
+        .reveal table th {
+            background: var(--accent);
+            color: white;
+            padding: 0.6em 1em;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .reveal table td {
+            padding: 0.5em 1em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .reveal table tr:nth-child(even) td {
+            background: var(--bg-alt);
+        }
+
+        /* === BOX INFORMATIVI === */
+        .reveal .box {
+            padding: 0.8em 1.2em;
+            border-radius: 8px;
+            margin: 0.6em 0;
+            border-left: 4px solid;
+        }
+
+        .reveal .box-blue {
+            background: #eff6ff;
+            border-color: var(--accent);
+        }
+
+        .reveal .box-green {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .reveal .box-yellow {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .reveal .box-red {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        /* === COLONNE === */
+        .reveal .columns {
+            display: flex;
+            gap: 1.5em;
+            align-items: flex-start;
+        }
+
+        .reveal .col {
+            flex: 1;
+        }
+
+        .reveal .col-60 { flex: 6; }
+        .reveal .col-40 { flex: 4; }
+
+        /* === CONFRONTO BUONO/MALE === */
+        .reveal .compare {
+            display: flex;
+            gap: 1em;
+        }
+
+        .reveal .compare .good,
+        .reveal .compare .bad {
+            flex: 1;
+            padding: 0.5em;
+            border-radius: 8px;
+        }
+
+        .reveal .compare .good {
+            border: 2px solid var(--success);
+        }
+
+        .reveal .compare .bad {
+            border: 2px solid var(--danger);
+        }
+
+        .reveal .compare .good::before {
+            content: "BENE";
+            display: block;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 0.8em;
+            margin-bottom: 0.3em;
+        }
+
+        .reveal .compare .bad::before {
+            content: "MALE";
+            display: block;
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 0.8em;
+            margin-bottom: 0.3em;
+        }
+
+        /* === DIAGRAMMI ASCII / SCHEMA === */
+        .reveal .diagram {
+            background: var(--bg-alt);
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1em;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.8em;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .reveal .svg-figure {
+            text-align: center;
+            margin: 0.3em 0;
+        }
+
+        .reveal .svg-figure svg {
+            max-width: 100%;
+            height: auto;
+            max-height: 50vh;
+        }
+
+        .reveal .svg-figure svg {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .reveal .svg-figure .mono text,
+        .reveal .svg-figure text.mono {
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        .reveal img.illustrazione-inline {
+            display: block;
+            margin: 0.4em auto 0;
+            max-width: 100%;
+            border: none;
+            box-shadow: none;
+            mix-blend-mode: multiply;
+        }
+
+        /* === BADGE / ETICHETTE === */
+        .reveal .badge {
+            display: inline-block;
+            padding: 0.15em 0.5em;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            vertical-align: middle;
+        }
+
+        .reveal .badge-blue { background: var(--accent-light); color: var(--accent-dark); }
+        .reveal .badge-green { background: #dcfce7; color: #166534; }
+        .reveal .badge-yellow { background: #fef3c7; color: #92400e; }
+        .reveal .badge-red { background: #fecaca; color: #991b1b; }
+
+        /* === ANIMAZIONI FRAMMENTI === */
+        .reveal .fragment.highlight-current-blue.current-fragment {
+            color: var(--accent);
+        }
+
+        /* === PROGRESS BAR === */
+        .reveal .progress {
+            color: var(--accent);
+            height: 4px;
+        }
+
+        /* === FOOTER === */
+        .reveal .slide-footer {
+            position: fixed;
+            bottom: 1em;
+            left: 1.5em;
+            font-size: 0.5em;
+            color: var(--text-muted);
+        }
+
+        .reveal .slide-footer a { color: inherit; }
+
+        /* === SLIDE SEZIONE === */
+        .reveal .section-slide {
+            text-align: center;
+        }
+
+        .reveal .section-slide h2 {
+            font-size: 2em;
+            border: none;
+            color: var(--accent-dark);
+        }
+
+
+        /* === EMOJI ACCENTI === */
+        .reveal .icon {
+            font-size: 1.3em;
+            vertical-align: middle;
+            margin-right: 0.2em;
+        }
+
+        /* === PRINT === */
+        @media print {
+            .reveal .slide-footer .pdf-link { display: none; }
+            .reveal pre {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+        /* === ESERCIZI E SOLUZIONI === */
+        .reveal .tag {
+            display: inline-block;
+            font-size: 0.55em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.2em 0.7em;
+            border-radius: 4px;
+            margin-bottom: 0.2em;
+        }
+        .reveal .tag-esercizio { background: #dcfce7; color: #166534; }
+        .reveal .tag-sfida { background: #fef3c7; color: #92400e; }
+        .reveal .tag-soluzione { background: var(--accent-light); color: var(--accent-dark); }
+        .reveal .tag-challenge { background: #ede9fe; color: #5b21b6; }
+        .reveal .etichetta {
+            font-size: 0.6em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin: 0.5em 0 0.2em;
+        }
+        .reveal .consegna { font-size: 0.74em; margin-left: 1.1em; }
+        .reveal .consegna li { margin-bottom: 0.25em; line-height: 1.4; }
+        .reveal .prove { font-size: 0.66em; margin-left: 1em; }
+        .reveal .prove li { margin-bottom: 0.15em; }
+        .reveal pre.output { font-size: 0.6em; margin: 0.2em 0; }
+        .reveal pre.output code { white-space: pre-wrap; word-break: break-word; }
+        .reveal .columns > .col { min-width: 0; }
+        .reveal pre.small { font-size: 0.5em; margin: 0.2em 0; }
+        .reveal pre.small code { max-height: none; line-height: 1.35; }
+        .reveal table.mini { font-size: 0.62em; margin: 0.3em 0; }
+        .reveal table.mini th, .reveal table.mini td { padding: 0.25em 0.8em; }
+        .reveal .note-sol { font-size: 0.7em; }
+        .reveal .note-sol li { margin-bottom: 0.4em; line-height: 1.4; }
+
+        /* Slide animata della sfida apocalisse_esercito */
+        .reveal .sim-stato { display: flex; align-items: center; gap: 1.5rem; margin: 0.3rem 0 0.7rem; }
+        .reveal .sim-giorno { font-size: 0.8em; font-weight: 700; color: var(--accent-dark); min-width: 6em; }
+        .reveal .sim-barre { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+        .reveal .sim-riga { display: flex; align-items: center; gap: 0.8rem; font-size: 0.55em; }
+        .reveal .sim-nome { width: 4.5em; font-weight: 600; color: var(--text-muted); }
+        .reveal .sim-pista { flex: 1; height: 22px; background: var(--bg-alt); border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .reveal .sim-barra { height: 100%; transition: width 0.6s ease; }
+        .reveal .sim-barra-z { background: var(--danger); }
+        .reveal .sim-barra-s { background: var(--accent); }
+        .reveal .sim-num { width: 2.5em; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .reveal table.sim-tabella { font-size: 0.58em; width: 100%; margin: 0; }
+        .reveal table.sim-tabella th, .reveal table.sim-tabella td { padding: 0.35em 0.5em; text-align: center; }
+        .reveal table.sim-tabella td.current-fragment, .reveal table.sim-tabella tr.current-fragment td { background: #fef3c7; }
+        .reveal table.sim-tabella td.sim-z b { color: var(--danger); }
+        .reveal table.sim-tabella td.sim-s b { color: var(--accent); }
+        .reveal .sim-esito { margin-top: 0.6rem; font-size: 0.6em; font-weight: 700; color: var(--success); text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section class="title-slide">
+                <h1>Cicli annidati e ordinamento</h1>
+                <div class="subtitle">Coppie, tabelle e tre algoritmi di ordinamento</div>
+                <div class="course-info">
+                    Sistemi di Elaborazione &mdash; Lezione 15<br>
+                    Corso di Laurea in Scienze Statistiche
+                </div>
+            </section>
+
+            <section>
+                <h2>Agenda</h2>
+                <ol>
+                    <li class="fragment"><strong>Cicli annidati</strong> &mdash; un ciclo dentro un altro, quante volte gira il corpo</li>
+                    <li class="fragment"><strong>Coppie</strong> &mdash; tutte, e senza ripetizioni</li>
+                    <li class="fragment"><strong>Tabelle</strong> &mdash; liste di liste, somme per riga e per colonna</li>
+                    <li class="fragment"><strong>Ordinamento</strong> &mdash; selection, bubble e insertion sort</li>
+                    <li class="fragment"><strong>Confronto con <code>sorted()</code></strong>, ordine decrescente, tuple</li>
+                    <li class="fragment"><strong>Esercizi in aula</strong></li>
+                </ol>
+                <aside class="notes">Due parti. Prima i cicli annidati: basta contare quante volte gira il corpo. Poi i tre algoritmi di ordinamento, che sono tutti un ciclo dentro un ciclo. Gli argomenti non spiegati a lezione (rango, duplicati, contingenza, finestre, stabilità, mediana) sono nella dispensa, sezione Per approfondire.</aside>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Cicli annidati</h2>
+                    <p>Un ciclo dentro un altro ciclo</p>
+                    <aside class="notes">Per ogni giro del ciclo esterno, il ciclo interno gira per intero.</aside>
+                </section>
+                <section>
+                    <h2>Un ciclo dentro un altro</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>nomi: list[str] = ["Anna", "Marco", "Luca"]
+esami: list[str] = ["Statistica", "Informatica"]
+
+for nome in nomi:
+    for esame in esami:
+        print(f"{nome} - {esame}")</code></pre></div><div class="col-40"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>Anna - Statistica
+Anna - Informatica
+Marco - Statistica
+Marco - Informatica
+Luca - Statistica
+Luca - Informatica</code></pre></div></div><div class="box box-blue fragment">Per ogni giro del ciclo <strong>esterno</strong>, il ciclo <strong>interno</strong> gira per intero. La variabile interna cambia più in fretta, come i minuti rispetto alle ore.</div>
+                    <aside class="notes">Seguire a voce: Anna con Statistica, Anna con Informatica, poi Marco. Il ciclo interno riparte da capo a ogni giro esterno.</aside>
+                </section>
+                <section>
+                    <h2>Seguirlo passo dopo passo</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>for i in range(3):
+    for j in range(2):
+        print(f"i = {i}, j = {j}")</code></pre></div><div class="col"><table class="mini"><tr><th>i</th><th>j</th><th>Stampa</th></tr><tr><td>0</td><td>0</td><td>i = 0, j = 0</td></tr><tr><td>0</td><td>1</td><td>i = 0, j = 1</td></tr><tr><td>1</td><td>0</td><td>i = 1, j = 0</td></tr><tr><td>1</td><td>1</td><td>i = 1, j = 1</td></tr><tr><td>2</td><td>0</td><td>i = 2, j = 0</td></tr><tr><td>2</td><td>1</td><td>i = 2, j = 1</td></tr></table></div></div><div class="box box-yellow fragment">Prima di scrivere un ciclo annidato, fate questa tabella su una lista di 2-3 elementi.</div>
+                    <aside class="notes">Esercizio di lettura: far dire a voce i valori di i e j a ogni giro. i resta fermo mentre j fa un giro completo.</aside>
+                </section>
+                <section>
+                    <h2>Quante volte gira il corpo?</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>giri: int = 0
+for nome in nomi:
+    for esame in esami:
+        giri += 1
+
+print(giri)    # 6 = 3 * 2</code></pre><table class="mini"><tr><th>Esterno</th><th>Interno</th><th>Giri</th></tr><tr><td>3 nomi</td><td>2 esami</td><td>3 · 2 = 6</td></tr><tr><td>30 studenti</td><td>10 esami</td><td>300</td></tr><tr><td>100 studenti</td><td>100 studenti</td><td>10 000</td></tr></table></div><div class="col-40"><div class="box box-yellow">Giri del corpo = <strong>n · m</strong>.<br>Con due cicli sulla stessa lista: <strong>n · n</strong>. Raddoppiare la lista vuol dire quadruplicare il lavoro.</div></div></div>
+                    <aside class="notes">Solo conteggio dei giri, senza notazioni formali. Chiedere: quante volte gira il corpo con 20 studenti e 20 studenti? (400).</aside>
+                </section>
+                <section>
+                    <h2>Tutte le coppie (i, j)</h2>
+                    <pre class="small"><code class="language-python" data-trim data-noescape>voti: list[int] = [24, 30, 27, 21]
+
+for i in range(len(voti)):
+    for j in range(len(voti)):
+        print(f"({i}, {j})")      # 4 * 4 = 16 coppie</code></pre><div class="svg-figure">
+<svg viewBox="0 0 734 374" style="max-height: 330px;" role="img" aria-label="Le sedici coppie (i, j) di una lista di quattro elementi: sulla diagonale i è uguale a j">
+    <g class="mono" text-anchor="middle">
+        <text x="128" y="42" font-size="24" font-weight="700" fill="#2563eb">j=0</text>
+        <text x="45" y="106" font-size="24" font-weight="700" fill="#2563eb">i=0</text>
+        <text x="204" y="42" font-size="24" font-weight="700" fill="#2563eb">j=1</text>
+        <text x="45" y="182" font-size="24" font-weight="700" fill="#2563eb">i=1</text>
+        <text x="280" y="42" font-size="24" font-weight="700" fill="#2563eb">j=2</text>
+        <text x="45" y="258" font-size="24" font-weight="700" fill="#2563eb">i=2</text>
+        <text x="356" y="42" font-size="24" font-weight="700" fill="#2563eb">j=3</text>
+        <text x="45" y="334" font-size="24" font-weight="700" fill="#2563eb">i=3</text>
+        <rect x="90" y="60" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+        <text x="126" y="104" font-size="22" fill="#1e293b">0,0</text>
+        <rect x="166" y="60" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="202" y="104" font-size="22" fill="#1e293b">0,1</text>
+        <rect x="242" y="60" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="278" y="104" font-size="22" fill="#1e293b">0,2</text>
+        <rect x="318" y="60" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="354" y="104" font-size="22" fill="#1e293b">0,3</text>
+        <rect x="90" y="136" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="126" y="180" font-size="22" fill="#1e293b">1,0</text>
+        <rect x="166" y="136" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+        <text x="202" y="180" font-size="22" fill="#1e293b">1,1</text>
+        <rect x="242" y="136" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="278" y="180" font-size="22" fill="#1e293b">1,2</text>
+        <rect x="318" y="136" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="354" y="180" font-size="22" fill="#1e293b">1,3</text>
+        <rect x="90" y="212" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="126" y="256" font-size="22" fill="#1e293b">2,0</text>
+        <rect x="166" y="212" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="202" y="256" font-size="22" fill="#1e293b">2,1</text>
+        <rect x="242" y="212" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+        <text x="278" y="256" font-size="22" fill="#1e293b">2,2</text>
+        <rect x="318" y="212" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="354" y="256" font-size="22" fill="#1e293b">2,3</text>
+        <rect x="90" y="288" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="126" y="332" font-size="22" fill="#1e293b">3,0</text>
+        <rect x="166" y="288" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="202" y="332" font-size="22" fill="#1e293b">3,1</text>
+        <rect x="242" y="288" width="72" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="278" y="332" font-size="22" fill="#1e293b">3,2</text>
+        <rect x="318" y="288" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+        <text x="354" y="332" font-size="22" fill="#1e293b">3,3</text>
+    </g>
+    <rect x="424" y="70" width="34" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="472" y="95" font-size="21" fill="#1e293b">coppia (i, j)</text>
+    <rect x="424" y="120" width="34" height="34" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+    <text x="472" y="145" font-size="21" fill="#1e293b">i = j: stesso elemento</text>
+</svg>
+</div>
+                    <aside class="notes">Sedici coppie. Sulla diagonale un elemento è confrontato con sé stesso. (0,1) e (1,0) contengono gli stessi due studenti. Per due liste diverse invece tutte le coppie vanno bene.</aside>
+                </section>
+                <section>
+                    <h2>Coppie senza ripetizioni: j parte da i + 1</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>voti: list[int] = [24, 30, 27, 21]
+
+for i in range(len(voti)):
+    for j in range(i + 1, len(voti)):
+        print(f"({i}, {j}): {voti[i]} e {voti[j]}")</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>(0, 1): 24 e 30
+(0, 2): 24 e 27
+(0, 3): 24 e 21
+(1, 2): 30 e 27
+(1, 3): 30 e 21
+(2, 3): 27 e 21</code></pre></div><div class="col"><div class="svg-figure">
+<svg viewBox="0 0 734 374" style="max-height: 330px;" role="img" aria-label="La stessa griglia: solo le caselle sopra la diagonale, dove j è maggiore di i, vengono visitate">
+    <g class="mono" text-anchor="middle">
+        <text x="128" y="42" font-size="24" font-weight="700" fill="#2563eb">j=0</text>
+        <text x="45" y="106" font-size="24" font-weight="700" fill="#2563eb">i=0</text>
+        <text x="204" y="42" font-size="24" font-weight="700" fill="#2563eb">j=1</text>
+        <text x="45" y="182" font-size="24" font-weight="700" fill="#2563eb">i=1</text>
+        <text x="280" y="42" font-size="24" font-weight="700" fill="#2563eb">j=2</text>
+        <text x="45" y="258" font-size="24" font-weight="700" fill="#2563eb">i=2</text>
+        <text x="356" y="42" font-size="24" font-weight="700" fill="#2563eb">j=3</text>
+        <text x="45" y="334" font-size="24" font-weight="700" fill="#2563eb">i=3</text>
+        <rect x="90" y="60" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+        <text x="126" y="104" font-size="22" fill="#1e293b">0,0</text>
+        <rect x="166" y="60" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="202" y="104" font-size="22" fill="#1e293b">0,1</text>
+        <rect x="242" y="60" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="278" y="104" font-size="22" fill="#1e293b">0,2</text>
+        <rect x="318" y="60" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="354" y="104" font-size="22" fill="#1e293b">0,3</text>
+        <rect x="90" y="136" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="126" y="180" font-size="22" fill="#1e293b">1,0</text>
+        <rect x="166" y="136" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+        <text x="202" y="180" font-size="22" fill="#1e293b">1,1</text>
+        <rect x="242" y="136" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="278" y="180" font-size="22" fill="#1e293b">1,2</text>
+        <rect x="318" y="136" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="354" y="180" font-size="22" fill="#1e293b">1,3</text>
+        <rect x="90" y="212" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="126" y="256" font-size="22" fill="#1e293b">2,0</text>
+        <rect x="166" y="212" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="202" y="256" font-size="22" fill="#1e293b">2,1</text>
+        <rect x="242" y="212" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+        <text x="278" y="256" font-size="22" fill="#1e293b">2,2</text>
+        <rect x="318" y="212" width="72" height="72" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="354" y="256" font-size="22" fill="#1e293b">2,3</text>
+        <rect x="90" y="288" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="126" y="332" font-size="22" fill="#1e293b">3,0</text>
+        <rect x="166" y="288" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="202" y="332" font-size="22" fill="#1e293b">3,1</text>
+        <rect x="242" y="288" width="72" height="72" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+        <text x="278" y="332" font-size="22" fill="#1e293b">3,2</text>
+        <rect x="318" y="288" width="72" height="72" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+        <text x="354" y="332" font-size="22" fill="#1e293b">3,3</text>
+    </g>
+    <rect x="424" y="70" width="34" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="472" y="95" font-size="21" fill="#1e293b">j > i: si confronta</text>
+    <rect x="424" y="120" width="34" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="2.5"/>
+    <text x="472" y="145" font-size="21" fill="#1e293b">j < i: già vista</text>
+    <rect x="424" y="170" width="34" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>
+    <text x="472" y="195" font-size="21" fill="#1e293b">i = j: stesso elemento</text>
+</svg>
+</div></div></div>
+                    <aside class="notes">Le caselle verdi sono le coppie visitate. Il numero è n(n-1)/2: 6 per 4 elementi.</aside>
+                </section>
+                <section>
+                    <h2>Quante coppie distinte?</h2>
+                    <table class=""><tr><th>Elementi n</th><th>Coppie n · (n − 1) / 2</th></tr><tr><td>4</td><td>6</td></tr><tr><td>5</td><td>10</td></tr><tr><td>10</td><td>45</td></tr><tr><td>30</td><td>435</td></tr><tr><td>100</td><td>4 950</td></tr></table><div class="box box-blue fragment">Il primo elemento ha <code>n − 1</code> compagni, il secondo <code>n − 2</code>, e così via fino a 0.</div>
+                    <aside class="notes">Con 30 studenti sono 435 confronti: per un calcolatore è niente, ma conviene sempre sapere quanti sono.</aside>
+                </section>
+                <section>
+                    <h2>Esempio svolto: coppie con voti vicini</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>voti: list[int] = [24, 30, 27, 21, 28, 26]
+
+vicine: int = 0
+for i in range(len(voti)):
+    for j in range(i + 1, len(voti)):
+        if abs(voti[i] - voti[j]) &lt;= 2:
+            print(f"{voti[i]} e {voti[j]}")
+            vicine += 1
+
+print(f"Coppie con voti vicini: {vicine}")</code></pre></div><div class="col-40"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>24 e 26
+30 e 28
+27 e 28
+27 e 26
+28 e 26
+Coppie con voti vicini: 5</code></pre></div></div><div class="box box-blue fragment">Schema «conta quanti», con due cicli. Cambiando la condizione dell'<code>if</code> si risolvono molti problemi simili.</div>
+                    <aside class="notes">Voti [24, 30, 27, 21, 28, 26], soglia 2. Seguire i giri di i: 24 con 26; 30 con 28; 27 con 28 e 26; 21 nessuno; 28 con 26. In tutto 5 coppie su 15.</aside>
+                </section>
+                <section>
+                    <h2>Esempio: la coppia più vicina</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def coppia_piu_vicina(valori: list[float]) -&gt; tuple[float, float]:
+    migliore: tuple[float, float] = (valori[0], valori[1])
+    minima: float = abs(valori[0] - valori[1])
+    for i in range(len(valori)):
+        for j in range(i + 1, len(valori)):
+            differenza: float = abs(valori[i] - valori[j])
+            if differenza &lt; minima:
+                minima = differenza
+                migliore = (valori[i], valori[j])
+    return migliore</code></pre></div><div class="col-40"><pre class="small"><code class="language-python" data-trim data-noescape>tempi: list[float] = [12.4, 11.8, 13.1, 11.9, 12.9]
+print(coppia_piu_vicina(tempi))    # (11.8, 11.9)</code></pre><ul><li class="fragment">Si parte dalla prima coppia, così il confronto ha un valore reale.</li><li class="fragment">Il ciclo interno parte da <code>i + 1</code>: <code>abs(a − b)</code> è uguale a <code>abs(b − a)</code>.</li></ul></div></div>
+                    <aside class="notes">È lo schema cerca il minimo, applicato alle coppie. Tempi sui 100 metri: 11.8 e 11.9 sono i più vicini.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Tabelle</h2>
+                    <p>Liste di liste: righe, colonne, contingenza</p>
+                    <aside class="notes">Le tabelle sono liste di liste: la lista esterna contiene le righe.</aside>
+                </section>
+                <section>
+                    <h2>Tabelle: liste di liste</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>tabella: list[list[int]] = [
+    [28, 30, 25],
+    [24, 27, 29],
+    [30, 26, 22],
+    [21, 25, 27],
+]
+
+print(tabella[0][2])     # 25: riga 0, colonna 2
+print(tabella[2][0])     # 30: riga 2, colonna 0
+righe: int = len(tabella)        # 4
+colonne: int = len(tabella[0])   # 3</code></pre></div><div class="col"><div class="svg-figure">
+<svg viewBox="0 0 458 290" style="max-height: 330px;" role="img" aria-label="Tabella dei voti: quattro righe, una per studente, e tre colonne, una per esame">
+    <g class="mono" text-anchor="middle">
+        <text x="198" y="40" font-size="22" font-weight="700" fill="#2563eb">c=0</text>
+        <text x="294" y="40" font-size="22" font-weight="700" fill="#2563eb">c=1</text>
+        <text x="390" y="40" font-size="22" font-weight="700" fill="#2563eb">c=2</text>
+        <text x="100" y="92" font-size="22" font-weight="700" fill="#2563eb">r=0</text>
+        <rect x="150" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="92" font-size="26" fill="#1e293b">28</text>
+        <rect x="246" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="92" font-size="26" fill="#1e293b">30</text>
+        <rect x="342" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="92" font-size="26" fill="#1e293b">25</text>
+        <text x="100" y="148" font-size="22" font-weight="700" fill="#2563eb">r=1</text>
+        <rect x="150" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="148" font-size="26" fill="#1e293b">24</text>
+        <rect x="246" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="148" font-size="26" fill="#1e293b">27</text>
+        <rect x="342" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="148" font-size="26" fill="#1e293b">29</text>
+        <text x="100" y="204" font-size="22" font-weight="700" fill="#2563eb">r=2</text>
+        <rect x="150" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="204" font-size="26" fill="#1e293b">30</text>
+        <rect x="246" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="204" font-size="26" fill="#1e293b">26</text>
+        <rect x="342" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="204" font-size="26" fill="#1e293b">22</text>
+        <text x="100" y="260" font-size="22" font-weight="700" fill="#2563eb">r=3</text>
+        <rect x="150" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="260" font-size="26" fill="#1e293b">21</text>
+        <rect x="246" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="260" font-size="26" fill="#1e293b">25</text>
+        <rect x="342" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="260" font-size="26" fill="#1e293b">27</text>
+    </g>
+</svg>
+</div></div></div><div class="box box-blue fragment"><code>tabella[r][c]</code>: prima la <strong>riga</strong>, poi la <strong>colonna</strong>.</div>
+                    <aside class="notes">tabella[r] è una lista (la riga), poi [c] prende un elemento. len(tabella) sono le righe, len(tabella[0]) le colonne.</aside>
+                </section>
+                <section>
+                    <h2>Somma per riga</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>somme_righe: list[int] = []
+for r in range(righe):
+    somma: int = 0
+    for c in range(colonne):
+        somma += tabella[r][c]
+    somme_righe.append(somma)
+
+print(somme_righe)    # [83, 80, 78, 73]</code></pre></div><div class="col"><div class="svg-figure">
+<svg viewBox="0 0 554 346" style="max-height: 330px;" role="img" aria-label="La stessa tabella con la somma di ogni riga in giallo e di ogni colonna in blu">
+    <g class="mono" text-anchor="middle">
+        <text x="198" y="40" font-size="22" font-weight="700" fill="#2563eb">c=0</text>
+        <text x="294" y="40" font-size="22" font-weight="700" fill="#2563eb">c=1</text>
+        <text x="390" y="40" font-size="22" font-weight="700" fill="#2563eb">c=2</text>
+        <text x="100" y="92" font-size="22" font-weight="700" fill="#2563eb">r=0</text>
+        <rect x="150" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="92" font-size="26" fill="#1e293b">28</text>
+        <rect x="246" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="92" font-size="26" fill="#1e293b">30</text>
+        <rect x="342" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="92" font-size="26" fill="#1e293b">25</text>
+        <text x="100" y="148" font-size="22" font-weight="700" fill="#2563eb">r=1</text>
+        <rect x="150" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="148" font-size="26" fill="#1e293b">24</text>
+        <rect x="246" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="148" font-size="26" fill="#1e293b">27</text>
+        <rect x="342" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="148" font-size="26" fill="#1e293b">29</text>
+        <text x="100" y="204" font-size="22" font-weight="700" fill="#2563eb">r=2</text>
+        <rect x="150" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="204" font-size="26" fill="#1e293b">30</text>
+        <rect x="246" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="204" font-size="26" fill="#1e293b">26</text>
+        <rect x="342" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="204" font-size="26" fill="#1e293b">22</text>
+        <text x="100" y="260" font-size="22" font-weight="700" fill="#2563eb">r=3</text>
+        <rect x="150" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="260" font-size="26" fill="#1e293b">21</text>
+        <rect x="246" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="260" font-size="26" fill="#1e293b">25</text>
+        <rect x="342" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="260" font-size="26" fill="#1e293b">27</text>
+        <rect x="446" y="56" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="92" font-size="26" font-weight="700" fill="#92400e">83</text>
+        <rect x="446" y="112" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="148" font-size="26" font-weight="700" fill="#92400e">80</text>
+        <rect x="446" y="168" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="204" font-size="26" font-weight="700" fill="#92400e">78</text>
+        <rect x="446" y="224" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="260" font-size="26" font-weight="700" fill="#92400e">73</text>
+        <rect x="150" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="196" y="324" font-size="26" font-weight="700" fill="#1e40af">103</text>
+        <rect x="246" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="292" y="324" font-size="26" font-weight="700" fill="#1e40af">108</text>
+        <rect x="342" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="388" y="324" font-size="26" font-weight="700" fill="#1e40af">103</text>
+    </g>
+</svg>
+</div></div></div><div class="box box-blue fragment">Resta ferma la <code>r</code>, scorre la <code>c</code>.</div>
+                    <aside class="notes">Cicli: esterno sulle righe, interno sulle colonne; la somma si azzera a ogni riga.</aside>
+                </section>
+                <section>
+                    <h2>Somma per colonna</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>somme_colonne: list[int] = []
+for c in range(colonne):
+    somma: int = 0
+    for r in range(righe):
+        somma += tabella[r][c]
+    somme_colonne.append(somma)
+
+print(somme_colonne)  # [103, 108, 103]</code></pre></div><div class="col"><div class="svg-figure">
+<svg viewBox="0 0 554 346" style="max-height: 330px;" role="img" aria-label="La stessa tabella con la somma di ogni riga in giallo e di ogni colonna in blu">
+    <g class="mono" text-anchor="middle">
+        <text x="198" y="40" font-size="22" font-weight="700" fill="#2563eb">c=0</text>
+        <text x="294" y="40" font-size="22" font-weight="700" fill="#2563eb">c=1</text>
+        <text x="390" y="40" font-size="22" font-weight="700" fill="#2563eb">c=2</text>
+        <text x="100" y="92" font-size="22" font-weight="700" fill="#2563eb">r=0</text>
+        <rect x="150" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="92" font-size="26" fill="#1e293b">28</text>
+        <rect x="246" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="92" font-size="26" fill="#1e293b">30</text>
+        <rect x="342" y="56" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="92" font-size="26" fill="#1e293b">25</text>
+        <text x="100" y="148" font-size="22" font-weight="700" fill="#2563eb">r=1</text>
+        <rect x="150" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="148" font-size="26" fill="#1e293b">24</text>
+        <rect x="246" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="148" font-size="26" fill="#1e293b">27</text>
+        <rect x="342" y="112" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="148" font-size="26" fill="#1e293b">29</text>
+        <text x="100" y="204" font-size="22" font-weight="700" fill="#2563eb">r=2</text>
+        <rect x="150" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="204" font-size="26" fill="#1e293b">30</text>
+        <rect x="246" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="204" font-size="26" fill="#1e293b">26</text>
+        <rect x="342" y="168" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="204" font-size="26" fill="#1e293b">22</text>
+        <text x="100" y="260" font-size="22" font-weight="700" fill="#2563eb">r=3</text>
+        <rect x="150" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="196" y="260" font-size="26" fill="#1e293b">21</text>
+        <rect x="246" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="292" y="260" font-size="26" fill="#1e293b">25</text>
+        <rect x="342" y="224" width="92" height="52" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="388" y="260" font-size="26" fill="#1e293b">27</text>
+        <rect x="446" y="56" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="92" font-size="26" font-weight="700" fill="#92400e">83</text>
+        <rect x="446" y="112" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="148" font-size="26" font-weight="700" fill="#92400e">80</text>
+        <rect x="446" y="168" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="204" font-size="26" font-weight="700" fill="#92400e">78</text>
+        <rect x="446" y="224" width="92" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="492" y="260" font-size="26" font-weight="700" fill="#92400e">73</text>
+        <rect x="150" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="196" y="324" font-size="26" font-weight="700" fill="#1e40af">103</text>
+        <rect x="246" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="292" y="324" font-size="26" font-weight="700" fill="#1e40af">108</text>
+        <rect x="342" y="288" width="92" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="388" y="324" font-size="26" font-weight="700" fill="#1e40af">103</text>
+    </g>
+</svg>
+</div></div></div><div class="box box-blue fragment">I due cicli si scambiano: ora resta ferma la <code>c</code>, scorre la <code>r</code>.</div>
+                    <aside class="notes">Stesso schema, ruoli scambiati. Per la media: una colonna ha righe valori, una riga ha colonne valori.</aside>
+                </section>
+                <section>
+                    <h2>Valori senza indici, massimo con posizione</h2>
+                    <div class="columns"><div class="col-40"><pre class="small"><code class="language-python" data-trim data-noescape>totale: int = 0
+for riga in tabella:
+    for voto in riga:
+        totale += voto
+
+print(totale)    # 314</code></pre></div><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>massimo: int = tabella[0][0]
+riga_max: int = 0
+colonna_max: int = 0
+for r in range(righe):
+    for c in range(colonne):
+        if tabella[r][c] &gt; massimo:
+            massimo = tabella[r][c]
+            riga_max = r
+            colonna_max = c
+
+print(f"{massimo} in riga {riga_max}, colonna {colonna_max}")</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>30 in riga 0, colonna 1</code></pre></div></div><div class="box box-yellow fragment">Con gli indici si sa dove si è: serve per il <strong>massimo con posizione</strong>. Senza indici il codice è più corto.</div>
+                    <aside class="notes">Il confronto è > e non >=: se il massimo è ripetuto resta la prima posizione. Qui il 30 compare due volte.</aside>
+                </section>
+                <section>
+                    <h2>Come leggere un ciclo annidato</h2>
+                    <ol><li class="fragment">Quanti giri fa il ciclo <strong>esterno</strong>?</li><li class="fragment">Quanti giri fa l'<strong>interno</strong> per ogni giro esterno?</li><li class="fragment">Totale: <code>n · m</code>, oppure la somma dei giri se cambiano.</li><li class="fragment">Che cosa <strong>resta fermo</strong> mentre l'altro indice scorre?</li></ol><table class="mini"><tr><th>Cicli</th><th>Giri del corpo</th></tr><tr><td><code>range(n)</code> / <code>range(m)</code></td><td>n · m</td></tr><tr><td><code>range(n)</code> / <code>range(n)</code></td><td>n · n</td></tr><tr><td><code>range(n)</code> / <code>range(i + 1, n)</code></td><td>n · (n − 1) / 2</td></tr></table>
+                    <aside class="notes">Solo conteggi. Ripetere la domanda su ogni ciclo annidato che si incontra.</aside>
+                </section>
+                <section>
+                    <h2>Azzerare l'accumulatore al posto giusto</h2>
+                    <div class="compare"><div class="bad"><pre class="small"><code class="language-python" data-trim data-noescape># SBAGLIATO: somma azzerata una volta sola, fuori dai cicli
+somme: list[int] = []
+somma: int = 0
+for riga in tabella:
+    for voto in riga:
+        somma += voto
+    somme.append(somma)
+print(somme)    # [83, 163, 241, 314]</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>[83, 163, 241, 314]</code></pre></div><div class="good"><pre class="small"><code class="language-python" data-trim data-noescape># GIUSTO: somma azzerata a ogni giro del ciclo esterno
+somme: list[int] = []
+for riga in tabella:
+    somma: int = 0
+    for voto in riga:
+        somma += voto
+    somme.append(somma)
+print(somme)    # [83, 80, 78, 73]</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>[83, 80, 78, 73]</code></pre></div></div><div class="box box-yellow fragment">Una variabile che raccoglie un risultato <strong>per ogni giro esterno</strong> si azzera <strong>dentro</strong> il ciclo esterno.</div>
+                    <aside class="notes">A sinistra le somme sono cumulative: 83, 163, 241, 314. A destra una somma per riga.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Ordinamento</h2>
+                    <p>Tre algoritmi, ciascuno con due cicli</p>
+                    <aside class="notes">Ogni algoritmo è un ciclo dentro un ciclo, con una diversa idea per il ciclo interno.</aside>
+                </section>
+                <section>
+                    <h2>Tre algoritmi, due cicli ciascuno</h2>
+                    <table class=""><tr><th>Algoritmo</th><th>Ciclo esterno</th><th>Ciclo interno</th></tr><tr><td>Selection</td><td>sceglie la posizione <code>i</code></td><td>cerca il minimo da <code>i</code> in poi</td></tr><tr><td>Bubble</td><td>ripete le passate</td><td>confronta e scambia i vicini</td></tr><tr><td>Insertion</td><td>prende il prossimo valore</td><td>lo sposta indietro al suo posto</td></tr></table><div class="box box-blue fragment">Tutti e tre: <code>def ...(valori: list[float]) -&gt; None</code>. La lista viene modificata <strong>sul posto</strong>.</div>
+                    <aside class="notes">Esempio sempre sulla stessa lista: [22, 27, 18, 25, 30]. Una funzione che ordina sul posto restituisce None: voti = selection_sort(voti) lascia None.</aside>
+                </section>
+                <section>
+                    <h2>Lo scambio di due elementi</h2>
+                    <div class="compare"><div class="good"><pre class="small"><code class="language-python" data-trim data-noescape>voti: list[int] = [22, 27, 18]
+voti[0], voti[2] = voti[2], voti[0]
+print(voti)    # [18, 27, 22]</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>[18, 27, 22]</code></pre></div><div class="bad"><pre class="small"><code class="language-python" data-trim data-noescape>voti: list[int] = [22, 27, 18]
+voti[0] = voti[2]
+voti[2] = voti[0]
+print(voti)    # [18, 27, 18]: il 22 è perso</code></pre><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>[18, 27, 18]</code></pre></div></div>
+                    <aside class="notes">L'unpacking legge entrambi i valori a destra e poi li scrive. Con due assegnazioni di seguito il 22 si perde.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Selection sort</h2>
+                    <p>Il minimo del resto va in posizione i</p>
+                    <aside class="notes">Il ciclo interno cerca, quello esterno sistema.</aside>
+                </section>
+                <section>
+                    <h2>Selection sort: l'idea</h2>
+                    <p>Si cerca il <strong>minimo</strong> di tutta la lista e lo si porta in posizione 0. Poi il minimo del resto in posizione 1. E così via. Verde: parte già a posto. Giallo: valore appena spostato.</p><div class="svg-figure">
+<svg viewBox="0 0 1000 280" style="max-height: 280px;" role="img" aria-label="Selection sort su 22, 27, 18, 25, 30: a ogni passo il minimo del resto va in posizione i">
+    <text x="20" y="40" font-size="21" fill="#475569">Inizio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="636" y="39" font-size="24" fill="#1e293b">22</text>
+        <rect x="676" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="39" font-size="24" fill="#1e293b">27</text>
+        <rect x="752" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="39" font-size="24" fill="#1e293b">18</text>
+        <rect x="828" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="39" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="39" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="94" font-size="21" fill="#475569">i=0: minimo 18 in posizione 2, scambio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="62" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="93" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="93" font-size="24" fill="#1e293b">27</text>
+        <rect x="752" y="62" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="788" y="93" font-size="24" fill="#1e293b">22</text>
+        <rect x="828" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="93" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="93" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="148" font-size="21" fill="#475569">i=1: minimo 22 in posizione 2, scambio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="147" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="147" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="116" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="788" y="147" font-size="24" fill="#1e293b">27</text>
+        <rect x="828" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="147" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="147" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="202" font-size="21" fill="#475569">i=2: minimo 25 in posizione 3, scambio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="201" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="201" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="788" y="201" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="170" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="864" y="201" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="170" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="201" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="256" font-size="21" fill="#475569">i=3: minimo 27 già a posto</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="255" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="255" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="788" y="255" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="864" y="255" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="224" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="255" font-size="24" fill="#1e293b">30</text>
+    </g>
+</svg>
+</div>
+                    <aside class="notes">Seguire la tabella riga per riga. Alla fine del ciclo interno si scambia una volta.</aside>
+                </section>
+                <section>
+                    <h2>Selection sort: il codice</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def selection_sort(valori: list[float]) -&gt; None:
+    n: int = len(valori)
+    for i in range(n - 1):
+        indice_minimo: int = i
+        for j in range(i + 1, n):
+            if valori[j] &lt; valori[indice_minimo]:
+                indice_minimo = j
+        valori[i], valori[indice_minimo] = valori[indice_minimo], valori[i]</code></pre></div><div class="col-40"><ul><li class="fragment"><code>indice_minimo</code> ricorda dove sta il più piccolo trovato.</li><li class="fragment">Il ciclo interno cerca, il ciclo esterno sistema.</li><li class="fragment">Un solo scambio per giro esterno.</li><li class="fragment">I confronti sono sempre <code>n · (n − 1) / 2</code>.</li></ul></div></div>
+                    <aside class="notes">Il ciclo esterno fa n-1 giri; l'interno parte da i+1. Chiedere: quanti confronti con 5 elementi? 10, qualunque sia la lista.</aside>
+                </section>
+                <section>
+                    <h2>Selection sort: il primo giro</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>valori: list[float] = [22, 27, 18, 25, 30]
+i: int = 0
+indice_minimo: int = i
+for j in range(i + 1, len(valori)):
+    if valori[j] &lt; valori[indice_minimo]:
+        indice_minimo = j
+    print(f"j = {j}: valori[j] = {valori[j]}, indice_minimo = {indice_minimo}")
+valori[i], valori[indice_minimo] = valori[indice_minimo], valori[i]
+print(valori)</code></pre></div><div class="col"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>j = 1: valori[j] = 27, indice_minimo = 0
+j = 2: valori[j] = 18, indice_minimo = 2
+j = 3: valori[j] = 25, indice_minimo = 2
+j = 4: valori[j] = 30, indice_minimo = 2
+[18, 27, 22, 25, 30]</code></pre></div></div><div class="box box-blue fragment">Il ciclo interno cerca, poi si fa <strong>un solo scambio</strong>.</div>
+                    <aside class="notes">indice_minimo parte da 0, passa a 2 con il 18 e non cambia più. Si scambiano le posizioni 0 e 2.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Bubble sort</h2>
+                    <p>I vicini fuori posto si scambiano</p>
+                    <aside class="notes">A ogni passata il valore più grande arriva in fondo.</aside>
+                </section>
+                <section>
+                    <h2>Bubble sort: l'idea</h2>
+                    <p>Si confrontano i <strong>vicini</strong> e si scambiano se sono fuori posto. A fine passata il valore più grande è in fondo. Se una passata non scambia nulla, si esce.</p><div class="svg-figure">
+<svg viewBox="0 0 1000 226" style="max-height: 226px;" role="img" aria-label="Bubble sort su 22, 27, 18, 25, 30: tre passate, l'ultima senza scambi">
+    <text x="20" y="40" font-size="21" fill="#475569">Inizio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="636" y="39" font-size="24" fill="#1e293b">22</text>
+        <rect x="676" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="39" font-size="24" fill="#1e293b">27</text>
+        <rect x="752" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="39" font-size="24" fill="#1e293b">18</text>
+        <rect x="828" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="39" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="39" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="94" font-size="21" fill="#475569">passata 1: 2 scambi</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="636" y="93" font-size="24" fill="#1e293b">22</text>
+        <rect x="676" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="93" font-size="24" fill="#1e293b">18</text>
+        <rect x="752" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="93" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="93" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="62" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="940" y="93" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="148" font-size="21" fill="#475569">passata 2: 1 scambio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="636" y="147" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="147" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="147" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="864" y="147" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="940" y="147" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="202" font-size="21" fill="#475569">passata 3: nessuno scambio, fine</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="201" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="201" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="788" y="201" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="864" y="201" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="940" y="201" font-size="24" fill="#1e293b">30</text>
+    </g>
+</svg>
+</div>
+                    <aside class="notes">La terza passata non scambia nulla: ha risparmiato un giro rispetto ai quattro possibili.</aside>
+                </section>
+                <section>
+                    <h2>Bubble sort: il codice</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def bubble_sort(valori: list[float]) -&gt; None:
+    n: int = len(valori)
+    for passata in range(n - 1):
+        scambi: bool = False
+        for j in range(n - 1 - passata):
+            if valori[j] &gt; valori[j + 1]:
+                valori[j], valori[j + 1] = valori[j + 1], valori[j]
+                scambi = True
+        if not scambi:
+            break</code></pre></div><div class="col-40"><ul><li class="fragment">Il ciclo interno confronta <code>valori[j]</code> e <code>valori[j + 1]</code>.</li><li class="fragment">Si accorcia a ogni passata: la coda è già a posto.</li><li class="fragment"><code>scambi</code> permette l'<strong>uscita anticipata</strong> con <code>break</code>.</li><li class="fragment">Lista già ordinata: una sola passata.</li></ul></div></div>
+                    <aside class="notes">Spiegare range(n - 1 - passata) e il break. Chiedere: quante passate su [1, 2, 3, 4, 5]? Una.</aside>
+                </section>
+                <section>
+                    <h2>Bubble sort: la prima passata</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>valori: list[float] = [22, 27, 18, 25, 30]
+for j in range(len(valori) - 1):
+    a: float = valori[j]
+    c: float = valori[j + 1]
+    if a &gt; c:
+        valori[j], valori[j + 1] = c, a
+        esito: str = "scambio"
+    else:
+        esito = "a posto"
+    print(f"j = {j}: {a} e {c}, {esito}: {valori}")</code></pre></div><div class="col"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>j = 0: 22 e 27, a posto: [22, 27, 18, 25, 30]
+j = 1: 27 e 18, scambio: [22, 18, 27, 25, 30]
+j = 2: 27 e 25, scambio: [22, 18, 25, 27, 30]
+j = 3: 27 e 30, a posto: [22, 18, 25, 27, 30]</code></pre></div></div><div class="box box-blue fragment">Il 27 viaggia verso destra scambiandosi con il 18 e con il 25; si ferma davanti al 30.</div>
+                    <aside class="notes">Il valore più grande, 30, era già in fondo. Il 27 sale finché trova un valore più grande.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Insertion sort</h2>
+                    <p>Come le carte in mano</p>
+                    <aside class="notes">Il ciclo esterno prende il prossimo valore, quello interno lo porta al suo posto.</aside>
+                </section>
+                <section>
+                    <h2>Insertion sort: l'idea</h2>
+                    <p>Come le carte in mano: la parte iniziale è <strong>ordinata</strong>. Si prende il valore successivo e lo si fa scorrere indietro fino al suo posto, spostando a destra i più grandi.</p><div class="svg-figure">
+<svg viewBox="0 0 1000 280" style="max-height: 280px;" role="img" aria-label="Insertion sort su 22, 27, 18, 25, 30: la parte iniziale ordinata cresce di uno a ogni passo">
+    <text x="20" y="40" font-size="21" fill="#475569">Inizio</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="8" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="39" font-size="24" fill="#1e293b">22</text>
+        <rect x="676" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="712" y="39" font-size="24" fill="#1e293b">27</text>
+        <rect x="752" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="39" font-size="24" fill="#1e293b">18</text>
+        <rect x="828" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="39" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="8" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="39" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="94" font-size="21" fill="#475569">i=1: 27 resta dov'è</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="62" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="93" font-size="24" fill="#1e293b">22</text>
+        <rect x="676" y="62" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="93" font-size="24" fill="#1e293b">27</text>
+        <rect x="752" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="788" y="93" font-size="24" fill="#1e293b">18</text>
+        <rect x="828" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="93" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="62" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="93" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="148" font-size="21" fill="#475569">i=2: inserisco 18 in posizione 0</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="116" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="636" y="147" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="147" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="116" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="788" y="147" font-size="24" fill="#1e293b">27</text>
+        <rect x="828" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="864" y="147" font-size="24" fill="#1e293b">25</text>
+        <rect x="904" y="116" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="147" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="202" font-size="21" fill="#475569">i=3: inserisco 25 in posizione 2</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="201" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="201" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="170" width="72" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="788" y="201" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="170" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="864" y="201" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="170" width="72" height="44" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2.5"/>
+        <text x="940" y="201" font-size="24" fill="#1e293b">30</text>
+    </g>
+    <text x="20" y="256" font-size="21" fill="#475569">i=4: 30 resta dov'è</text>
+    <g class="mono" text-anchor="middle">
+        <rect x="600" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="636" y="255" font-size="24" fill="#1e293b">18</text>
+        <rect x="676" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="712" y="255" font-size="24" fill="#1e293b">22</text>
+        <rect x="752" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="788" y="255" font-size="24" fill="#1e293b">25</text>
+        <rect x="828" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="864" y="255" font-size="24" fill="#1e293b">27</text>
+        <rect x="904" y="224" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="940" y="255" font-size="24" fill="#1e293b">30</text>
+    </g>
+</svg>
+</div>
+                    <aside class="notes">Il 18 attraversa tutta la parte ordinata; il 25 si ferma dopo il 22.</aside>
+                </section>
+                <section>
+                    <h2>Insertion sort: il codice</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def insertion_sort(valori: list[float]) -&gt; None:
+    for i in range(1, len(valori)):
+        corrente: float = valori[i]
+        j: int = i - 1
+        while j &gt;= 0 and valori[j] &gt; corrente:
+            valori[j + 1] = valori[j]
+            j -= 1
+        valori[j + 1] = corrente</code></pre></div><div class="col-40"><ul><li class="fragment"><code>corrente</code> è il valore da inserire.</li><li class="fragment">Il <code>while</code> sposta a destra i valori più grandi.</li><li class="fragment">Poi <code>corrente</code> va nel buco rimasto.</li><li class="fragment">Il ciclo interno è un <code>while</code>: non si sa quanti spostamenti servono.</li></ul></div></div>
+                    <aside class="notes">Seguire j: parte da i-1 e scende finché trova un valore più piccolo o arriva a -1, cioè j >= 0 falso.</aside>
+                </section>
+                <section>
+                    <h2>Insertion sort: il giro i = 2</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>valori: list[float] = [22, 27, 18, 25, 30]
+i: int = 2
+corrente: float = valori[i]
+j: int = i - 1
+while j &gt;= 0 and valori[j] &gt; corrente:
+    valori[j + 1] = valori[j]
+    j -= 1
+    print(f"sposto a destra: {valori}")
+valori[j + 1] = corrente
+print(f"inserisco {corrente} in posizione {j + 1}: {valori}")</code></pre></div><div class="col"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>sposto a destra: [22, 27, 27, 25, 30]
+sposto a destra: [22, 22, 27, 25, 30]
+inserisco 18 in posizione 0: [18, 22, 27, 25, 30]</code></pre></div></div><div class="box box-blue fragment">Il 27 e il 22 si spostano a destra; il 18 va nel buco in posizione 0.</div>
+                    <aside class="notes">j parte da 1, poi 0, poi -1: il while si ferma perché j >= 0 è falso.</aside>
+                </section>
+            </section>
+
+            <section>
+                <section class="section-slide">
+                    <h2>Confronti e varianti</h2>
+                    <p>Quanto lavoro fanno, sorted(), decrescente, tuple</p>
+                    <aside class="notes">Quello che si usa davvero, e come adattare gli algoritmi.</aside>
+                </section>
+                <section>
+                    <h2>Contare i confronti</h2>
+                    <div class="columns"><div class="col"><pre class="small"><code class="language-python" data-trim data-noescape>prove: list[list[float]] = [[1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1], [3, 6, 1, 5, 2, 4]]
+nomi_prove: list[str] = ["già ordinata", "inversa", "mescolata"]
+for k in range(len(prove)):
+    s: int = selection_sort_conta(prove[k].copy())
+    bb: int = bubble_sort_conta(prove[k].copy())
+    ins: int = insertion_sort_conta(prove[k].copy())
+    print(f"{nomi_prove[k]}: selection {s}, bubble {bb}, insertion {ins}")</code></pre></div><div class="col"><div class="etichetta">Output</div><pre class="output"><code class="language-text" data-trim data-noescape>già ordinata: selection 15, bubble 5, insertion 5
+inversa: selection 15, bubble 15, insertion 15
+mescolata: selection 15, bubble 14, insertion 12</code></pre><ul><li class="fragment">Selection: <strong>sempre uguale</strong> (15 con 6 valori).</li><li class="fragment">Bubble: una passata se la lista è ordinata.</li><li class="fragment">Insertion: un confronto per valore se è ordinata, il massimo se è inversa.</li></ul></div></div>
+                    <aside class="notes">Le tre funzioni *_conta sono nella dispensa e in esempi.py. Non esiste un algoritmo sempre migliore: dipende dall'ordine iniziale.</aside>
+                </section>
+                <section>
+                    <h2>Confronto con sorted() e .sort()</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>dati: list[float] = [22, 27, 18, 25, 30]
+selection_sort(dati)
+print(dati)                              # [18, 22, 25, 27, 30]
+print(dati == sorted([22, 27, 18, 25, 30]))    # True</code></pre><pre class="small"><code class="language-python" data-trim data-noescape>originale: list[float] = [22, 27, 18, 25, 30]
+
+nuova: list[float] = sorted(originale)   # nuova lista
+print(originale)      # [22, 27, 18, 25, 30]  non cambia
+print(nuova)          # [18, 22, 25, 27, 30]
+
+originale.sort()                         # ordina sul posto
+print(originale)      # [18, 22, 25, 27, 30]</code></pre></div><div class="col-40"><table class="mini"><tr><th>Chiamata</th><th>Effetto</th></tr><tr><td>i nostri tre</td><td>sul posto, <code>None</code></td></tr><tr><td><code>lista.sort()</code></td><td>sul posto, <code>None</code></td></tr><tr><td><code>sorted(lista)</code></td><td>nuova lista</td></tr></table><div class="box box-green">In pratica si usa <strong>sempre</strong> quello di Python: è più veloce e già provato.</div></div></div>
+                    <aside class="notes">Errore tipico: voti = voti.sort() lascia None. Stesso per voti = selection_sort(voti).</aside>
+                </section>
+                <section>
+                    <h2>Ordine decrescente</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def selection_sort_decrescente(valori: list[float]) -&gt; None:
+    n: int = len(valori)
+    for i in range(n - 1):
+        indice_massimo: int = i
+        for j in range(i + 1, n):
+            if valori[j] &gt; valori[indice_massimo]:     # prima era &lt;
+                indice_massimo = j
+        valori[i], valori[indice_massimo] = valori[indice_massimo], valori[i]
+
+dati: list[float] = [22, 27, 18, 25, 30]
+selection_sort_decrescente(dati)
+print(dati)    # [30, 27, 25, 22, 18]</code></pre></div><div class="col-40"><ul><li class="fragment">Non serve un altro algoritmo: si cambia il <strong>confronto</strong>.</li><li class="fragment">Selection: si cerca il massimo, <code>&gt;</code> al posto di <code>&lt;</code>.</li><li class="fragment">Bubble e insertion: si rovescia il confronto.</li><li class="fragment">Si cambia anche il nome della variabile, per chiarezza.</li></ul></div></div>
+                    <aside class="notes">Un solo carattere cambiato nel confronto.</aside>
+                </section>
+                <section>
+                    <h2>Ordinare tuple per un campo</h2>
+                    <div class="columns"><div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>def insertion_sort_per_voto(studenti: list[tuple[str, float]]) -&gt; None:
+    for i in range(1, len(studenti)):
+        corrente: tuple[str, float] = studenti[i]
+        j: int = i - 1
+        while j &gt;= 0 and studenti[j][1] &gt; corrente[1]:
+            studenti[j + 1] = studenti[j]
+            j -= 1
+        studenti[j + 1] = corrente
+
+classe: list[tuple[str, float]] = [("Anna", 27.5), ("Marco", 22.0),
+                                   ("Luca", 30.0), ("Giulia", 24.5)]
+insertion_sort_per_voto(classe)
+print(classe)
+# [('Marco', 22.0), ('Giulia', 24.5), ('Anna', 27.5), ('Luca', 30.0)]</code></pre></div><div class="col-40"><ul><li class="fragment">Le tuple sono <code>(nome, voto)</code>.</li><li class="fragment">Il confronto riguarda il campo <code>[1]</code>: <code>studenti[j][1]</code>.</li><li class="fragment">Si spostano le tuple intere: nome e voto restano insieme.</li><li class="fragment">Per un altro campo basta cambiare l'indice.</li></ul></div></div>
+                    <aside class="notes">Stesso insertion sort, cambia solo il confronto e il tipo degli elementi.</aside>
+                </section>
+                <section>
+                    <div class="tag tag-esercizio">Esercizi in aula</div>
+                    <h2>Esercizi in aula</h2>
+                    <ol><li><code>coppie_vicine(valori, soglia) -&gt; int</code>: conta le coppie con differenza &le; soglia. Prova: <code>[24, 30, 27, 21, 28, 26]</code>, soglia 2: 5.</li><li><code>somme_righe(tabella)</code> e <code>somme_colonne(tabella)</code> per la tabella dei voti: <code>[83, 80, 78, 73]</code> e <code>[103, 108, 103]</code>.</li><li><code>selection_sort(valori) -&gt; None</code>: verificatelo con <code>assert</code> confrontando con <code>sorted()</code>.</li></ol>
+                    <aside class="notes">Tempo: una ventina di minuti. Soluzioni in esercizi.py (A1-A3). Girare tra i banchi chiedendo la tabella dei valori di i e j.</aside>
+                </section>
+                <section>
+                    <h2>Domande di verifica</h2>
+                    <ul><li class="fragment">Quante volte gira il corpo con <code>range(5)</code> e <code>range(8)</code>?</li><li class="fragment">Perché nelle coppie <code>j</code> parte da <code>i + 1</code>?</li><li class="fragment">Dove va scritto <code>somma = 0</code> in una somma per riga?</li><li class="fragment">Perché una funzione che ordina sul posto restituisce <code>None</code>?</li><li class="fragment">A cosa serve <code>scambi</code> nel bubble sort? Perché l'insertion sort usa un <code>while</code>?</li></ul>
+                    <aside class="notes">Risposte: 40; per non confrontare un elemento con sé stesso e non ripetere le coppie; dentro il ciclo esterno; la lista viene cambiata, non ne esce una nuova; per uscire presto, e perché non si sa quanti spostamenti servono.</aside>
+                </section>
+                <section>
+                    <h2>Riepilogo</h2>
+                    <ul><li class="fragment"><strong>Ciclo annidato</strong>: l'interno gira per intero a ogni giro dell'esterno. Corpo: <code>n · m</code> volte.</li><li class="fragment"><strong>Coppie senza ripetizioni</strong>: <code>j</code> da <code>i + 1</code>, cioè <code>n · (n − 1) / 2</code> coppie.</li><li class="fragment"><strong>Tabelle</strong>: <code>tabella[r][c]</code>, somme per riga e per colonna. Accumulatori per riga: si azzerano dentro il ciclo esterno.</li><li class="fragment"><strong>Selection</strong>: minimo del resto in posizione <code>i</code>. <strong>Bubble</strong>: scambia i vicini, esce se non scambia. <strong>Insertion</strong>: inserisce nella parte ordinata.</li><li class="fragment">Decrescente o per un campo: si cambia solo il <strong>confronto</strong>. In pratica: <code>sorted()</code> e <code>.sort()</code>.</li></ul><div class="box box-green fragment">Giovedì 17/12, laboratorio L06: cicli annidati e ordinamento. In dispensa: Per approfondire.</div>
+                    <aside class="notes">Gli argomenti non fatti a lezione (rango, duplicati, contingenza, finestre, stabilità, mediana) sono nella dispensa in Per approfondire: in programma, da studiare da soli.</aside>
+                </section>
+            </section>
+
+
+            <!-- Slide di navigazione -->
+            <section class="nav-slide">
+                <section>
+                    <h2>Navigazione</h2>
+                    <div style="display: flex; flex-direction: column; gap: 1.2rem; align-items: center; margin-top: 2rem; font-size: 0.95em;">
+                        <div><a href="../index.html" style="color: var(--accent);">&#127968; Home del corso</a></div><div><a href="T15_cicli_annidati_ordinamento.pdf" style="color: #475569;">&#11015; Scarica PDF</a></div><div><a href="T14_esercitazione_facsimile.html" style="color: var(--accent);">&larr; T14: Esercitazione: facsimile d'esame</a></div><div><a href="L05_classi_oggetti.html" style="color: var(--accent);">L05: Classi e oggetti &rarr;</a></div><div><a href="../dispense/frontali/T15_cicli_annidati_ordinamento.html" style="color: #16a34a;">&#128214; Dispensa</a></div><div><a href="../codice/T15_cicli_annidati_ordinamento/esercizi.html" style="color: #d97706;">&#128187; Codice</a></div>
+                    </div>
+                </section>
+            </section>
+
+    </div>
+        <div class="slide-footer">Sistemi di Elaborazione &mdash; T15 &middot; <a class="pdf-link" href="T15_cicli_annidati_ordinamento.pdf">Scarica PDF</a></div>
+    </div>
+
+    <script src="vendor/reveal.js"></script>
+    <script src="vendor/plugin/highlight/highlight.js"></script>
+    <script src="vendor/plugin/notes/notes.js"></script>
+    <script src="proiettore.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: 'c/t',
+            width: 1280,
+            height: 720,
+            margin: 0.08,
+            transition: 'slide',
+            transitionSpeed: 'fast',
+            plugins: [RevealHighlight, RevealNotes],
+            highlight: {
+                highlightOnLoad: true
+            }
+        });
+    </script>
+</body>
+</html>

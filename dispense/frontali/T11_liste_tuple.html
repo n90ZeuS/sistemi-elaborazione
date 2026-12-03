@@ -204,7 +204,7 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="../laboratori/L02_cicli_comprehension_stringhe.html">← L02</a> &bull; <a href="T12_dizionari_set_mutabilita.html">T12 →</a> &bull; <a href="../../presentazioni/T11_liste_tuple.html">Presentazione</a></nav>
+<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="../laboratori/L02_cicli_comprehension_stringhe.html">← L02</a> &bull; <a href="T12_funzioni_fondamenti.html">T12 →</a> &bull; <a href="../../presentazioni/T11_liste_tuple.html">Presentazione</a></nav>
 <h1>T11 — Liste e tuple</h1>
 <a class="download-link" href="T11_liste_tuple.pdf" download>Scarica PDF</a>
 <h1>Lezione 11 — Liste e tuple</h1>
@@ -432,7 +432,7 @@ dati_lavoro[<span class="mi">0</span>][<span class="mi">0</span>] <span class="o
 <span class="cm"># CORRETTO</span>
 dati_lavoro <span class="op">=</span> copy.deepcopy(dati_originali)
 dati_lavoro[<span class="mi">0</span>][<span class="mi">0</span>] <span class="op">=</span> <span class="mi">0.0</span>  <span class="cm"># dati_originali resta intatta</span></code></pre>
-<p>Regola pratica: se la lista contiene solo tipi immutabili (int, float, str, tuple), basta <code>copy()</code>. Se contiene oggetti mutabili (altre liste, dizionari), serve <code>deepcopy()</code>.</p>
+<p>Regola pratica: se la lista contiene solo tipi immutabili (int, float, str, tuple), basta <code>copy()</code>. Se contiene oggetti mutabili (ad esempio altre liste), serve <code>deepcopy()</code>.</p>
 <hr>
 <h2>Tuple: sequenze ordinate e immutabili</h2>
 <p>Le <strong>tuple</strong> sono simili alle liste, ma con una differenza fondamentale: sono <strong>immutabili</strong>. Una volta create, non potete aggiungere, rimuovere o modificare i loro elementi.</p>
@@ -448,23 +448,12 @@ lon: <span class="nb">float</span> <span class="op">=</span> coordinate[<span cl
 <p>Ma il tentativo di modifica fallisce:</p>
 <pre><code>coordinate[<span class="mi">0</span>] <span class="op">=</span> <span class="mi">41.9028</span>  <span class="cm"># TypeError: &#x27;tuple&#x27; object does not support item assignment</span></code></pre>
 <h3>Perché esistono le tuple?</h3>
-<p>Se le liste possono fare tutto ciò che fanno le tuple (e di più), perché esistono le tuple? Tre motivi.</p>
+<p>Se le liste possono fare tutto ciò che fanno le tuple (e di più), perché esistono le tuple? Due motivi.</p>
 <p><strong>1. Garanzia di immutabilità.</strong> Quando passate una tupla a una funzione, avete la certezza che la funzione non potrà modificare i dati. Questo rende il codice più sicuro e facile da ragionare. È un contratto: "questi dati non cambieranno".</p>
 <pre><code><span class="kw">def</span> <span class="fn">distanza_da_origine</span>(<span class="fn">punto</span>: <span class="nb">tuple</span>[<span class="nb">float</span>, <span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">float</span>:
     <span class="st">&quot;&quot;&quot;Non può modificare il punto — è una tupla.&quot;&quot;&quot;</span>
     <span class="kw">return</span> (punto[<span class="mi">0</span>] <span class="op">*</span><span class="op">*</span> <span class="mi">2</span> <span class="op">+</span> punto[<span class="mi">1</span>] <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>) <span class="op">*</span><span class="op">*</span> <span class="mi">0.5</span></code></pre>
-<p><strong>2. Hashabilità.</strong> Le tuple (purché contengano solo elementi immutabili) sono <em>hashable</em>, cioè possono essere usate come chiavi di dizionario o elementi di un insieme (<code>set</code>). Le liste no.</p>
-<pre><code><span class="cm"># Le tuple possono essere chiavi di dizionario</span>
-posizioni: <span class="nb">dict</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>], <span class="nb">str</span>] <span class="op">=</span> {
-    (<span class="mi">0</span>, <span class="mi">0</span>): <span class="st">&quot;origine&quot;</span>,
-    (<span class="mi">1</span>, <span class="mi">0</span>): <span class="st">&quot;destra&quot;</span>,
-    (<span class="mi">0</span>, <span class="mi">1</span>): <span class="st">&quot;sopra&quot;</span>,
-}
-
-<span class="cm"># Le liste NO</span>
-<span class="cm"># {[0, 0]: &quot;origine&quot;}  # TypeError: unhashable type: &#x27;list&#x27;</span></code></pre>
-<p>Questo è fondamentale quando dovrete contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.</p>
-<p><strong>3. Efficienza.</strong> Le tuple occupano meno memoria delle liste e sono leggermente più veloci da creare e accedere. Per dati che non devono cambiare, sono la scelta appropriata.</p>
+<p><strong>2. Efficienza.</strong> Le tuple occupano meno memoria delle liste e sono leggermente più veloci da creare e accedere. Per dati che non devono cambiare, sono la scelta appropriata.</p>
 <hr>
 <h2>Unpacking: assegnamento multiplo</h2>
 <p>L'<strong>unpacking</strong> (spacchettamento) permette di assegnare gli elementi di una tupla (o lista) a variabili separate in un'unica istruzione:</p>
@@ -640,12 +629,15 @@ media_temp: <span class="nb">float</span> <span class="op">=</span> <span class=
 <span class="nb">print</span>(<span class="st">f&quot;Temperatura media: {media_temp:.1f}°C&quot;</span>)
 
 <span class="cm"># Trovare il rilevamento con temperatura massima</span>
-piu_caldo: Misurazione <span class="op">=</span> <span class="nb">max</span>(rilevamenti, key<span class="op">=</span><span class="kw">lambda</span> m: m.temperatura)
+piu_caldo: Misurazione <span class="op">=</span> rilevamenti[temperature.index(<span class="nb">max</span>(temperature))]
 <span class="nb">print</span>(<span class="st">f&quot;Picco: {piu_caldo.temperatura}°C alle {piu_caldo.ora}&quot;</span>)</code></pre>
 <h3>Frequenze con liste e conteggio</h3>
 <pre><code><span class="kw">def</span> <span class="fn">distribuzione_frequenze</span>(<span class="fn">dati</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]]:
     <span class="st">&quot;&quot;&quot;Restituisce coppie (valore, frequenza) ordinate per valore.&quot;&quot;&quot;</span>
-    valori_unici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> <span class="nb">sorted</span>(<span class="nb">set</span>(dati))
+    valori_unici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> valore <span class="kw">in</span> <span class="nb">sorted</span>(dati):
+        <span class="kw">if</span> valore <span class="kw">not</span> <span class="kw">in</span> valori_unici:
+            valori_unici.append(valore)
     frequenze: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]] <span class="op">=</span> []
     <span class="kw">for</span> valore <span class="kw">in</span> valori_unici:
         freq: <span class="nb">int</span> <span class="op">=</span> dati.count(valore)
@@ -676,7 +668,7 @@ voti_esame: <span class="nb">list</span>[<span class="nb">int</span>] <span clas
 <li><strong>Quando serve <code>copy.deepcopy()</code> invece di <code>copy()</code> o slicing?</strong> Fate un esempio con una lista di liste.</li>
 </ol>
 <ol>
-<li><strong>Elencate tre motivi per cui esistono le tuple, nonostante le liste sembrino più versatili.</strong></li>
+<li><strong>Elencate due motivi per cui esistono le tuple, nonostante le liste sembrino più versatili.</strong></li>
 </ol>
 <ol>
 <li><strong>Cos'è l'unpacking e perché è utile quando una funzione restituisce più valori?</strong></li>
@@ -713,14 +705,6 @@ voti_esame: <span class="nb">list</span>[<span class="nb">int</span>] <span clas
 <ol>
 <li>Scrivete una funzione <code>normalizza(valori: list[float]) -> list[float]</code> che restituisce una nuova lista in cui ogni valore e' stato trasformato con la normalizzazione z-score: z = (x - media) / deviazione_standard. Calcolate media e deviazione standard manualmente (senza librerie).</li>
 </ol>
-<ol>
-<li>Implementate una funzione <code>tabella_contingenza(var1: list[str], var2: list[str]) -> dict[tuple[str, str], int]</code> che, date due liste di variabili categoriali della stessa lunghezza, restituisce un dizionario dove le chiavi sono tuple <code>(valore_var1, valore_var2)</code> e i valori sono le frequenze congiunte. Testatela con dati inventati (es. genere e preferenza).</li>
-</ol>
-<pre><code>   genere: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>]
-   sport: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;tennis&quot;</span>, <span class="st">&quot;tennis&quot;</span>, <span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;nuoto&quot;</span>, <span class="st">&quot;nuoto&quot;</span>, <span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;tennis&quot;</span>]
-
-   tabella: <span class="nb">dict</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>], <span class="nb">int</span>] <span class="op">=</span> tabella_contingenza(genere, sport)
-   <span class="cm"># Dovrebbe produrre: {(&quot;M&quot;, &quot;calcio&quot;): 2, (&quot;F&quot;, &quot;tennis&quot;): 3, ...}</span></code></pre>
 <h3>Comprehension e stringhe</h3>
 <ol>
 <li>Data <code>numeri: list[int] = list(range(1, 11))</code>, scrivete una list comprehension che produca i numeri pari moltiplicati per 3. Risultato atteso: <code>[6, 12, 18, 24, 30]</code>.</li>
@@ -742,7 +726,33 @@ voti_esame: <span class="nb">list</span>[<span class="nb">int</span>] <span clas
 <ol>
 <li><strong>L'unpacking e le tuple</strong> diventeranno ancora piu' utili quando vedrete le funzioni in dettaglio. Restituire piu' valori come tupla e spacchettarli nel chiamante e' un idioma Python cosi' frequente che diventa seconda natura.</li>
 </ol>
-<p>Nella prossima lezione esploreremo i <strong>dizionari e gli insiemi</strong> — strutture dati che non si basano sull'ordine posizionale ma su chiavi e appartenenza, aprendo la porta a un modo completamente diverso di organizzare i dati.</p>
-<nav class="bottom-nav"><span><a href="../laboratori/L02_cicli_comprehension_stringhe.html">← L02</a></span><span><a href="../../index.html">Home</a></span><span><a href="T12_dizionari_set_mutabilita.html">T12 →</a></span></nav>
+<p>In fondo trovate alcuni approfondimenti fuori programma.</p>
+<hr>
+<h2>Approfondimenti — fuori programma</h2>
+<blockquote>
+<p>Questa parte non fa parte del programma d'esame.</p>
+</blockquote>
+<h3>Hashabilità delle tuple</h3>
+<p>Le tuple (purché contengano solo elementi immutabili) sono <em>hashable</em>, cioè possono essere usate come chiavi di dizionario o elementi di un insieme (<code>set</code>). Le liste no.</p>
+<pre><code><span class="cm"># Le tuple possono essere chiavi di dizionario</span>
+posizioni: <span class="nb">dict</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>], <span class="nb">str</span>] <span class="op">=</span> {
+    (<span class="mi">0</span>, <span class="mi">0</span>): <span class="st">&quot;origine&quot;</span>,
+    (<span class="mi">1</span>, <span class="mi">0</span>): <span class="st">&quot;destra&quot;</span>,
+    (<span class="mi">0</span>, <span class="mi">1</span>): <span class="st">&quot;sopra&quot;</span>,
+}
+
+<span class="cm"># Le liste NO</span>
+<span class="cm"># {[0, 0]: &quot;origine&quot;}  # TypeError: unhashable type: &#x27;list&#x27;</span></code></pre>
+<p>Questo è fondamentale quando dovrete contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.</p>
+<h3>Domande ed esercizi fuori programma</h3>
+<ol>
+<li>Implementate una funzione <code>tabella_contingenza(var1: list[str], var2: list[str]) -> dict[tuple[str, str], int]</code> che, date due liste di variabili categoriali della stessa lunghezza, restituisce un dizionario dove le chiavi sono tuple <code>(valore_var1, valore_var2)</code> e i valori sono le frequenze congiunte. Testatela con dati inventati (es. genere e preferenza).</li>
+</ol>
+<pre><code>   genere: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>]
+   sport: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;tennis&quot;</span>, <span class="st">&quot;tennis&quot;</span>, <span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;nuoto&quot;</span>, <span class="st">&quot;nuoto&quot;</span>, <span class="st">&quot;calcio&quot;</span>, <span class="st">&quot;tennis&quot;</span>]
+
+   tabella: <span class="nb">dict</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>], <span class="nb">int</span>] <span class="op">=</span> tabella_contingenza(genere, sport)
+   <span class="cm"># Dovrebbe produrre: {(&quot;M&quot;, &quot;calcio&quot;): 2, (&quot;F&quot;, &quot;tennis&quot;): 3, ...}</span></code></pre>
+<nav class="bottom-nav"><span><a href="../laboratori/L02_cicli_comprehension_stringhe.html">← L02</a></span><span><a href="../../index.html">Home</a></span><span><a href="T12_funzioni_fondamenti.html">T12 →</a></span></nav>
 </body>
 </html>

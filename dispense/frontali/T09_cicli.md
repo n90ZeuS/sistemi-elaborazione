@@ -296,7 +296,7 @@ print(f"minimo: {minimo:.2f}")
 print(f"massimo: {massimo:.2f}")
 ```
 
-Nella lezione sulle funzioni (T13) trasformeremo questo programma in una funzione riutilizzabile. Più avanti vedremo che NumPy fa tutto questo in una riga (`np.mean()`, `np.var()`, ecc.) — ma è fondamentale capire cosa succede *sotto*.
+Nella lezione sulle funzioni (T12) trasformeremo questo programma in una funzione riutilizzabile. Più avanti vedremo che NumPy fa tutto questo in una riga (`np.mean()`, `np.var()`, ecc.) — ma è fondamentale capire cosa succede *sotto*.
 
 ---
 

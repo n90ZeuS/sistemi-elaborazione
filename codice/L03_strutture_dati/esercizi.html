@@ -216,10 +216,9 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 
 
 <span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-riscaldamento"># RISCALDAMENTO: dieci passi sulle strutture dati — riscaldamento.py</span>
+<span class="cm" id="sol-riscaldamento"># RISCALDAMENTO: sei passi su liste e tuple — riscaldamento.py</span>
 <span class="cm"># ============================================================================</span>
 <span class="nb">print</span>(<span class="st">&quot;--- Riscaldamento ---&quot;</span>)
-<span class="kw">from</span> collections <span class="kw">import</span> Counter, defaultdict
 
 <span class="cm"># Passo 1 — Lista: leggere gli elementi</span>
 corsi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Analisi&quot;</span>, <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;Informatica&quot;</span>, <span class="st">&quot;Inglese&quot;</span>]
@@ -271,6 +270,137 @@ nome, cfu, voto <span class="op">=</span> esame
 <span class="nb">print</span>(<span class="st">f&quot;Elementi: {len(esame)}, primo: {esame[0]}&quot;</span>)
 <span class="cm"># esame[2] = 30   # TypeError: &#x27;tuple&#x27; object does not support item assignment</span>
 
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-voti_appello"># ESERCIZIO 1: l&#x27;appello di statistica — voti_appello.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 1: L&#x27;appello di Statistica ---&quot;</span>)
+SOGLIA: <span class="nb">int</span> <span class="op">=</span> <span class="mi">18</span>
+
+testo: <span class="nb">str</span> <span class="op">=</span> <span class="nb">input</span>(<span class="st">&quot;Voti separati da spazi: &quot;</span>)
+voti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="nb">int</span>(v) <span class="kw">for</span> v <span class="kw">in</span> testo.split()]
+promossi: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [v <span class="kw">for</span> v <span class="kw">in</span> voti <span class="kw">if</span> v <span class="op">&gt;</span><span class="op">=</span> SOGLIA]
+
+<span class="nb">print</span>(<span class="st">f&quot;Voti ordinati: {sorted(voti)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Presenti: {len(voti)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Media: {sum(voti) / len(voti):.1f}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Minimo: {min(voti)}  Massimo: {max(voti)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Promossi: {len(promossi)} ({len(promossi) / len(voti):.1%})&quot;</span>)
+<span class="kw">if</span> <span class="nb">len</span>(promossi) <span class="op">&gt;</span> <span class="mi">0</span>:
+    media_p: <span class="nb">float</span> <span class="op">=</span> <span class="nb">sum</span>(promossi) <span class="op">/</span> <span class="nb">len</span>(promossi)
+    <span class="nb">print</span>(<span class="st">f&quot;Media dei promossi: {media_p:.1f}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;=&quot;</span> <span class="op">*</span> <span class="mi">60</span>)
+<span class="nb">print</span>(<span class="st">&quot;Fine degli esercizi del laboratorio 03&quot;</span>)
+<span class="nb">print</span>(<span class="st">&quot;=&quot;</span> <span class="op">*</span> <span class="mi">60</span>)
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-coda_mensa"># EXTRA 1: la coda in mensa — coda_mensa.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 1: La coda in mensa ---&quot;</span>)
+coda: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Bruno&quot;</span>, <span class="st">&quot;Carla&quot;</span>]
+eventi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;arriva Davide&quot;</span>, <span class="st">&quot;servito&quot;</span>, <span class="st">&quot;arriva Elena&quot;</span>,
+                     <span class="st">&quot;esce Bruno&quot;</span>, <span class="st">&quot;davanti Franco Elena&quot;</span>,
+                     <span class="st">&quot;servito&quot;</span>, <span class="st">&quot;esce Zeno&quot;</span>]
+serviti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+
+<span class="kw">for</span> evento <span class="kw">in</span> eventi:
+    parti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> evento.split()
+    azione: <span class="nb">str</span> <span class="op">=</span> parti[<span class="mi">0</span>]
+    <span class="kw">if</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;arriva&quot;</span>:
+        coda.append(parti[<span class="mi">1</span>])
+    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;servito&quot;</span>:
+        <span class="kw">if</span> <span class="nb">len</span>(coda) <span class="op">&gt;</span> <span class="mi">0</span>:
+            serviti.append(coda.pop(<span class="mi">0</span>))
+        <span class="kw">else</span>:
+            <span class="nb">print</span>(<span class="st">&quot;Nessuno da servire&quot;</span>)
+    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;esce&quot;</span> <span class="kw">and</span> parti[<span class="mi">1</span>] <span class="kw">in</span> coda:
+        coda.remove(parti[<span class="mi">1</span>])
+    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;davanti&quot;</span> <span class="kw">and</span> parti[<span class="mi">2</span>] <span class="kw">in</span> coda:
+        coda.insert(coda.index(parti[<span class="mi">2</span>]), parti[<span class="mi">1</span>])
+    <span class="kw">else</span>:
+        <span class="nb">print</span>(<span class="st">f&quot;Evento non valido: {evento}&quot;</span>)
+    <span class="nb">print</span>(<span class="st">f&quot;{evento} -&gt; {coda}&quot;</span>)
+
+<span class="nb">print</span>(<span class="st">f&quot;Serviti: {serviti}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Ancora in coda: {len(coda)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-libretto"># EXTRA 2: il libretto — libretto.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 2: Il libretto ---&quot;</span>)
+libretto: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">int</span>, <span class="nb">int</span>]] <span class="op">=</span> [
+    (<span class="st">&quot;Analisi 1&quot;</span>, <span class="mi">24</span>, <span class="mi">9</span>),
+    (<span class="st">&quot;Statistica 1&quot;</span>, <span class="mi">28</span>, <span class="mi">9</span>),
+    (<span class="st">&quot;Informatica&quot;</span>, <span class="mi">30</span>, <span class="mi">6</span>),
+    (<span class="st">&quot;Economia politica&quot;</span>, <span class="mi">22</span>, <span class="mi">9</span>),
+    (<span class="st">&quot;Algebra lineare&quot;</span>, <span class="mi">27</span>, <span class="mi">6</span>),
+]
+
+somma_voti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+somma_pesata: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+cfu_totali: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> esame, voto, cfu <span class="kw">in</span> libretto:
+    <span class="nb">print</span>(<span class="st">f&quot;{esame}: {voto} ({cfu} CFU)&quot;</span>)
+    somma_voti <span class="op">+</span><span class="op">=</span> voto
+    somma_pesata <span class="op">+</span><span class="op">=</span> voto <span class="op">*</span> cfu
+    cfu_totali <span class="op">+</span><span class="op">=</span> cfu
+
+media: <span class="nb">float</span> <span class="op">=</span> somma_voti <span class="op">/</span> <span class="nb">len</span>(libretto)
+ponderata: <span class="nb">float</span> <span class="op">=</span> somma_pesata <span class="op">/</span> cfu_totali
+<span class="nb">print</span>(<span class="st">f&quot;CFU totali: {cfu_totali}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Media aritmetica: {media:.2f}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Media ponderata: {ponderata:.2f}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Base di laurea: {ponderata * 110 / 30:.1f}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-descrittive"># EXTRA 3: ore di studio — descrittive.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 3: Ore di studio ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">descrittive</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">float</span>, <span class="nb">float</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce media, mediana e deviazione standard.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    media: <span class="nb">float</span> <span class="op">=</span> <span class="nb">sum</span>(valori) <span class="op">/</span> n
+    ordinati: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> <span class="nb">sorted</span>(valori)
+    <span class="kw">if</span> n <span class="op">%</span> <span class="mi">2</span> <span class="op">=</span><span class="op">=</span> <span class="mi">1</span>:
+        mediana: <span class="nb">float</span> <span class="op">=</span> ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span>]
+    <span class="kw">else</span>:
+        mediana <span class="op">=</span> (ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span> <span class="op">-</span> <span class="mi">1</span>] <span class="op">+</span> ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span>]) <span class="op">/</span> <span class="mi">2</span>
+    scarti: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [(x <span class="op">-</span> media) <span class="op">*</span><span class="op">*</span> <span class="mi">2</span> <span class="kw">for</span> x <span class="kw">in</span> valori]
+    dev_std: <span class="nb">float</span> <span class="op">=</span> (<span class="nb">sum</span>(scarti) <span class="op">/</span> (n <span class="op">-</span> <span class="mi">1</span>)) <span class="op">*</span><span class="op">*</span> <span class="mi">0.5</span>
+    <span class="kw">return</span> media, mediana, dev_std
+
+
+ore_studio: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">list</span>[<span class="nb">float</span>]]] <span class="op">=</span> [
+    (<span class="st">&quot;Primo anno&quot;</span>, [<span class="mi">12</span>, <span class="mi">15</span>, <span class="mi">8</span>, <span class="mi">20</span>, <span class="mi">10</span>, <span class="mi">14</span>, <span class="mi">9</span>]),
+    (<span class="st">&quot;Secondo anno&quot;</span>, [<span class="mi">18</span>, <span class="mi">22</span>, <span class="mi">15</span>, <span class="mi">25</span>, <span class="mi">30</span>, <span class="mi">16</span>]),
+    (<span class="st">&quot;Terzo anno&quot;</span>, [<span class="mi">20</span>, <span class="mi">8</span>, <span class="mi">35</span>, <span class="mi">12</span>, <span class="mi">28</span>, <span class="mi">6</span>, <span class="mi">14</span>, <span class="mi">25</span>]),
+]
+
+<span class="kw">for</span> anno, ore <span class="kw">in</span> ore_studio:
+    media, mediana, dev_std <span class="op">=</span> descrittive(ore)
+    <span class="nb">print</span>(<span class="st">f&quot;{anno}: media {media:.1f}, mediana {mediana:.1f}, &quot;</span>
+          <span class="st">f&quot;dev. std {dev_std:.2f}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># =====================================================================</span>
+<span class="cm"># FUORI PROGRAMMA — non fa parte del programma d&#x27;esame</span>
+<span class="cm"># =====================================================================</span>
+
+<span class="cm"># ============================================================================</span>
+<span class="cm"># RISCALDAMENTO, passi 7-10: dizionari, set, Counter, defaultdict</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Riscaldamento, passi 7-10 ---&quot;</span>)
+<span class="kw">from</span> collections <span class="kw">import</span> Counter, defaultdict
+
 <span class="cm"># Passo 7 — Dizionario: chiavi e valori</span>
 crediti: <span class="nb">dict</span>[<span class="nb">str</span>, <span class="nb">int</span>] <span class="op">=</span> {<span class="st">&quot;Analisi&quot;</span>: <span class="mi">9</span>, <span class="st">&quot;Statistica&quot;</span>: <span class="mi">6</span>}
 crediti[<span class="st">&quot;Informatica&quot;</span>] <span class="op">=</span> <span class="mi">9</span>
@@ -311,27 +441,6 @@ per_nome: defaultdict[<span class="nb">str</span>, <span class="nb">list</span>[
     per_nome[chi].append(v)
 <span class="kw">for</span> chi, lista <span class="kw">in</span> per_nome.items():
     <span class="nb">print</span>(<span class="st">f&quot;{chi}: {lista}&quot;</span>)
-<span class="nb">print</span>()
-
-
-<span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-voti_appello"># ESERCIZIO 1: l&#x27;appello di statistica — voti_appello.py</span>
-<span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 1: L&#x27;appello di Statistica ---&quot;</span>)
-SOGLIA: <span class="nb">int</span> <span class="op">=</span> <span class="mi">18</span>
-
-testo: <span class="nb">str</span> <span class="op">=</span> <span class="nb">input</span>(<span class="st">&quot;Voti separati da spazi: &quot;</span>)
-voti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="nb">int</span>(v) <span class="kw">for</span> v <span class="kw">in</span> testo.split()]
-promossi: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [v <span class="kw">for</span> v <span class="kw">in</span> voti <span class="kw">if</span> v <span class="op">&gt;</span><span class="op">=</span> SOGLIA]
-
-<span class="nb">print</span>(<span class="st">f&quot;Voti ordinati: {sorted(voti)}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Presenti: {len(voti)}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Media: {sum(voti) / len(voti):.1f}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Minimo: {min(voti)}  Massimo: {max(voti)}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Promossi: {len(promossi)} ({len(promossi) / len(voti):.1%})&quot;</span>)
-<span class="kw">if</span> <span class="nb">len</span>(promossi) <span class="op">&gt;</span> <span class="mi">0</span>:
-    media_p: <span class="nb">float</span> <span class="op">=</span> <span class="nb">sum</span>(promossi) <span class="op">/</span> <span class="nb">len</span>(promossi)
-    <span class="nb">print</span>(<span class="st">f&quot;Media dei promossi: {media_p:.1f}&quot;</span>)
 <span class="nb">print</span>()
 
 
@@ -595,47 +704,9 @@ possibili: <span class="nb">set</span>[<span class="nb">int</span>] <span class=
 
 
 <span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;=&quot;</span> <span class="op">*</span> <span class="mi">60</span>)
-<span class="nb">print</span>(<span class="st">&quot;Fine degli esercizi del laboratorio 03&quot;</span>)
-<span class="nb">print</span>(<span class="st">&quot;=&quot;</span> <span class="op">*</span> <span class="mi">60</span>)
-
+<span class="cm" id="sol-tre_corsi"># EXTRA 4: chi segue cosa — tre_corsi.py</span>
 <span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-coda_mensa"># EXTRA 1: la coda in mensa — coda_mensa.py</span>
-<span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Extra 1: La coda in mensa ---&quot;</span>)
-coda: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Bruno&quot;</span>, <span class="st">&quot;Carla&quot;</span>]
-eventi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;arriva Davide&quot;</span>, <span class="st">&quot;servito&quot;</span>, <span class="st">&quot;arriva Elena&quot;</span>,
-                     <span class="st">&quot;esce Bruno&quot;</span>, <span class="st">&quot;davanti Franco Elena&quot;</span>,
-                     <span class="st">&quot;servito&quot;</span>, <span class="st">&quot;esce Zeno&quot;</span>]
-serviti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
-
-<span class="kw">for</span> evento <span class="kw">in</span> eventi:
-    parti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> evento.split()
-    azione: <span class="nb">str</span> <span class="op">=</span> parti[<span class="mi">0</span>]
-    <span class="kw">if</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;arriva&quot;</span>:
-        coda.append(parti[<span class="mi">1</span>])
-    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;servito&quot;</span>:
-        <span class="kw">if</span> <span class="nb">len</span>(coda) <span class="op">&gt;</span> <span class="mi">0</span>:
-            serviti.append(coda.pop(<span class="mi">0</span>))
-        <span class="kw">else</span>:
-            <span class="nb">print</span>(<span class="st">&quot;Nessuno da servire&quot;</span>)
-    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;esce&quot;</span> <span class="kw">and</span> parti[<span class="mi">1</span>] <span class="kw">in</span> coda:
-        coda.remove(parti[<span class="mi">1</span>])
-    <span class="kw">elif</span> azione <span class="op">=</span><span class="op">=</span> <span class="st">&quot;davanti&quot;</span> <span class="kw">and</span> parti[<span class="mi">2</span>] <span class="kw">in</span> coda:
-        coda.insert(coda.index(parti[<span class="mi">2</span>]), parti[<span class="mi">1</span>])
-    <span class="kw">else</span>:
-        <span class="nb">print</span>(<span class="st">f&quot;Evento non valido: {evento}&quot;</span>)
-    <span class="nb">print</span>(<span class="st">f&quot;{evento} -&gt; {coda}&quot;</span>)
-
-<span class="nb">print</span>(<span class="st">f&quot;Serviti: {serviti}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Ancora in coda: {len(coda)}&quot;</span>)
-<span class="nb">print</span>()
-
-
-<span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-tre_corsi"># EXTRA 2: chi segue cosa — tre_corsi.py</span>
-<span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Extra 2: Chi segue cosa ---&quot;</span>)
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 4: Chi segue cosa ---&quot;</span>)
 <span class="kw">from</span> collections <span class="kw">import</span> Counter
 
 statistica: <span class="nb">set</span>[<span class="nb">str</span>] <span class="op">=</span> {<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Bruno&quot;</span>, <span class="st">&quot;Chiara&quot;</span>, <span class="st">&quot;Davide&quot;</span>,
@@ -663,39 +734,9 @@ un_corso: <span class="nb">list</span>[<span class="nb">str</span>] <span class=
 
 
 <span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-libretto"># EXTRA 3: il libretto — libretto.py</span>
+<span class="cm" id="sol-contingenza"># EXTRA 5: scuola di provenienza ed esito — contingenza.py</span>
 <span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Extra 3: Il libretto ---&quot;</span>)
-libretto: <span class="nb">dict</span>[<span class="nb">str</span>, <span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]] <span class="op">=</span> {
-    <span class="st">&quot;Analisi 1&quot;</span>: (<span class="mi">24</span>, <span class="mi">9</span>),
-    <span class="st">&quot;Statistica 1&quot;</span>: (<span class="mi">28</span>, <span class="mi">9</span>),
-    <span class="st">&quot;Informatica&quot;</span>: (<span class="mi">30</span>, <span class="mi">6</span>),
-    <span class="st">&quot;Economia politica&quot;</span>: (<span class="mi">22</span>, <span class="mi">9</span>),
-    <span class="st">&quot;Algebra lineare&quot;</span>: (<span class="mi">27</span>, <span class="mi">6</span>),
-}
-
-somma_voti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
-somma_pesata: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
-cfu_totali: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
-<span class="kw">for</span> esame, (voto, cfu) <span class="kw">in</span> libretto.items():
-    <span class="nb">print</span>(<span class="st">f&quot;{esame}: {voto} ({cfu} CFU)&quot;</span>)
-    somma_voti <span class="op">+</span><span class="op">=</span> voto
-    somma_pesata <span class="op">+</span><span class="op">=</span> voto <span class="op">*</span> cfu
-    cfu_totali <span class="op">+</span><span class="op">=</span> cfu
-
-media: <span class="nb">float</span> <span class="op">=</span> somma_voti <span class="op">/</span> <span class="nb">len</span>(libretto)
-ponderata: <span class="nb">float</span> <span class="op">=</span> somma_pesata <span class="op">/</span> cfu_totali
-<span class="nb">print</span>(<span class="st">f&quot;CFU totali: {cfu_totali}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Media aritmetica: {media:.2f}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Media ponderata: {ponderata:.2f}&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;Base di laurea: {ponderata * 110 / 30:.1f}&quot;</span>)
-<span class="nb">print</span>()
-
-
-<span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-contingenza"># EXTRA 4: scuola di provenienza ed esito — contingenza.py</span>
-<span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Extra 4: Scuola di provenienza ed esito ---&quot;</span>)
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 5: Scuola di provenienza ed esito ---&quot;</span>)
 <span class="kw">from</span> collections <span class="kw">import</span> Counter
 
 scuola: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;liceo&quot;</span>, <span class="st">&quot;tecnico&quot;</span>, <span class="st">&quot;liceo&quot;</span>, <span class="st">&quot;altro&quot;</span>, <span class="st">&quot;liceo&quot;</span>,
@@ -716,37 +757,6 @@ per_scuola: Counter[<span class="nb">str</span>] <span class="op">=</span> Count
 totale_si: <span class="nb">int</span> <span class="op">=</span> superato.count(<span class="kw">True</span>)
 <span class="nb">print</span>(<span class="st">f&quot;Totale: {totale_si} su {len(superato)} &quot;</span>
       <span class="st">f&quot;({totale_si / len(superato):.1%})&quot;</span>)
-<span class="nb">print</span>()
-
-
-<span class="cm"># ============================================================================</span>
-<span class="cm" id="sol-descrittive"># EXTRA 5: ore di studio — descrittive.py</span>
-<span class="cm"># ============================================================================</span>
-<span class="nb">print</span>(<span class="st">&quot;--- Extra 5: Ore di studio ---&quot;</span>)
-<span class="kw">def</span> <span class="fn">descrittive</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">float</span>, <span class="nb">float</span>, <span class="nb">float</span>]:
-    <span class="st">&quot;&quot;&quot;Restituisce media, mediana e deviazione standard.&quot;&quot;&quot;</span>
-    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
-    media: <span class="nb">float</span> <span class="op">=</span> <span class="nb">sum</span>(valori) <span class="op">/</span> n
-    ordinati: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> <span class="nb">sorted</span>(valori)
-    <span class="kw">if</span> n <span class="op">%</span> <span class="mi">2</span> <span class="op">=</span><span class="op">=</span> <span class="mi">1</span>:
-        mediana: <span class="nb">float</span> <span class="op">=</span> ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span>]
-    <span class="kw">else</span>:
-        mediana <span class="op">=</span> (ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span> <span class="op">-</span> <span class="mi">1</span>] <span class="op">+</span> ordinati[n <span class="op">/</span><span class="op">/</span> <span class="mi">2</span>]) <span class="op">/</span> <span class="mi">2</span>
-    scarti: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [(x <span class="op">-</span> media) <span class="op">*</span><span class="op">*</span> <span class="mi">2</span> <span class="kw">for</span> x <span class="kw">in</span> valori]
-    dev_std: <span class="nb">float</span> <span class="op">=</span> (<span class="nb">sum</span>(scarti) <span class="op">/</span> (n <span class="op">-</span> <span class="mi">1</span>)) <span class="op">*</span><span class="op">*</span> <span class="mi">0.5</span>
-    <span class="kw">return</span> media, mediana, dev_std
-
-
-ore_studio: <span class="nb">dict</span>[<span class="nb">str</span>, <span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> {
-    <span class="st">&quot;Primo anno&quot;</span>: [<span class="mi">12</span>, <span class="mi">15</span>, <span class="mi">8</span>, <span class="mi">20</span>, <span class="mi">10</span>, <span class="mi">14</span>, <span class="mi">9</span>],
-    <span class="st">&quot;Secondo anno&quot;</span>: [<span class="mi">18</span>, <span class="mi">22</span>, <span class="mi">15</span>, <span class="mi">25</span>, <span class="mi">30</span>, <span class="mi">16</span>],
-    <span class="st">&quot;Terzo anno&quot;</span>: [<span class="mi">20</span>, <span class="mi">8</span>, <span class="mi">35</span>, <span class="mi">12</span>, <span class="mi">28</span>, <span class="mi">6</span>, <span class="mi">14</span>, <span class="mi">25</span>],
-}
-
-<span class="kw">for</span> anno, ore <span class="kw">in</span> ore_studio.items():
-    media, mediana, dev_std <span class="op">=</span> descrittive(ore)
-    <span class="nb">print</span>(<span class="st">f&quot;{anno}: media {media:.1f}, mediana {mediana:.1f}, &quot;</span>
-          <span class="st">f&quot;dev. std {dev_std:.2f}&quot;</span>)
 <span class="nb">print</span>()
 </code></pre>
 <nav class="bottom-nav"><span></span><span><a href="../../index.html">Home</a></span><span></span></nav>

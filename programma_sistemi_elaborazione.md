@@ -342,6 +342,9 @@
 
 ## PARTE 2 — Programmazione in Python
 
+> **Programma d'esame — parte di Python.** Le sezioni segnate *(fuori programma d'esame)* si vedono a lezione ma non sono chieste all'esame. In sintesi restano fuori: dizionari e set, funzioni come oggetti e lambda, moduli, `pip` e ambienti virtuali, file ed eccezioni (§2.5), NumPy, Pandas e grafici (§2.7). Della programmazione a oggetti sono in programma classi e istanze, attributi, costruttore (`__init__`), metodi e `__repr__`; restano fuori attributi di classe, altri metodi speciali, ereditarietà e `@property`.
+
+
 *Nota metodologica: i type hints vengono introdotti fin dalla prima lezione e usati sistematicamente in tutto il corso. Le best practice di scrittura del codice sono integrate in ogni argomento.*
 
 ---
@@ -459,13 +462,19 @@
   pari: list[int] = [x for x in range(100) if x % 2 == 0]
   ```
 - Perché esistono: esprimono un pattern molto comune (trasforma e/o filtra una sequenza) in modo dichiarativo — si dice cosa si vuole, non come ottenerlo
-- **Dict comprehension:** `{k: v for k, v in ...}`
-- **Set comprehension:** `{x for x in ...}`
+- *(fuori programma d'esame)* **Dict comprehension:** `{k: v for k, v in ...}`
+- *(fuori programma d'esame)* **Set comprehension:** `{x for x in ...}`
 - **Best practice:**
   - Le comprehension sono ottime per trasformazioni semplici
   - Se la logica diventa complessa (più di una condizione, comprehension annidate), meglio un ciclo esplicito: la leggibilità vince sulla concisione
   - Non usare comprehension per i side effect (non fare `[print(x) for x in lista]`)
 
+
+#### 2.2.5 Cicli annidati e algoritmi di ordinamento
+- **Cicli annidati:** tutte le coppie di elementi, coppie senza ripetizioni (il secondo indice parte da `i + 1`), tabelle come liste di liste (righe e colonne, somme per riga e per colonna), ricerca di duplicati
+- Quante volte gira il corpo di un ciclo annidato: n·m, n·(n−1)/2
+- **Algoritmi di ordinamento:** selection sort, bubble sort (con uscita anticipata), insertion sort — idea, esecuzione passo passo, codice come funzione che ordina la lista sul posto
+- Ordinare in modo decrescente o per un campo di una tupla cambiando il confronto; in pratica si usano `sorted()` e `.sort()`
 ---
 
 ### 2.3 Strutture dati
@@ -496,7 +505,7 @@
 - **Unpacking:** `lat, lon = coordinate` — funziona anche con le liste, ma è idiomatico con le tuple
 - **Applicazione:** coordinate, record di dati a struttura fissa, valori di ritorno multipli dalle funzioni
 
-#### 2.3.3 Dizionari
+#### 2.3.3 Dizionari *(fuori programma d'esame)*
 - Collezione di coppie **chiave-valore**, non ordinata (in realtà ordinata per inserimento dal Python 3.7+), mutabile
   ```python
   studente: dict[str, str | int] = {
@@ -511,7 +520,7 @@
 - `defaultdict` e `Counter` dal modulo `collections`: strumenti potentissimi per l'analisi dei dati
 - **Applicazione:** dataset riga per riga, conteggio frequenze, configurazioni, dati JSON
 
-#### 2.3.4 Set (insiemi)
+#### 2.3.4 Set (insiemi) *(fuori programma d'esame)*
 - Collezione **non ordinata di elementi unici** — direttamente ispirata agli insiemi matematici
   ```python
   valori_unici: set[int] = {1, 2, 3, 4, 5}
@@ -521,7 +530,7 @@
 - `frozenset`: la versione immutabile — può essere usata come chiave di dizionario
 - **Applicazione:** trovare valori unici in un dataset, intersezione tra gruppi di dati, confronto tra insiemi di categorie
 
-#### 2.3.5 Mutabilità vs immutabilità
+#### 2.3.5 Mutabilità vs immutabilità *(fuori programma d'esame)*
 - **Concetto chiave:** alcuni oggetti possono essere modificati dopo la creazione (mutabili), altri no (immutabili)
   - Mutabili: `list`, `dict`, `set`
   - Immutabili: `int`, `float`, `str`, `tuple`, `frozenset`
@@ -576,7 +585,7 @@
 - **Parametri posizionali:** l'ordine conta
 - **Parametri con valore di default:** `def saluta(nome: str = "mondo") -> str:` — i parametri con default devono venire dopo quelli senza
 - **Argomenti keyword:** `calcola(base=10, altezza=5)` — l'ordine non conta, la leggibilità aumenta
-- **`*args` e `**kwargs`** (cenni): parametri variabili — utili per funzioni flessibili, presenti in molte librerie
+- *(fuori programma d'esame)* **`*args` e `**kwargs`** (cenni): parametri variabili — utili per funzioni flessibili, presenti in molte librerie
 - **Il pericolo del default mutabile:**
   ```python
   # MAI FARE QUESTO:
@@ -593,7 +602,7 @@
       return lista
   ```
 
-#### 2.4.4 Scope e namespace
+#### 2.4.4 Scope e namespace *(fuori programma: regola LEGB, `global` e `nonlocal`)*
 - **Scope (ambito di visibilità):** dove un nome è visibile e accessibile
   - **Locale:** dentro la funzione — nasce e muore con la funzione
   - **Globale:** al livello del modulo — visibile ovunque nel file
@@ -602,7 +611,7 @@
 - `global` e `nonlocal`: permettono di modificare variabili di scope esterno — da usare con estrema parsimonia (quasi mai)
 - **Best practice:** le funzioni dovrebbero comunicare attraverso parametri e return, non attraverso variabili globali — le variabili globali rendono il codice imprevedibile e difficile da testare
 
-#### 2.4.5 Funzioni come oggetti e lambda
+#### 2.4.5 Funzioni come oggetti e lambda *(fuori programma d'esame)*
 - In Python le funzioni sono **oggetti di prima classe:** possono essere assegnate a variabili, passate come argomenti, restituite da altre funzioni
   ```python
   operazioni: dict[str, callable] = {
@@ -620,7 +629,7 @@
   ordinati: list[dict] = sorted(studenti, key=lambda s: s["media"], reverse=True)
   ```
 
-#### 2.4.6 Moduli e import
+#### 2.4.6 Moduli e import *(fuori programma d'esame)*
 - **Modulo:** un file `.py` è un modulo — il primo livello di organizzazione del codice
 - **`import`:** importare un modulo intero, singole funzioni, con alias
   ```python
@@ -637,7 +646,7 @@
 
 ---
 
-### 2.5 Gestione di file e dati
+### 2.5 Gestione di file e dati *(fuori programma d'esame)*
 
 #### 2.5.1 Leggere e scrivere file di testo
 - **Aprire un file:** `open()` con modalità (`'r'`, `'w'`, `'a'`, `'x'`) e encoding
@@ -712,7 +721,7 @@
 - **Storia:** Simula 67 (Dahl e Nygaard, Norvegia) — il primo linguaggio con classi e oggetti, nato per le simulazioni. Poi Smalltalk (Alan Kay, Xerox PARC, anni '70) — "il miglior modo di predire il futuro è inventarlo"
 - **In Python già usiamo oggetti:** `"ciao".upper()` — `"ciao"` è un oggetto stringa, `upper()` è un metodo. `lista.append(42)` — `lista` è un oggetto, `append()` è un metodo. **Tutto in Python è un oggetto.**
 
-#### 2.6.2 Classi e istanze
+#### 2.6.2 Classi e istanze *(fuori programma: attributi di classe)*
 - **Classe = modello/progetto**, **Istanza = oggetto concreto creato dal modello**
   ```python
   class Studente:
@@ -740,7 +749,7 @@
 - **`self`:** il riferimento all'istanza corrente — ogni metodo lo riceve come primo parametro. È esplicito in Python (a differenza di `this` implicito in Java/C++) — "explicit is better than implicit" (Zen of Python)
 - **Attributi di istanza vs attributi di classe:** i primi appartengono al singolo oggetto, i secondi sono condivisi da tutte le istanze
 
-#### 2.6.3 Metodi speciali (dunder methods)
+#### 2.6.3 Metodi speciali (dunder methods) *(in programma solo `__repr__`)*
 - I metodi con doppio underscore (`__nome__`) permettono di personalizzare il comportamento degli operatori e delle funzioni built-in
 - I più importanti:
   - `__str__`: rappresentazione leggibile (`print()`, `str()`)
@@ -751,7 +760,7 @@
   - `__getitem__`: permette `oggetto[indice]`
 - **Perché esistono:** rendono le classi personalizzate naturali da usare — si comportano come i tipi built-in
 
-#### 2.6.4 Ereditarietà
+#### 2.6.4 Ereditarietà *(fuori programma d'esame)*
 - **L'idea:** creare nuove classi partendo da classi esistenti — la nuova classe "eredita" attributi e metodi della classe base e può aggiungerne di nuovi o modificare quelli esistenti
   ```python
   class StudenteLavoratore(Studente):
@@ -767,14 +776,14 @@
 - **Quando NON usarla:** relazione "ha un" — in quel caso, usare la composizione (uno Studente HA una lista di voti, non EREDITA da lista)
 - **Best practice:** preferire la composizione all'ereditarietà nella maggior parte dei casi — l'ereditarietà crea accoppiamento forte
 
-#### 2.6.5 Cenni avanzati
+#### 2.6.5 Cenni avanzati *(fuori programma d'esame)*
 - **Incapsulamento:** convenzione Python — attributi "privati" con underscore `_attributo` (nessuna protezione forzata, solo convenzione — "siamo tutti adulti consenzienti")
 - **Proprietà (`@property`):** accedere a un attributo calcolato come se fosse un attributo semplice
 - **Classi e statistica:** modellare dataset, distribuzioni, test statistici come oggetti — è esattamente quello che fanno le librerie che userete (un `DataFrame` di Pandas è un oggetto, un modello di scikit-learn è un oggetto)
 
 ---
 
-### 2.7 Librerie per la statistica e i dati
+### 2.7 Librerie per la statistica e i dati *(fuori programma d'esame)*
 
 #### 2.7.1 NumPy: il fondamento del calcolo scientifico in Python
 - **Cos'è:** la libreria che ha reso Python il linguaggio della scienza — fornisce l'`ndarray`, un array multidimensionale efficiente
@@ -886,7 +895,7 @@
 
 ---
 
-### 2.8 Argomenti avanzati
+### 2.8 Argomenti avanzati *(fuori programma d'esame)*
 
 #### 2.8.1 Algoritmi e complessità computazionale
 - **Il problema:** non basta che un algoritmo funzioni — deve funzionare in un tempo ragionevole

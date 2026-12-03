@@ -54,9 +54,9 @@ Queste sei lezioni costruiscono le basi teoriche dell'informatica:
 
 Qui imparerete come funziona un computer "sotto il cofano": come rappresenta l'informazione, come ragiona (logica booleana), come è fatto fisicamente (CPU, memoria, bus), come il sistema operativo gestisce il tutto, come i dati vengono codificati in binario e come si passa da un problema a una soluzione algoritmica.
 
-L'ordine in cui si svolgono non segue la numerazione: T06 si tiene a ottobre, prima delle lezioni di Python, mentre T04 e T05 si tengono a dicembre, dopo T15. Il calendario aggiornato è sul portale.
+L'ordine in cui si svolgono non segue la numerazione: T06 si tiene a ottobre, prima delle lezioni di Python, mentre T04 e T05 si tengono a dicembre, dopo T18. Il calendario aggiornato è sul portale.
 
-### Parte 2 — Python (T07-T17)
+### Parte 2 — Python (T07-T20)
 
 La seconda parte insegna a programmare in Python.
 
@@ -67,16 +67,16 @@ La seconda parte insegna a programmare in Python.
 | T09 | Cicli |
 | T10 | Stringhe |
 | T11 | Liste e tuple |
-| T12 | Dizionari, set e mutabilità |
-| T13 | Funzioni: fondamenti |
-| T14 | Funzioni avanzate e moduli |
-| T15 | File, dati e gestione errori |
-| T16 | Programmazione a oggetti |
-| T17 | NumPy, Pandas e visualizzazione |
+| T17 | Dizionari, set e mutabilità |
+| T12 | Funzioni: fondamenti |
+| T19 | Funzioni avanzate e moduli |
+| T18 | File, dati e gestione errori |
+| T13 | Programmazione a oggetti |
+| T20 | NumPy, Pandas e visualizzazione |
 
 Si parte dalle basi (variabili, tipi, stampa a schermo) e si arriva alle librerie scientifiche che userete nel resto del percorso universitario.
 
-### Laboratori (L01-L08)
+### Laboratori (L01-L11)
 
 Otto sessioni pratiche in cui scrivete ed eseguite programmi al computer:
 
@@ -86,10 +86,10 @@ Otto sessioni pratiche in cui scrivete ed eseguite programmi al computer:
 | L02 | Cicli e stringhe |
 | L03 | Strutture dati |
 | L04 | Funzioni e modularità |
-| L05 | File e gestione dati |
-| L06 | Classi e oggetti |
-| L07 | NumPy e Pandas |
-| L08 | Visualizzazione e progetto |
+| L09 | File e gestione dati |
+| L05 | Classi e oggetti |
+| L10 | NumPy e Pandas |
+| L11 | Visualizzazione e progetto |
 
 I laboratori seguono le lezioni frontali e vi permettono di consolidare ogni argomento con esercizi guidati.
 

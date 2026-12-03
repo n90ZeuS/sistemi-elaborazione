@@ -1,46 +1,33 @@
 # Laboratorio 3 — Strutture dati
 
-**Prerequisiti:** lezioni T11 (Liste e tuple), T12 (Dizionari e set) e T13 (Funzioni).
+**Prerequisiti:** lezioni T11 (Liste e tuple) e T12 (Funzioni).
 
-Oggi ci sono solo esercizi, in ordine di difficoltà, su liste, tuple, dizionari e set. Per ogni esercizio create un file `.py` con il nome indicato e scrivete il programma da soli. Le funzioni servono solo nella challenge. Si comincia con un riscaldamento di 10 passi brevi, tutti nello stesso file.
+Oggi ci sono solo esercizi, in ordine di difficoltà, su liste e tuple. Per ogni esercizio create un file `.py` con il nome indicato e scrivete il programma da soli. Le funzioni servono solo nell'Extra 3. Si comincia con un riscaldamento di 6 passi brevi, tutti nello stesso file.
 
-Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Sotto ogni consegna c'è anche «Da dove partire», lo scheletro del file: commenti e variabili, il resto lo scrivete voi. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni le vediamo all'inizio della lezione T14.
+Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Sotto ogni consegna c'è anche «Da dove partire», lo scheletro del file: commenti e variabili, il resto lo scrivete voi. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni le vediamo all'inizio della lezione T19.
 
 | # | File | Esercizio |
 |---|---|---|
-| Passi 1-10 | `riscaldamento.py` | Riscaldamento: liste, tuple, dizionari e set |
+| Passi 1-6 | `riscaldamento.py` | Riscaldamento: liste e tuple |
 | 1 | `voti_appello.py` | L'appello di Statistica |
-| 2 | `sondaggio.py` | Come arrivate in aula |
-| 3 | `sessione.py` | La sessione invernale |
-| Challenge | a scelta | Mercati e finanza · Sport · Imprese e marketing · Salute e scienza · Caso e probabilità |
 | Extra 1 | `coda_mensa.py` | La coda in mensa (a casa) |
-| Extra 2 | `tre_corsi.py` | Chi segue cosa (a casa) |
-| Extra 3 | `libretto.py` | Il libretto (a casa) |
-| Extra 4 | `contingenza.py` | Scuola di provenienza ed esito (a casa) |
-| Extra 5 | `descrittive.py` | Ore di studio (a casa) |
+| Extra 2 | `libretto.py` | Il libretto (a casa) |
+| Extra 3 | `descrittive.py` | Ore di studio (a casa) |
+
+Gli altri esercizi (dizionari, set, `Counter`, `defaultdict`) e le challenge sono negli approfondimenti fuori programma, in fondo.
 
 ---
 
 ## Promemoria
 
-Gli strumenti che servono oggi. Da oggi si possono usare `sum()`, `min()`, `max()` e `sorted()`; l'unico import ammesso è `from collections import Counter, defaultdict`.
+Gli strumenti che servono oggi. Da oggi si possono usare `sum()`, `min()`, `max()` e `sorted()`.
 
 ```python
-from collections import Counter, defaultdict
-
 voti: list[int] = [int(v) for v in "28 18 30".split()]
 print(sum(voti), min(voti), sorted(voti))   # 76 18 [18, 28, 30]
 voti.append(24)            # in fondo; voti.pop(0) toglie il primo
-cfu: dict[str, int] = {"Analisi": 9, "Informatica": 6}
-for esame, n in cfu.items():    # coppie (chiave, valore)
-    print(esame, n)             # Analisi 9, poi Informatica 6
-print(cfu.get("Inglese", 0))    # 0: la chiave non c'è
-a: set[str] = {"Anna", "Bruno"}
-b: set[str] = {"Bruno", "Carla"}
-print(sorted(a | b), a & b, a - b)  # ['Anna', ...] {'Bruno'} {'Anna'}
-print(Counter("abbccc").most_common(1))     # [('c', 3)]
-gruppi: defaultdict[str, list[int]] = defaultdict(list)
-gruppi["Analisi"].append(27)    # la lista vuota si crea da sola
+esame: tuple[str, int] = ("Analisi", 9)
+nome, cfu = esame          # spacchettamento della tupla
 ```
 
 ---
@@ -49,7 +36,7 @@ gruppi["Analisi"].append(27)    # la lista vuota si crea da sola
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-riscaldamento)
 
-Dieci passi brevi per provare una operazione alla volta su liste, tuple, dizionari e set.
+Sei passi brevi per provare una operazione alla volta su liste e tuple.
 
 ### Passo 1 — Leggere una lista
 
@@ -127,63 +114,6 @@ Elementi: 3, primo: Statistica
 TypeError: 'tuple' object does not support item assignment
 ```
 
-### Passo 7 — Dizionario: chiavi e valori
-
-- Partite da `crediti = {"Analisi": 9, "Statistica": 6}`.
-- Aggiungete `"Informatica"` con 9 CFU, portate `"Statistica"` a 9 e cancellate `"Analisi"` con `del`. Stampate il dizionario.
-- Controllate con `in` se c'è `"Inglese"` e leggetelo con `get("Inglese", 0)`.
-- Provate `crediti["Inglese"]`, leggete l'errore e poi commentate la riga.
-
-```
-{'Statistica': 9, 'Informatica': 9}
-Inglese c'è? False
-CFU di Inglese: 0
-KeyError: 'Inglese'
-```
-
-### Passo 8 — Dizionario: il ciclo
-
-- Partite da `crediti = {"Analisi": 9, "Statistica": 6, "Informatica": 9, "Inglese": 3}`.
-- Con un ciclo su `items()` stampate ogni esame con i suoi CFU, poi il totale con `sum(crediti.values())`.
-- Con una comprehension su `items()` tenete gli esami da 9 CFU.
-
-```
-Analisi: 9 CFU
-Statistica: 6 CFU
-Informatica: 9 CFU
-Inglese: 3 CFU
-Totale: 27 CFU
-Esami da 9 CFU: ['Analisi', 'Informatica']
-```
-
-### Passo 9 — Set
-
-- Partite da `a = {"Anna", "Bruno", "Carla"}` e `b = {"Bruno", "Davide"}`.
-- Eseguite `a.add("Anna")` e stampate `len(a)`: Anna c'era già, quindi gli elementi restano 3.
-- Stampate unione `|`, intersezione `&`, differenza `-` e differenza simmetrica `^`, sempre dentro `sorted()`.
-- Con `presenze = ["Anna", "Bruno", "Anna", "Carla", "Bruno"]` e `set()` contate le persone diverse.
-
-```
-Elementi di a: 3
-a | b: ['Anna', 'Bruno', 'Carla', 'Davide']
-a & b: ['Bruno']
-a - b: ['Anna', 'Carla']
-a ^ b: ['Anna', 'Carla', 'Davide']
-Presenze: 5, persone diverse: 3
-```
-
-### Passo 10 — Counter e defaultdict
-
-- Con `lettere = Counter("statistica")` stampate quante `t` e quante `z` ci sono (una chiave assente vale 0) e le due lettere più frequenti con `most_common(2)`.
-- Con `prove = [("Anna", 28), ("Bruno", 24), ("Anna", 30)]` raggruppate i voti per nome in un `defaultdict(list)` e stampate ogni nome con la sua lista.
-
-```
-Quante t: 3  quante z: 0
-Le due più frequenti: [('t', 3), ('s', 2)]
-Anna: [28, 30]
-Bruno: [24]
-```
-
 ---
 
 ## Esercizio 1 — L'appello di Statistica (`voti_appello.py`)
@@ -241,7 +171,278 @@ Media dei promossi: 24.5
 
 ---
 
-## Esercizio 2 — Come arrivate in aula (`sondaggio.py`)
+## Domande di verifica
+
+1. Che differenza c'è tra `sorted(voti)` e `voti.sort()`? Quale dei due modifica la lista?
+2. In `coda_mensa.py`, cosa succede con `coda.remove("Zeno")` se prima non si controlla con `in`?
+3. In `libretto.py`, quando la media ponderata coincide con la media aritmetica?
+4. In `descrittive.py` (Extra 3) la funzione restituisce tre valori: che tipo ha il risultato e come si separa in tre variabili?
+
+---
+
+## Esercizi extra
+
+Questi esercizi non si fanno in laboratorio: sono materiale in più per allenarsi a casa, nello stesso ordine di difficoltà. Sotto ogni consegna c'è la soluzione: provate prima da soli e guardatela solo alla fine, per confrontarla con la vostra.
+
+---
+
+## Extra 1 — La coda in mensa (`coda_mensa.py`)
+
+[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-coda_mensa)
+
+**Consegna**
+
+1. Partite da `coda: list[str] = ["Anna", "Bruno", "Carla"]` e dagli eventi `["arriva Davide", "servito", "arriva Elena", "esce Bruno", "davanti Franco Elena", "servito", "esce Zeno"]`.
+2. Dividete ogni evento con `split()`. `arriva X` mette X in fondo (`append`); `servito` toglie il primo (`pop(0)`) e lo aggiunge alla lista `serviti`; `esce X` toglie X (`remove`); `davanti X Y` mette X subito prima di Y (`insert` e `index`).
+3. Se la persona non è in coda o il comando non esiste, stampate `Evento non valido: ...`; se arriva `servito` con la coda vuota, stampate `Nessuno da servire`.
+4. Dopo ogni evento stampate l'evento e la coda; alla fine stampate i serviti e quante persone restano in coda.
+
+**Esempio di esecuzione**
+
+```
+arriva Davide -> ['Anna', 'Bruno', 'Carla', 'Davide']
+servito -> ['Bruno', 'Carla', 'Davide']
+arriva Elena -> ['Bruno', 'Carla', 'Davide', 'Elena']
+esce Bruno -> ['Carla', 'Davide', 'Elena']
+davanti Franco Elena -> ['Carla', 'Davide', 'Franco', 'Elena']
+servito -> ['Davide', 'Franco', 'Elena']
+Evento non valido: esce Zeno
+esce Zeno -> ['Davide', 'Franco', 'Elena']
+Serviti: ['Anna', 'Carla']
+Ancora in coda: 3
+```
+
+**Provate anche**
+
+- aggiungete quattro `servito` in fondo agli eventi → l'ultimo stampa `Nessuno da servire`, serviti in 5
+- `davanti Gino Zeno` al posto di `davanti Franco Elena` → evento non valido, alla fine `Ancora in coda: 2`
+
+**Soluzione**
+
+```python
+coda: list[str] = ["Anna", "Bruno", "Carla"]
+eventi: list[str] = ["arriva Davide", "servito", "arriva Elena",
+                     "esce Bruno", "davanti Franco Elena",
+                     "servito", "esce Zeno"]
+serviti: list[str] = []
+
+for evento in eventi:
+    parti: list[str] = evento.split()
+    azione: str = parti[0]
+    if azione == "arriva":
+        coda.append(parti[1])
+    elif azione == "servito":
+        if len(coda) > 0:
+            serviti.append(coda.pop(0))
+        else:
+            print("Nessuno da servire")
+    elif azione == "esce" and parti[1] in coda:
+        coda.remove(parti[1])
+    elif azione == "davanti" and parti[2] in coda:
+        coda.insert(coda.index(parti[2]), parti[1])
+    else:
+        print(f"Evento non valido: {evento}")
+    print(f"{evento} -> {coda}")
+
+print(f"Serviti: {serviti}")
+print(f"Ancora in coda: {len(coda)}")
+```
+
+---
+
+## Extra 2 — Il libretto (`libretto.py`)
+
+[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-libretto)
+
+**Consegna**
+
+1. Scrivete il libretto come lista di tuple (esame, voto, CFU), `libretto: list[tuple[str, int, int]]`, con i dati della tabella.
+2. Scorrete `libretto` con `for esame, voto, cfu in ...`: stampate ogni esame e accumulate la somma dei voti, la somma di voto × CFU e i CFU totali.
+3. Stampate i CFU totali, la media aritmetica e la media ponderata sui CFU, con due decimali.
+4. La base di laurea è la media ponderata × 110 / 30: stampatela con un decimale.
+
+| Esame | Voto e CFU |
+|---|---|
+| Analisi 1 | 24, 9 CFU |
+| Statistica 1 | 28, 9 CFU |
+| Informatica | 30, 6 CFU |
+| Economia politica | 22, 9 CFU |
+| Algebra lineare | 27, 6 CFU |
+
+**Esempio di esecuzione**
+
+```
+Analisi 1: 24 (9 CFU)
+Statistica 1: 28 (9 CFU)
+Informatica: 30 (6 CFU)
+Economia politica: 22 (9 CFU)
+Algebra lineare: 27 (6 CFU)
+CFU totali: 39
+Media aritmetica: 26.20
+Media ponderata: 25.85
+Base di laurea: 94.8
+```
+
+**Provate anche**
+
+- aggiungete `("Probabilità", 30, 9)` → 48 CFU, media ponderata `26.62`, base `97.6`
+- date 6 CFU a tutti gli esami → le due medie valgono entrambe `26.20`
+
+**Soluzione**
+
+```python
+libretto: list[tuple[str, int, int]] = [
+    ("Analisi 1", 24, 9),
+    ("Statistica 1", 28, 9),
+    ("Informatica", 30, 6),
+    ("Economia politica", 22, 9),
+    ("Algebra lineare", 27, 6),
+]
+
+somma_voti: int = 0
+somma_pesata: int = 0
+cfu_totali: int = 0
+for esame, voto, cfu in libretto:
+    print(f"{esame}: {voto} ({cfu} CFU)")
+    somma_voti += voto
+    somma_pesata += voto * cfu
+    cfu_totali += cfu
+
+media: float = somma_voti / len(libretto)
+ponderata: float = somma_pesata / cfu_totali
+print(f"CFU totali: {cfu_totali}")
+print(f"Media aritmetica: {media:.2f}")
+print(f"Media ponderata: {ponderata:.2f}")
+print(f"Base di laurea: {ponderata * 110 / 30:.1f}")
+```
+
+---
+
+## Extra 3 — Ore di studio (`descrittive.py`)
+
+[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-descrittive)
+**Consegna**
+
+1. Scrivete la funzione `descrittive(valori: list[float]) -> tuple[float, float, float]` che restituisce media, mediana e deviazione standard campionaria.
+2. Mediana: ordinate i valori con `sorted()`; se sono in numero dispari è il valore centrale, se sono pari è la media dei due centrali.
+3. Deviazione standard: somma dei quadrati degli scarti dalla media, divisa per n − 1, poi radice quadrata (`** 0.5`).
+4. Partite da `ore_studio = [("Primo anno", [12, 15, 8, 20, 10, 14, 9]), ("Secondo anno", [18, 22, 15, 25, 30, 16]), ("Terzo anno", [20, 8, 35, 12, 28, 6, 14, 25])]` (ore di studio settimanali). Per ogni coppia (anno, ore) chiamate la funzione e stampate media e mediana con un decimale, deviazione standard con due.
+
+
+**Esempio di esecuzione**
+
+```
+Primo anno: media 12.6, mediana 12.0, dev. std 4.16
+Secondo anno: media 21.0, mediana 20.0, dev. std 5.80
+Terzo anno: media 18.5, mediana 17.0, dev. std 10.25
+```
+
+**Provate anche**
+
+- `descrittive([1, 2, 3, 4])` → media `2.5`, mediana `2.5`, deviazione standard `1.29`
+- aggiungete `("Fuori corso", [5, 5, 5])` → `dev. std 0.00`
+
+**Soluzione**
+
+```python
+def descrittive(valori: list[float]) -> tuple[float, float, float]:
+    """Restituisce media, mediana e deviazione standard."""
+    n: int = len(valori)
+    media: float = sum(valori) / n
+    ordinati: list[float] = sorted(valori)
+    if n % 2 == 1:
+        mediana: float = ordinati[n // 2]
+    else:
+        mediana = (ordinati[n // 2 - 1] + ordinati[n // 2]) / 2
+    scarti: list[float] = [(x - media) ** 2 for x in valori]
+    dev_std: float = (sum(scarti) / (n - 1)) ** 0.5
+    return media, mediana, dev_std
+
+
+ore_studio: list[tuple[str, list[float]]] = [
+    ("Primo anno", [12, 15, 8, 20, 10, 14, 9]),
+    ("Secondo anno", [18, 22, 15, 25, 30, 16]),
+    ("Terzo anno", [20, 8, 35, 12, 28, 6, 14, 25]),
+]
+
+for anno, ore in ore_studio:
+    media, mediana, dev_std = descrittive(ore)
+    print(f"{anno}: media {media:.1f}, mediana {mediana:.1f}, "
+          f"dev. std {dev_std:.2f}")
+```
+
+---
+
+## Approfondimenti — fuori programma
+
+> Questa parte non fa parte del programma d'esame.
+
+### Riscaldamento, passi 7-10 (`riscaldamento.py`)
+
+[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-riscaldamento)
+
+Quattro passi brevi su dizionari, set, `Counter` e `defaultdict`.
+
+#### Passo 7 — Dizionario: chiavi e valori
+
+- Partite da `crediti = {"Analisi": 9, "Statistica": 6}`.
+- Aggiungete `"Informatica"` con 9 CFU, portate `"Statistica"` a 9 e cancellate `"Analisi"` con `del`. Stampate il dizionario.
+- Controllate con `in` se c'è `"Inglese"` e leggetelo con `get("Inglese", 0)`.
+- Provate `crediti["Inglese"]`, leggete l'errore e poi commentate la riga.
+
+```
+{'Statistica': 9, 'Informatica': 9}
+Inglese c'è? False
+CFU di Inglese: 0
+KeyError: 'Inglese'
+```
+
+#### Passo 8 — Dizionario: il ciclo
+
+- Partite da `crediti = {"Analisi": 9, "Statistica": 6, "Informatica": 9, "Inglese": 3}`.
+- Con un ciclo su `items()` stampate ogni esame con i suoi CFU, poi il totale con `sum(crediti.values())`.
+- Con una comprehension su `items()` tenete gli esami da 9 CFU.
+
+```
+Analisi: 9 CFU
+Statistica: 6 CFU
+Informatica: 9 CFU
+Inglese: 3 CFU
+Totale: 27 CFU
+Esami da 9 CFU: ['Analisi', 'Informatica']
+```
+
+#### Passo 9 — Set
+
+- Partite da `a = {"Anna", "Bruno", "Carla"}` e `b = {"Bruno", "Davide"}`.
+- Eseguite `a.add("Anna")` e stampate `len(a)`: Anna c'era già, quindi gli elementi restano 3.
+- Stampate unione `|`, intersezione `&`, differenza `-` e differenza simmetrica `^`, sempre dentro `sorted()`.
+- Con `presenze = ["Anna", "Bruno", "Anna", "Carla", "Bruno"]` e `set()` contate le persone diverse.
+
+```
+Elementi di a: 3
+a | b: ['Anna', 'Bruno', 'Carla', 'Davide']
+a & b: ['Bruno']
+a - b: ['Anna', 'Carla']
+a ^ b: ['Anna', 'Carla', 'Davide']
+Presenze: 5, persone diverse: 3
+```
+
+#### Passo 10 — Counter e defaultdict
+
+- Con `lettere = Counter("statistica")` stampate quante `t` e quante `z` ci sono (una chiave assente vale 0) e le due lettere più frequenti con `most_common(2)`.
+- Con `prove = [("Anna", 28), ("Bruno", 24), ("Anna", 30)]` raggruppate i voti per nome in un `defaultdict(list)` e stampate ogni nome con la sua lista.
+
+```
+Quante t: 3  quante z: 0
+Le due più frequenti: [('t', 3), ('s', 2)]
+Anna: [28, 30]
+Bruno: [24]
+```
+
+---
+
+### Esercizio 2 — Come arrivate in aula (`sondaggio.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-sondaggio)
 **Consegna**
@@ -297,7 +498,7 @@ Mezzo più usato: bici
 
 ---
 
-## Esercizio 3 — La sessione invernale (`sessione.py`)
+### Esercizio 3 — La sessione invernale (`sessione.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-sessione)
 **Consegna**
@@ -366,7 +567,7 @@ Nessun esame superato: ['Elisa']
 
 ---
 
-## Challenge a scelta
+### Challenge a scelta
 
 Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e usano gli stessi strumenti: cambiano la storia e i dati. Ogni tema continua nei laboratori successivi.
 
@@ -389,7 +590,7 @@ Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e usano gli s
 
 ---
 
-### Challenge · Mercati e finanza — Il portafoglio (`ch_mercati.py`)
+#### Challenge · Mercati e finanza — Il portafoglio (`ch_mercati.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-ch_mercati)
 **Consegna**
@@ -465,7 +666,7 @@ Mai venduti: ['TECH']
 
 ---
 
-### Challenge · Sport — Il campionato (`ch_sport.py`)
+#### Challenge · Sport — Il campionato (`ch_sport.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-ch_sport)
 **Consegna**
@@ -547,7 +748,7 @@ Senza vittorie: ['Lanza', 'Neri']
 
 ---
 
-### Challenge · Imprese e marketing — Il negozio online (`ch_negozio.py`)
+#### Challenge · Imprese e marketing — Il negozio online (`ch_negozio.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-ch_negozio)
 **Consegna**
@@ -628,7 +829,7 @@ Mai venduti: ['lampada']
 
 ---
 
-### Challenge · Salute e scienza — Lo studio clinico (`ch_salute.py`)
+#### Challenge · Salute e scienza — Lo studio clinico (`ch_salute.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-ch_salute)
 **Consegna**
@@ -712,7 +913,7 @@ Gruppo con più migliorati: trattamento (3)
 
 ---
 
-### Challenge · Caso e probabilità — Il tavolo da gioco (`ch_probabilita.py`)
+#### Challenge · Caso e probabilità — Il tavolo da gioco (`ch_probabilita.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-ch_probabilita)
 **Consegna**
@@ -787,89 +988,7 @@ Somme mai uscite: [2, 3, 5, 6, 9, 10]
 
 ---
 
-## Domande di verifica
-
-1. Che differenza c'è tra `sorted(voti)` e `voti.sort()`? Quale dei due modifica la lista?
-2. In `coda_mensa.py`, cosa succede con `coda.remove("Zeno")` se prima non si controlla con `in`?
-3. In `sondaggio.py`, perché le risposte vanno pulite prima di passarle a `Counter`?
-4. Perché, per stampare un set, conviene usare `sorted()`?
-5. In `libretto.py`, quando la media ponderata coincide con la media aritmetica?
-6. In `contingenza.py` le chiavi del `Counter` sono tuple. Si potrebbero usare liste? Perché?
-7. In `descrittive.py` (Extra 5) la funzione restituisce tre valori: che tipo ha il risultato e come si separa in tre variabili?
-
----
-
-## Esercizi extra
-
-Questi esercizi non si fanno in laboratorio: sono materiale in più per allenarsi a casa, nello stesso ordine di difficoltà. Sotto ogni consegna c'è la soluzione: provate prima da soli e guardatela solo alla fine, per confrontarla con la vostra.
-
----
-
-## Extra 1 — La coda in mensa (`coda_mensa.py`)
-
-[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-coda_mensa)
-
-**Consegna**
-
-1. Partite da `coda: list[str] = ["Anna", "Bruno", "Carla"]` e dagli eventi `["arriva Davide", "servito", "arriva Elena", "esce Bruno", "davanti Franco Elena", "servito", "esce Zeno"]`.
-2. Dividete ogni evento con `split()`. `arriva X` mette X in fondo (`append`); `servito` toglie il primo (`pop(0)`) e lo aggiunge alla lista `serviti`; `esce X` toglie X (`remove`); `davanti X Y` mette X subito prima di Y (`insert` e `index`).
-3. Se la persona non è in coda o il comando non esiste, stampate `Evento non valido: ...`; se arriva `servito` con la coda vuota, stampate `Nessuno da servire`.
-4. Dopo ogni evento stampate l'evento e la coda; alla fine stampate i serviti e quante persone restano in coda.
-
-**Esempio di esecuzione**
-
-```
-arriva Davide -> ['Anna', 'Bruno', 'Carla', 'Davide']
-servito -> ['Bruno', 'Carla', 'Davide']
-arriva Elena -> ['Bruno', 'Carla', 'Davide', 'Elena']
-esce Bruno -> ['Carla', 'Davide', 'Elena']
-davanti Franco Elena -> ['Carla', 'Davide', 'Franco', 'Elena']
-servito -> ['Davide', 'Franco', 'Elena']
-Evento non valido: esce Zeno
-esce Zeno -> ['Davide', 'Franco', 'Elena']
-Serviti: ['Anna', 'Carla']
-Ancora in coda: 3
-```
-
-**Provate anche**
-
-- aggiungete quattro `servito` in fondo agli eventi → l'ultimo stampa `Nessuno da servire`, serviti in 5
-- `davanti Gino Zeno` al posto di `davanti Franco Elena` → evento non valido, alla fine `Ancora in coda: 2`
-
-**Soluzione**
-
-```python
-coda: list[str] = ["Anna", "Bruno", "Carla"]
-eventi: list[str] = ["arriva Davide", "servito", "arriva Elena",
-                     "esce Bruno", "davanti Franco Elena",
-                     "servito", "esce Zeno"]
-serviti: list[str] = []
-
-for evento in eventi:
-    parti: list[str] = evento.split()
-    azione: str = parti[0]
-    if azione == "arriva":
-        coda.append(parti[1])
-    elif azione == "servito":
-        if len(coda) > 0:
-            serviti.append(coda.pop(0))
-        else:
-            print("Nessuno da servire")
-    elif azione == "esce" and parti[1] in coda:
-        coda.remove(parti[1])
-    elif azione == "davanti" and parti[2] in coda:
-        coda.insert(coda.index(parti[2]), parti[1])
-    else:
-        print(f"Evento non valido: {evento}")
-    print(f"{evento} -> {coda}")
-
-print(f"Serviti: {serviti}")
-print(f"Ancora in coda: {len(coda)}")
-```
-
----
-
-## Extra 2 — Chi segue cosa (`tre_corsi.py`)
+### Extra 4 — Chi segue cosa (`tre_corsi.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-tre_corsi)
 
@@ -933,75 +1052,7 @@ print(f"Un corso soltanto: {sorted(un_corso)}")
 
 ---
 
-## Extra 3 — Il libretto (`libretto.py`)
-
-[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-libretto)
-
-**Consegna**
-
-1. Scrivete il libretto come dizionario esame → tupla (voto, CFU), `libretto: dict[str, tuple[int, int]]`, con i dati della tabella.
-2. Scorrete `libretto.items()` con `for esame, (voto, cfu) in ...`: stampate ogni esame e accumulate la somma dei voti, la somma di voto × CFU e i CFU totali.
-3. Stampate i CFU totali, la media aritmetica e la media ponderata sui CFU, con due decimali.
-4. La base di laurea è la media ponderata × 110 / 30: stampatela con un decimale.
-
-| Esame | Voto e CFU |
-|---|---|
-| Analisi 1 | 24, 9 CFU |
-| Statistica 1 | 28, 9 CFU |
-| Informatica | 30, 6 CFU |
-| Economia politica | 22, 9 CFU |
-| Algebra lineare | 27, 6 CFU |
-
-**Esempio di esecuzione**
-
-```
-Analisi 1: 24 (9 CFU)
-Statistica 1: 28 (9 CFU)
-Informatica: 30 (6 CFU)
-Economia politica: 22 (9 CFU)
-Algebra lineare: 27 (6 CFU)
-CFU totali: 39
-Media aritmetica: 26.20
-Media ponderata: 25.85
-Base di laurea: 94.8
-```
-
-**Provate anche**
-
-- aggiungete `"Probabilità": (30, 9)` → 48 CFU, media ponderata `26.62`, base `97.6`
-- date 6 CFU a tutti gli esami → le due medie valgono entrambe `26.20`
-
-**Soluzione**
-
-```python
-libretto: dict[str, tuple[int, int]] = {
-    "Analisi 1": (24, 9),
-    "Statistica 1": (28, 9),
-    "Informatica": (30, 6),
-    "Economia politica": (22, 9),
-    "Algebra lineare": (27, 6),
-}
-
-somma_voti: int = 0
-somma_pesata: int = 0
-cfu_totali: int = 0
-for esame, (voto, cfu) in libretto.items():
-    print(f"{esame}: {voto} ({cfu} CFU)")
-    somma_voti += voto
-    somma_pesata += voto * cfu
-    cfu_totali += cfu
-
-media: float = somma_voti / len(libretto)
-ponderata: float = somma_pesata / cfu_totali
-print(f"CFU totali: {cfu_totali}")
-print(f"Media aritmetica: {media:.2f}")
-print(f"Media ponderata: {ponderata:.2f}")
-print(f"Base di laurea: {ponderata * 110 / 30:.1f}")
-```
-
----
-
-## Extra 4 — Scuola di provenienza ed esito (`contingenza.py`)
+### Extra 5 — Scuola di provenienza ed esito (`contingenza.py`)
 
 [Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-contingenza)
 
@@ -1053,55 +1104,14 @@ print(f"Totale: {totale_si} su {len(superato)} "
 
 ---
 
-## Extra 5 — Ore di studio (`descrittive.py`)
+### Domande ed esercizi fuori programma
 
-[Soluzione →](../../codice/L03_strutture_dati/esercizi.html#sol-descrittive)
-**Consegna**
+#### Domande
 
-1. Scrivete la funzione `descrittive(valori: list[float]) -> tuple[float, float, float]` che restituisce media, mediana e deviazione standard campionaria.
-2. Mediana: ordinate i valori con `sorted()`; se sono in numero dispari è il valore centrale, se sono pari è la media dei due centrali.
-3. Deviazione standard: somma dei quadrati degli scarti dalla media, divisa per n − 1, poi radice quadrata (`** 0.5`).
-4. Partite da `ore_studio = {"Primo anno": [12, 15, 8, 20, 10, 14, 9], "Secondo anno": [18, 22, 15, 25, 30, 16], "Terzo anno": [20, 8, 35, 12, 28, 6, 14, 25]}` (ore di studio settimanali). Per ogni anno chiamate la funzione e stampate media e mediana con un decimale, deviazione standard con due.
+1. In `sondaggio.py`, perché le risposte vanno pulite prima di passarle a `Counter`?
+2. Perché, per stampare un set, conviene usare `sorted()`?
+3. In `contingenza.py` le chiavi del `Counter` sono tuple. Si potrebbero usare liste? Perché?
 
+#### Esercizi
 
-**Esempio di esecuzione**
-
-```
-Primo anno: media 12.6, mediana 12.0, dev. std 4.16
-Secondo anno: media 21.0, mediana 20.0, dev. std 5.80
-Terzo anno: media 18.5, mediana 17.0, dev. std 10.25
-```
-
-**Provate anche**
-
-- `descrittive([1, 2, 3, 4])` → media `2.5`, mediana `2.5`, deviazione standard `1.29`
-- aggiungete `"Fuori corso": [5, 5, 5]` → `dev. std 0.00`
-
-**Soluzione**
-
-```python
-def descrittive(valori: list[float]) -> tuple[float, float, float]:
-    """Restituisce media, mediana e deviazione standard."""
-    n: int = len(valori)
-    media: float = sum(valori) / n
-    ordinati: list[float] = sorted(valori)
-    if n % 2 == 1:
-        mediana: float = ordinati[n // 2]
-    else:
-        mediana = (ordinati[n // 2 - 1] + ordinati[n // 2]) / 2
-    scarti: list[float] = [(x - media) ** 2 for x in valori]
-    dev_std: float = (sum(scarti) / (n - 1)) ** 0.5
-    return media, mediana, dev_std
-
-
-ore_studio: dict[str, list[float]] = {
-    "Primo anno": [12, 15, 8, 20, 10, 14, 9],
-    "Secondo anno": [18, 22, 15, 25, 30, 16],
-    "Terzo anno": [20, 8, 35, 12, 28, 6, 14, 25],
-}
-
-for anno, ore in ore_studio.items():
-    media, mediana, dev_std = descrittive(ore)
-    print(f"{anno}: media {media:.1f}, mediana {mediana:.1f}, "
-          f"dev. std {dev_std:.2f}")
-```
+Gli esercizi fuori programma di questo laboratorio sono: i passi 7-10 del riscaldamento, gli Esercizi 2 e 3, le cinque challenge e gli Extra 4 e 5 (con la soluzione sotto la consegna).

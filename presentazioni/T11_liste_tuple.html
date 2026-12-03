@@ -1327,7 +1327,7 @@ print(matrice)  # [[1, 2], [3, 4], [5, 6]] — intatta!</code></pre>
                         <strong>Regola pratica:</strong><br>
                         <ul>
                             <li>Lista di tipi immutabili (int, float, str, tuple) &rarr; basta <code>copy()</code></li>
-                            <li>Lista di oggetti mutabili (altre liste, dizionari) &rarr; serve <code>deepcopy()</code></li>
+                            <li>Lista di oggetti mutabili (ad esempio altre liste) &rarr; serve <code>deepcopy()</code></li>
                         </ul>
                     </div>
                 </section>
@@ -1441,41 +1441,10 @@ valori: tuple[int, ...]</code></pre>
                             Se passate una tupla a una funzione, avete la certezza che non verra modificata.
                         </li>
                         <li class="fragment">
-                            <strong>Hashabilita</strong><br>
-                            Le tuple possono essere usate come <strong>chiavi di dizionario</strong> o elementi di <code>set</code>. Le liste no.
-                        </li>
-                        <li class="fragment">
                             <strong>Efficienza</strong><br>
                             Occupano meno memoria e sono piu veloci da creare e accedere.
                         </li>
                     </ol>
-                </section>
-
-                <!-- Slide: hashabilita -->
-                <section>
-                    <h2>Tuple come chiavi di dizionario</h2>
-                    <div class="compare">
-                        <div class="good">
-                            <pre><code class="language-python"># Le tuple POSSONO
-# essere chiavi
-posizioni: dict[tuple[int, int], str] = {
-    (0, 0): "origine",
-    (1, 0): "destra",
-    (0, 1): "sopra",
-}</code></pre>
-                        </div>
-                        <div class="bad">
-                            <pre><code class="language-python"># Le liste NO
-posizioni = {
-    [0, 0]: "origine",
-}
-# TypeError:
-# unhashable type: 'list'</code></pre>
-                        </div>
-                    </div>
-                    <div class="box box-blue fragment">
-                        Fondamentale per contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.
-                    </div>
                 </section>
 
             </section>
@@ -1795,7 +1764,7 @@ temperature: list[float] = [m.temperatura for m in rilevamenti]
 media_temp: float = sum(temperature) / len(temperature)
 
 # Trovare il rilevamento con temperatura massima
-piu_caldo: Misurazione = max(rilevamenti, key=lambda m: m.temperatura)
+piu_caldo: Misurazione = rilevamenti[temperature.index(max(temperature))]
 print(f"Picco: {piu_caldo.temperatura}°C alle {piu_caldo.ora}")</code></pre>
                 </section>
 
@@ -1804,7 +1773,10 @@ print(f"Picco: {piu_caldo.temperatura}°C alle {piu_caldo.ora}")</code></pre>
                     <h2>Distribuzione di frequenze</h2>
                     <pre><code class="language-python">def distribuzione_frequenze(dati: list[int]) -> list[tuple[int, int]]:
     """Restituisce coppie (valore, frequenza) ordinate per valore."""
-    valori_unici: list[int] = sorted(set(dati))
+    valori_unici: list[int] = []
+    for valore in sorted(dati):
+        if valore not in valori_unici:
+            valori_unici.append(valore)
     frequenze: list[tuple[int, int]] = []
     for valore in valori_unici:
         freq: int = dati.count(valore)
@@ -1815,7 +1787,7 @@ voti_esame: list[int] = [25, 28, 30, 28, 27, 25, 30, 30, 28, 22, 25, 27]
 for voto, freq in distribuzione_frequenze(voti_esame):
     print(f"Voto {voto}: {'█' * freq} ({freq})")</code></pre>
                     <div class="box box-blue fragment">
-                        Notate l'uso combinato di <code>set()</code>, <code>sorted()</code>, <code>count()</code>, tuple come coppia (valore, frequenza), e unpacking nel ciclo <code>for</code>.
+                        Notate l'uso combinato di <code>sorted()</code>, <code>not in</code>, <code>count()</code>, tuple come coppia (valore, frequenza), e unpacking nel ciclo <code>for</code>.
                     </div>
                 </section>
 
@@ -1834,7 +1806,6 @@ for voto, freq in distribuzione_frequenze(voti_esame):
                         <tr><td>Aggiungere/rimuovere</td><td>Si</td><td>No</td></tr>
                         <tr><td>Indicizzazione</td><td>Si</td><td>Si</td></tr>
                         <tr><td>Slicing</td><td>Si</td><td>Si</td></tr>
-                        <tr><td>Chiave di dizionario</td><td>No</td><td>Si</td></tr>
                         <tr><td>Uso tipico</td><td>Collezioni variabili</td><td>Record fissi, return multipli</td></tr>
                     </tbody>
                 </table>
@@ -1868,18 +1839,55 @@ for voto, freq in distribuzione_frequenze(voti_esame):
                     </div>
                 </div>
                 <div class="box box-green fragment" style="margin-top: 0.5em;">
-                    <strong>Prossima lezione:</strong> dizionari e insiemi &mdash; strutture basate su chiavi e appartenenza, non sull'ordine posizionale.
+                    <strong>In fondo:</strong> approfondimenti fuori programma (tuple come chiavi di dizionario).
                 </div>
             </section>
 
     
+
+            <!-- ===== FUORI PROGRAMMA ===== -->
+            <section class="fuori-programma">
+                <section class="section-slide">
+                    <h2>Approfondimenti &mdash; fuori programma</h2>
+                    <p>Queste slide non fanno parte del programma d'esame.</p>
+                </section>
+                <section>
+                    <h2>Hashabilita delle tuple</h2>
+                    <p>Le tuple possono essere usate come <strong>chiavi di dizionario</strong> o elementi di <code>set</code>. Le liste no.</p>
+                </section>
+                <section>
+                    <h2>Tuple come chiavi di dizionario</h2>
+                    <div class="compare">
+                        <div class="good">
+                            <pre><code class="language-python"># Le tuple POSSONO
+# essere chiavi
+posizioni: dict[tuple[int, int], str] = {
+    (0, 0): "origine",
+    (1, 0): "destra",
+    (0, 1): "sopra",
+}</code></pre>
+                        </div>
+                        <div class="bad">
+                            <pre><code class="language-python"># Le liste NO
+posizioni = {
+    [0, 0]: "origine",
+}
+# TypeError:
+# unhashable type: 'list'</code></pre>
+                        </div>
+                    </div>
+                    <div class="box box-blue fragment">
+                        Fondamentale per contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.
+                    </div>
+                </section>
+            </section>
 
             <!-- Slide di navigazione -->
             <section class="nav-slide">
                 <section>
                     <h2>Navigazione</h2>
                     <div style="display: flex; flex-direction: column; gap: 1.2rem; align-items: center; margin-top: 2rem; font-size: 0.95em;">
-                        <div><a href="../index.html" style="color: var(--accent);">&#127968; Home del corso</a></div><div><a href="T11_liste_tuple.pdf" style="color: #475569;">&#11015; Scarica PDF</a></div><div><a href="L02_cicli_comprehension_stringhe.html" style="color: var(--accent);">&larr; L02: Cicli e stringhe</a></div><div><a href="T12_dizionari_set_mutabilita.html" style="color: var(--accent);">T12: Dizionari, set e mutabilità &rarr;</a></div><div><a href="../dispense/frontali/T11_liste_tuple.html" style="color: #16a34a;">&#128214; Dispensa</a></div><div><a href="../codice/T11_liste_tuple/esercizi.html" style="color: #d97706;">&#128187; Codice</a></div>
+                        <div><a href="../index.html" style="color: var(--accent);">&#127968; Home del corso</a></div><div><a href="T11_liste_tuple.pdf" style="color: #475569;">&#11015; Scarica PDF</a></div><div><a href="L02_cicli_comprehension_stringhe.html" style="color: var(--accent);">&larr; L02: Cicli e stringhe</a></div><div><a href="T12_funzioni_fondamenti.html" style="color: var(--accent);">T12: Funzioni: fondamenti &rarr;</a></div><div><a href="../dispense/frontali/T11_liste_tuple.html" style="color: #16a34a;">&#128214; Dispensa</a></div><div><a href="../codice/T11_liste_tuple/esercizi.html" style="color: #d97706;">&#128187; Codice</a></div>
                     </div>
                 </section>
             </section>

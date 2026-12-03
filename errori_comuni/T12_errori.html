@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Errori comuni — T12: Dizionari, set e mutabilità — Sistemi di Elaborazione</title>
+    <title>Errori comuni — T12: Funzioni: fondamenti — Sistemi di Elaborazione</title>
     <style>
 :root {
     --accent: #2563eb;
@@ -204,120 +204,151 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T12_dizionari_set_mutabilita.html">Dispensa</a> &bull; <a href="../autovalutazione/T12_autovalutazione.html">Autovalutazione</a></nav>
-<h1>Errori comuni — T12: Dizionari, set e mutabilità</h1>
+<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T12_funzioni_fondamenti.html">Dispensa</a> &bull; <a href="../autovalutazione/T12_autovalutazione.html">Autovalutazione</a></nav>
+<h1>Errori comuni — T12: Funzioni: fondamenti</h1>
 
-<h1>Errori comuni — T12: Dizionari, set e mutabilità</h1>
+<h1>Errori comuni — T12: Funzioni: fondamenti</h1>
 <p>Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T12.</p>
 <p>Ogni errore include il codice sbagliato, la spiegazione e la correzione.</p>
 <hr>
-<h3>Errore 1: Accesso a una chiave inesistente senza <code>.get()</code></h3>
+<h3>Errore 1: Argomento default mutabile <code>def f(x=[])</code></h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;età&quot;</span>: <span class="mi">21</span>}
-voto <span class="op">=</span> studente[<span class="st">&quot;voto&quot;</span>]</code></pre>
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">elemento</span>, lista<span class="op">=</span>[]):
+    lista.append(elemento)
+    <span class="kw">return</span> lista
+
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">KeyError</span>: <span class="st">&#x27;voto&#x27;</span></code></pre>
-<p><strong>Perché è sbagliato:</strong> Quando si accede a una chiave che non esiste nel dizionario con la sintassi <code>dizionario[chiave]</code>, Python solleva un <code>KeyError</code>. Questo è particolarmente problematico quando si lavora con dati reali dove non tutte le chiavi sono garantite.</p>
+<pre><code>[<span class="mi">1</span>]
+[<span class="mi">1</span>, <span class="mi">2</span>]
+[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]</code></pre>
+<p>Lo studente si aspettava tre liste separate <code>[1]</code>, <code>[2]</code>, <code>[3]</code>.</p>
+<p><strong>Perché è sbagliato:</strong> La lista <code>[]</code> usata come valore default viene creata una sola volta, al momento della definizione della funzione. Ogni chiamata successiva lavora sulla stessa lista, che accumula tutti gli elementi. Questo è uno dei tranelli più insidiosi di Python.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;età&quot;</span>: <span class="mi">21</span>}
-voto <span class="op">=</span> studente.get(<span class="st">&quot;voto&quot;</span>, <span class="kw">None</span>)  <span class="cm"># restituisce None se la chiave non esiste</span>
-<span class="cm"># oppure con un valore di default:</span>
-voto <span class="op">=</span> studente.get(<span class="st">&quot;voto&quot;</span>, <span class="mi">0</span>)</code></pre>
-<p><strong>Regola da ricordare:</strong> Usa <code>dizionario.get(chiave, default)</code> quando non sei sicuro che la chiave esista, per evitare <code>KeyError</code>.</p>
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">elemento</span>, lista<span class="op">=</span><span class="kw">None</span>):
+    <span class="kw">if</span> lista <span class="kw">is</span> <span class="kw">None</span>:
+        lista <span class="op">=</span> []
+    lista.append(elemento)
+    <span class="kw">return</span> lista
+
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))  <span class="cm"># [1]</span>
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))  <span class="cm"># [2]</span>
+<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))  <span class="cm"># [3]</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Non usare mai oggetti mutabili (ad esempio <code>[]</code>) come valori default dei parametri: usa <code>None</code> e crea l'oggetto dentro la funzione.</p>
 <hr>
-<h3>Errore 2: Usare una lista come elemento di un set</h3>
+<h3>Errore 2: Variabile locale che nasconde (shadow) una variabile globale</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>insieme <span class="op">=</span> {[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>], [<span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>]}</code></pre>
+<pre><code>contatore <span class="op">=</span> <span class="mi">10</span>
+
+<span class="kw">def</span> <span class="fn">incrementa</span>():
+    contatore <span class="op">=</span> contatore <span class="op">+</span> <span class="mi">1</span>  <span class="cm"># sembra che usi la variabile globale</span>
+    <span class="kw">return</span> contatore
+
+<span class="nb">print</span>(incrementa())</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">TypeError</span>: unhashable <span class="nb">type</span>: <span class="st">&#x27;list&#x27;</span></code></pre>
-<p><strong>Perché è sbagliato:</strong> I set in Python possono contenere solo oggetti <em>hashable</em>, cioè immutabili. Le liste sono mutabili, quindi non possono essere usate come elementi di un set né come chiavi di un dizionario. Python non saprebbe come calcolare un valore hash stabile per un oggetto che può cambiare.</p>
+<pre><code>UnboundLocalError: cannot access local variable <span class="st">&#x27;contatore&#x27;</span> where it <span class="kw">is</span> <span class="kw">not</span> associated <span class="kw">with</span> a value</code></pre>
+<p><strong>Perché è sbagliato:</strong> Quando Python vede un assegnamento a <code>contatore</code> dentro la funzione, tratta <code>contatore</code> come variabile locale. Ma a destra di <code>=</code> si cerca di leggere <code>contatore</code> prima che le sia stato assegnato un valore locale, causando l'errore. La variabile globale è "nascosta" da quella locale.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="cm"># Converti le liste in tuple (immutabili)</span>
-insieme <span class="op">=</span> {(<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>), (<span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>)}</code></pre>
-<p><strong>Regola da ricordare:</strong> Solo gli oggetti immutabili (numeri, stringhe, tuple) possono essere inseriti in un set o usati come chiavi di un dizionario.</p>
+<pre><code>contatore <span class="op">=</span> <span class="mi">10</span>
+
+<span class="kw">def</span> <span class="fn">incrementa</span>(<span class="fn">valore</span>):
+    <span class="kw">return</span> valore <span class="op">+</span> <span class="mi">1</span>
+
+contatore <span class="op">=</span> incrementa(contatore)
+<span class="nb">print</span>(contatore)  <span class="cm"># 11</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Non modificare variabili globali dentro le funzioni: passa il valore come argomento e restituisci il risultato.</p>
 <hr>
-<h3>Errore 3: Assumere che un dizionario sia ordinato in senso tradizionale</h3>
+<h3>Errore 3: Dimenticare l'istruzione <code>return</code></h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
-<span class="cm"># Lo studente pensa di poter accedere al &quot;primo&quot; elemento con un indice</span>
-primo_voto <span class="op">=</span> voti[<span class="mi">0</span>]</code></pre>
-<p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">KeyError</span>: <span class="mi">0</span></code></pre>
-<p><strong>Perché è sbagliato:</strong> I dizionari non sono sequenze: non si accede agli elementi tramite un indice numerico, ma tramite la chiave. Da Python 3.7 i dizionari mantengono l'ordine di inserimento, ma questo non li rende indicizzabili come le liste. <code>voti[0]</code> cerca la chiave <code>0</code>, che non esiste.</p>
-<p><strong>Codice corretto:</strong></p>
-<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
-<span class="cm"># Accesso per chiave</span>
-voto_luca <span class="op">=</span> voti[<span class="st">&quot;Luca&quot;</span>]
+<pre><code><span class="kw">def</span> <span class="fn">calcola_media</span>(<span class="fn">voti</span>):
+    media <span class="op">=</span> <span class="nb">sum</span>(voti) <span class="op">/</span> <span class="nb">len</span>(voti)
+    <span class="cm"># manca il return!</span>
 
-<span class="cm"># Se serve il &quot;primo&quot; elemento inserito</span>
-prima_chiave <span class="op">=</span> <span class="nb">list</span>(voti.keys())[<span class="mi">0</span>]
-primo_valore <span class="op">=</span> <span class="nb">list</span>(voti.values())[<span class="mi">0</span>]</code></pre>
-<p><strong>Regola da ricordare:</strong> I dizionari si accedono per chiave, non per posizione numerica: usa <code>dizionario[chiave]</code>, non <code>dizionario[indice]</code>.</p>
+risultato <span class="op">=</span> calcola_media([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])
+<span class="nb">print</span>(<span class="st">f&quot;La media è: {risultato}&quot;</span>)</code></pre>
+<p><strong>Cosa succede:</strong></p>
+<pre><code>La media è: <span class="kw">None</span></code></pre>
+<p>Nessun errore, ma il risultato è <code>None</code> invece del valore calcolato.</p>
+<p><strong>Perché è sbagliato:</strong> Se una funzione non contiene un'istruzione <code>return</code>, Python restituisce automaticamente <code>None</code>. Il calcolo viene eseguito correttamente, ma il risultato viene perso perché non viene restituito al chiamante.</p>
+<p><strong>Codice corretto:</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">calcola_media</span>(<span class="fn">voti</span>):
+    media <span class="op">=</span> <span class="nb">sum</span>(voti) <span class="op">/</span> <span class="nb">len</span>(voti)
+    <span class="kw">return</span> media
+
+risultato <span class="op">=</span> calcola_media([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])
+<span class="nb">print</span>(<span class="st">f&quot;La media è: {risultato}&quot;</span>)  <span class="cm"># La media è: 27.5</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Se la funzione deve produrre un risultato, aggiungi sempre <code>return valore</code> alla fine: senza <code>return</code>, la funzione restituisce <code>None</code>.</p>
 <hr>
-<h3>Errore 4: Argomento default mutabile in una funzione che usa un dizionario</h3>
+<h3>Errore 4: Credere che i type hints impongano il tipo</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">nome</span>, voto, registro<span class="op">=</span>{}):
-    registro[nome] <span class="op">=</span> voto
-    <span class="kw">return</span> registro
+<pre><code><span class="kw">def</span> <span class="fn">somma</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="kw">return</span> a <span class="op">+</span> b
 
-r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Luca&quot;</span>, <span class="mi">28</span>)
-r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Anna&quot;</span>, <span class="mi">30</span>)
-<span class="nb">print</span>(r2)</code></pre>
+<span class="cm"># Lo studente pensa che questo dia errore</span>
+risultato <span class="op">=</span> somma(<span class="st">&quot;ciao&quot;</span>, <span class="st">&quot;mondo&quot;</span>)
+<span class="nb">print</span>(risultato)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>{<span class="st">&#x27;Luca&#x27;</span>: <span class="mi">28</span>, <span class="st">&#x27;Anna&#x27;</span>: <span class="mi">30</span>}</code></pre>
-<p>Lo studente si aspettava <code>{'Anna': 30}</code>, perché pensava che <code>registro</code> fosse un dizionario vuoto ad ogni chiamata. Invece il dizionario è condiviso tra tutte le chiamate.</p>
-<p><strong>Perché è sbagliato:</strong> In Python, gli argomenti default mutabili (come <code>{}</code> o <code>[]</code>) vengono creati una sola volta quando la funzione è definita, non ad ogni chiamata. Tutte le chiamate successive condividono lo stesso oggetto.</p>
+<pre><code>ciaomondo</code></pre>
+<p>Nessun errore: Python esegue la concatenazione di stringhe senza protestare.</p>
+<p><strong>Perché è sbagliato:</strong> I type hints in Python sono solo annotazioni informative: servono come documentazione e per strumenti di analisi statica (come <code>mypy</code>), ma Python non li controlla a runtime. Si possono passare argomenti di qualsiasi tipo e Python non genererà errori basandosi sui type hints.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">nome</span>, voto, registro<span class="op">=</span><span class="kw">None</span>):
-    <span class="kw">if</span> registro <span class="kw">is</span> <span class="kw">None</span>:
-        registro <span class="op">=</span> {}
-    registro[nome] <span class="op">=</span> voto
-    <span class="kw">return</span> registro
+<pre><code><span class="kw">def</span> <span class="fn">somma</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Somma due numeri interi.&quot;&quot;&quot;</span>
+    <span class="kw">return</span> a <span class="op">+</span> b
 
-r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Luca&quot;</span>, <span class="mi">28</span>)
-r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Anna&quot;</span>, <span class="mi">30</span>)
-<span class="nb">print</span>(r2)  <span class="cm"># {&#x27;Anna&#x27;: 30}</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Non usare mai <code>{}</code> o <code>[]</code> come valore default di un parametro: usa <code>None</code> e crea l'oggetto mutabile dentro la funzione.</p>
+<span class="cm"># I type hints documentano l&#x27;uso previsto, ma tocca a noi rispettarli</span>
+risultato <span class="op">=</span> somma(<span class="mi">3</span>, <span class="mi">5</span>)
+<span class="nb">print</span>(risultato)  <span class="cm"># 8</span>
+
+<span class="cm"># Per un controllo esplicito:</span>
+<span class="kw">def</span> <span class="fn">somma_sicura</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="kw">if</span> <span class="kw">not</span> <span class="nb">isinstance</span>(a, (<span class="nb">int</span>, <span class="nb">float</span>)) <span class="kw">or</span> <span class="kw">not</span> <span class="nb">isinstance</span>(b, (<span class="nb">int</span>, <span class="nb">float</span>)):
+        <span class="kw">raise</span> <span class="nb">TypeError</span>(<span class="st">&quot;I parametri devono essere numerici&quot;</span>)
+    <span class="kw">return</span> a <span class="op">+</span> b</code></pre>
+<p><strong>Regola da ricordare:</strong> I type hints sono solo suggerimenti per il programmatore e gli strumenti di analisi: Python non li verifica durante l'esecuzione.</p>
 <hr>
-<h3>Errore 5: Aliasing involontario con i dizionari</h3>
+<h3>Errore 5: Numero di argomenti sbagliato nella chiamata</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>originale <span class="op">=</span> {<span class="st">&quot;corso&quot;</span>: <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;crediti&quot;</span>: <span class="mi">6</span>}
-copia <span class="op">=</span> originale  <span class="cm"># sembra una copia, ma non lo è</span>
+<pre><code><span class="kw">def</span> <span class="fn">calcola_bmi</span>(<span class="fn">peso</span>, altezza):
+    <span class="kw">return</span> peso <span class="op">/</span> (altezza <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)
 
-copia[<span class="st">&quot;crediti&quot;</span>] <span class="op">=</span> <span class="mi">9</span>
-<span class="nb">print</span>(originale[<span class="st">&quot;crediti&quot;</span>])</code></pre>
+<span class="cm"># Chiamata con un solo argomento</span>
+risultato <span class="op">=</span> calcola_bmi(<span class="mi">75</span>)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="mi">9</span></code></pre>
-<p>Lo studente si aspettava <code>6</code>, ma anche l'originale è stato modificato.</p>
-<p><strong>Perché è sbagliato:</strong> L'assegnamento <code>copia = originale</code> non crea un nuovo dizionario: crea un <em>alias</em>, cioè un secondo nome che punta allo stesso oggetto in memoria. Qualsiasi modifica attraverso <code>copia</code> si riflette anche su <code>originale</code>, perché sono lo stesso dizionario.</p>
+<pre><code><span class="nb">TypeError</span>: calcola_bmi() missing <span class="mi">1</span> required positional argument: <span class="st">&#x27;altezza&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> La funzione <code>calcola_bmi</code> richiede esattamente due argomenti posizionali (<code>peso</code> e <code>altezza</code>). Passarne uno solo o tre causa un <code>TypeError</code>. Python è rigoroso: il numero di argomenti nella chiamata deve corrispondere alla definizione.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code>originale <span class="op">=</span> {<span class="st">&quot;corso&quot;</span>: <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;crediti&quot;</span>: <span class="mi">6</span>}
-copia <span class="op">=</span> originale.copy()  <span class="cm"># crea una copia superficiale</span>
+<pre><code><span class="kw">def</span> <span class="fn">calcola_bmi</span>(<span class="fn">peso</span>, altezza):
+    <span class="kw">return</span> peso <span class="op">/</span> (altezza <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)
 
-copia[<span class="st">&quot;crediti&quot;</span>] <span class="op">=</span> <span class="mi">9</span>
-<span class="nb">print</span>(originale[<span class="st">&quot;crediti&quot;</span>])  <span class="cm"># 6 — l&#x27;originale non è toccato</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Per duplicare un dizionario usa <code>.copy()</code>; l'assegnamento <code>b = a</code> crea solo un alias, non una copia.</p>
+risultato <span class="op">=</span> calcola_bmi(<span class="mi">75</span>, <span class="mi">1.80</span>)
+<span class="nb">print</span>(<span class="st">f&quot;BMI: {risultato:.1f}&quot;</span>)  <span class="cm"># BMI: 23.1</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Controlla sempre la definizione della funzione per passare esattamente il numero e il tipo di argomenti richiesti.</p>
 <hr>
-<h3>Errore 6: Confondere <code>.keys()</code>, <code>.values()</code> e <code>.items()</code></h3>
+<h3>Errore 6: Confondere <code>print()</code> e <code>return</code></h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
+<pre><code><span class="kw">def</span> <span class="fn">quadrato</span>(<span class="fn">n</span>):
+    <span class="nb">print</span>(n <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)  <span class="cm"># stampa il risultato, ma non lo restituisce</span>
 
-<span class="cm"># Lo studente vuole scorrere nomi e voti insieme</span>
-<span class="kw">for</span> elemento <span class="kw">in</span> voti.keys():
-    <span class="nb">print</span>(<span class="st">f&quot;{elemento[0]} ha preso {elemento[1]}&quot;</span>)</code></pre>
+<span class="cm"># Lo studente prova a usare il risultato</span>
+risultato <span class="op">=</span> quadrato(<span class="mi">5</span>)
+doppio <span class="op">=</span> risultato <span class="op">*</span> <span class="mi">2</span></code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>L ha preso u
-A ha preso n
-M ha preso a</code></pre>
-<p>Python non dà errore, ma i risultati sono completamente sbagliati: <code>elemento</code> è una stringa (la chiave), e <code>elemento[0]</code> e <code>elemento[1]</code> sono i primi due caratteri della stringa.</p>
-<p><strong>Perché è sbagliato:</strong> <code>.keys()</code> restituisce solo le chiavi, <code>.values()</code> solo i valori. Per ottenere coppie (chiave, valore) bisogna usare <code>.items()</code>, che restituisce tuple <code>(chiave, valore)</code>.</p>
+<pre><code><span class="mi">25</span>
+<span class="nb">TypeError</span>: unsupported operand <span class="nb">type</span>(s) <span class="kw">for</span> <span class="op">*</span>: <span class="st">&#x27;NoneType&#x27;</span> <span class="kw">and</span> <span class="st">&#x27;int&#x27;</span></code></pre>
+<p>Il <code>25</code> viene stampato, ma <code>risultato</code> è <code>None</code> e non si può moltiplicare.</p>
+<p><strong>Perché è sbagliato:</strong> <code>print()</code> mostra un valore sullo schermo ma non lo restituisce alla funzione chiamante. La funzione <code>quadrato</code> stampa <code>25</code> ma restituisce <code>None</code> (perché non ha <code>return</code>). Quando si prova a fare <code>None * 2</code>, Python solleva un errore.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
+<pre><code><span class="kw">def</span> <span class="fn">quadrato</span>(<span class="fn">n</span>):
+    <span class="kw">return</span> n <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>  <span class="cm"># restituisce il risultato</span>
 
-<span class="cm"># .items() restituisce coppie (chiave, valore)</span>
-<span class="kw">for</span> nome, voto <span class="kw">in</span> voti.items():
-    <span class="nb">print</span>(<span class="st">f&quot;{nome} ha preso {voto}&quot;</span>)</code></pre>
-<p><strong>Regola da ricordare:</strong> Usa <code>.items()</code> per iterare su coppie chiave-valore, <code>.keys()</code> per le sole chiavi e <code>.values()</code> per i soli valori.</p>
+risultato <span class="op">=</span> quadrato(<span class="mi">5</span>)
+<span class="nb">print</span>(risultato)    <span class="cm"># 25</span>
+doppio <span class="op">=</span> risultato <span class="op">*</span> <span class="mi">2</span>
+<span class="nb">print</span>(doppio)       <span class="cm"># 50</span></code></pre>
+<p><strong>Regola da ricordare:</strong> <code>print()</code> mostra un valore a schermo, <code>return</code> lo restituisce al chiamante: per riutilizzare il risultato di una funzione serve <code>return</code>.</p>
 <hr>
 <nav class="bottom-nav"><span></span><span><a href="../index.html">Home</a></span><span></span></nav>
 </body>

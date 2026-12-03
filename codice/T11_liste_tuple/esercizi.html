@@ -222,13 +222,11 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 <span class="kw">def</span> <span class="fn">rimuovi_duplicati</span>(<span class="fn">lista</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
     <span class="st">&quot;&quot;&quot;
     Rimuove i duplicati da una lista preservando l&#x27;ordine di prima apparizione.
-    Usa un set per tenere traccia degli elementi gia&#x27; visti (O(n)).
+    Aggiunge un elemento solo se non e&#x27; gia&#x27; nel risultato.
     &quot;&quot;&quot;</span>
-    visti: <span class="nb">set</span>[<span class="nb">int</span>] <span class="op">=</span> <span class="nb">set</span>()
     risultato: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
     <span class="kw">for</span> elem <span class="kw">in</span> lista:
-        <span class="kw">if</span> elem <span class="kw">not</span> <span class="kw">in</span> visti:
-            visti.add(elem)
+        <span class="kw">if</span> elem <span class="kw">not</span> <span class="kw">in</span> risultato:
             risultato.append(elem)
     <span class="kw">return</span> risultato
 
@@ -242,10 +240,10 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 <span class="cm"># Test ordine preservato</span>
 <span class="kw">assert</span> rimuovi_duplicati([<span class="mi">5</span>, <span class="mi">3</span>, <span class="mi">5</span>, <span class="mi">1</span>, <span class="mi">3</span>, <span class="mi">2</span>, <span class="mi">1</span>]) <span class="op">=</span><span class="op">=</span> [<span class="mi">5</span>, <span class="mi">3</span>, <span class="mi">1</span>, <span class="mi">2</span>]
 
-<span class="cm"># Confronto con set() (che NON preserva l&#x27;ordine di inserimento garantito)</span>
+<span class="cm"># Controllo: stessa lunghezza dei valori distinti</span>
 originale: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">4</span>, <span class="mi">2</span>, <span class="mi">7</span>, <span class="mi">2</span>, <span class="mi">4</span>, <span class="mi">1</span>, <span class="mi">7</span>, <span class="mi">3</span>]
 senza_dup: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> rimuovi_duplicati(originale)
-<span class="kw">assert</span> <span class="nb">len</span>(senza_dup) <span class="op">=</span><span class="op">=</span> <span class="nb">len</span>(<span class="nb">set</span>(originale))
+<span class="kw">assert</span> <span class="nb">len</span>(senza_dup) <span class="op">=</span><span class="op">=</span> <span class="mi">5</span>
 <span class="kw">assert</span> senza_dup <span class="op">=</span><span class="op">=</span> [<span class="mi">4</span>, <span class="mi">2</span>, <span class="mi">7</span>, <span class="mi">1</span>, <span class="mi">3</span>]
 
 <span class="nb">print</span>(<span class="st">f&quot;  Originale:     {originale}&quot;</span>)
@@ -355,6 +353,11 @@ studenti: <span class="nb">list</span>[Studente] <span class="op">=</span> [
     <span class="kw">return</span> <span class="kw">None</span>
 
 
+<span class="kw">def</span> <span class="fn">media_della_coppia</span>(<span class="fn">coppia</span>: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">float</span>:
+    <span class="st">&quot;&quot;&quot;Restituisce la media di una coppia (nome, media).&quot;&quot;&quot;</span>
+    <span class="kw">return</span> coppia[<span class="mi">1</span>]
+
+
 <span class="kw">def</span> <span class="fn">classifica_studenti</span>(
     registro: <span class="nb">list</span>[Studente],
 ) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]:
@@ -362,7 +365,7 @@ studenti: <span class="nb">list</span>[Studente] <span class="op">=</span> [
     classifiche: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> [
         (s.nome, media_studente(s)) <span class="kw">for</span> s <span class="kw">in</span> registro
     ]
-    classifiche.sort(key<span class="op">=</span><span class="kw">lambda</span> coppia: coppia[<span class="mi">1</span>], reverse<span class="op">=</span><span class="kw">True</span>)
+    classifiche.sort(key<span class="op">=</span>media_della_coppia, reverse<span class="op">=</span><span class="kw">True</span>)
     <span class="kw">return</span> classifiche
 
 

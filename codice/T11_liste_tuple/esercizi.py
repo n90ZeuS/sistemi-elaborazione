@@ -13,13 +13,11 @@ print("--- Esercizio 1: Rimuovi duplicati (ordine preservato) ---")
 def rimuovi_duplicati(lista: list[int]) -> list[int]:
     """
     Rimuove i duplicati da una lista preservando l'ordine di prima apparizione.
-    Usa un set per tenere traccia degli elementi gia' visti (O(n)).
+    Aggiunge un elemento solo se non e' gia' nel risultato.
     """
-    visti: set[int] = set()
     risultato: list[int] = []
     for elem in lista:
-        if elem not in visti:
-            visti.add(elem)
+        if elem not in risultato:
             risultato.append(elem)
     return risultato
 
@@ -33,10 +31,10 @@ assert rimuovi_duplicati([1, 2, 3]) == [1, 2, 3]  # Nessun duplicato
 # Test ordine preservato
 assert rimuovi_duplicati([5, 3, 5, 1, 3, 2, 1]) == [5, 3, 1, 2]
 
-# Confronto con set() (che NON preserva l'ordine di inserimento garantito)
+# Controllo: stessa lunghezza dei valori distinti
 originale: list[int] = [4, 2, 7, 2, 4, 1, 7, 3]
 senza_dup: list[int] = rimuovi_duplicati(originale)
-assert len(senza_dup) == len(set(originale))
+assert len(senza_dup) == 5
 assert senza_dup == [4, 2, 7, 1, 3]
 
 print(f"  Originale:     {originale}")
@@ -146,6 +144,11 @@ def trova_per_matricola(
     return None
 
 
+def media_della_coppia(coppia: tuple[str, float]) -> float:
+    """Restituisce la media di una coppia (nome, media)."""
+    return coppia[1]
+
+
 def classifica_studenti(
     registro: list[Studente],
 ) -> list[tuple[str, float]]:
@@ -153,7 +156,7 @@ def classifica_studenti(
     classifiche: list[tuple[str, float]] = [
         (s.nome, media_studente(s)) for s in registro
     ]
-    classifiche.sort(key=lambda coppia: coppia[1], reverse=True)
+    classifiche.sort(key=media_della_coppia, reverse=True)
     return classifiche
 
 

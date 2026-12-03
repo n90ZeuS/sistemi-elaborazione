@@ -237,7 +237,7 @@ x, y = coordinate    # unpacking
 
 ### Dizionario
 **Definizione:** Collezione di coppie chiave-valore, delimitata da parentesi graffe. Le chiavi devono essere uniche e immutabili. Accesso per chiave in tempo O(1).
-**Lezione:** T12
+**Lezione:** T17
 **Esempio:**
 ```python
 studente = {"nome": "Luca", "eta": 20, "media": 27.5}
@@ -247,7 +247,7 @@ studente["corso"] = "Stat"  # aggiunge nuova coppia
 
 ### Set
 **Definizione:** Collezione non ordinata di elementi unici, delimitata da parentesi graffe. Non ammette duplicati. Supporta operazioni insiemistiche (unione, intersezione).
-**Lezione:** T12
+**Lezione:** T17
 **Esempio:**
 ```python
 numeri = {1, 2, 3, 2, 1}   # {1, 2, 3} (duplicati rimossi)
@@ -258,7 +258,7 @@ print(numeri & pari)        # intersezione: {2, 4}
 
 ### Array (NumPy)
 **Definizione:** Struttura dati di NumPy ottimizzata per calcoli numerici su collezioni omogenee (tutti dello stesso tipo). Supporta operazioni vettoriali molto efficienti.
-**Lezione:** T17
+**Lezione:** T20
 **Esempio:**
 ```python
 import numpy as np
@@ -269,7 +269,7 @@ print(dati * 2)       # [2, 4, 6, 8, 10] (operazione vettoriale)
 
 ### DataFrame (Pandas)
 **Definizione:** Tabella bidimensionale di Pandas con righe e colonne etichettate. E' la struttura fondamentale per l'analisi dati in Python, simile a un foglio di calcolo.
-**Lezione:** T17
+**Lezione:** T20
 **Esempio:**
 ```python
 import pandas as pd
@@ -419,7 +419,7 @@ dizionario = {x: x**2 for x in range(5)}
 
 ### Funzione
 **Definizione:** Blocco di codice riutilizzabile, definito con `def`, che accetta parametri in input e puo' restituire un valore. Permette di organizzare il codice ed evitare ripetizioni.
-**Lezione:** T13
+**Lezione:** T12
 **Esempio:**
 ```python
 def media(valori):
@@ -430,7 +430,7 @@ risultato = media([28, 30, 25])   # 27.666...
 
 ### Parametro
 **Definizione:** Variabile elencata nella definizione di una funzione che ricevera' un valore quando la funzione viene chiamata. Si distingue dall'argomento (il valore effettivo passato).
-**Lezione:** T13
+**Lezione:** T12
 **Esempio:**
 ```python
 def saluta(nome, titolo="Sig."):   # nome e titolo sono parametri
@@ -439,7 +439,7 @@ def saluta(nome, titolo="Sig."):   # nome e titolo sono parametri
 
 ### Argomento
 **Definizione:** Il valore effettivo passato a una funzione quando viene chiamata. Puo' essere posizionale (in ordine) o con nome (keyword).
-**Lezione:** T13
+**Lezione:** T12
 **Esempio:**
 ```python
 saluta("Rossi")                # "Rossi" e' l'argomento posizionale
@@ -448,7 +448,7 @@ saluta("Rossi", titolo="Dr.")  # titolo="Dr." e' un argomento keyword
 
 ### return
 **Definizione:** Istruzione che termina l'esecuzione di una funzione e restituisce un valore al chiamante. Senza return, la funzione restituisce None.
-**Lezione:** T13
+**Lezione:** T12
 **Esempio:**
 ```python
 def quadrato(n):
@@ -463,7 +463,7 @@ y = senza_return(5)    # stampa 25, ma y = None
 
 ### Scope (ambito)
 **Definizione:** La regione del codice in cui un nome (variabile) e' accessibile. Python segue la regola LEGB: Local, Enclosing, Global, Built-in.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 x = "globale"           # scope globale
@@ -478,7 +478,7 @@ print(x)                # "globale"
 
 ### Variabile locale
 **Definizione:** Variabile definita all'interno di una funzione, accessibile solo dentro quella funzione. Viene creata alla chiamata e distrutta al termine.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 def calcola():
@@ -490,7 +490,7 @@ def calcola():
 
 ### Variabile globale
 **Definizione:** Variabile definita al livello principale del modulo, accessibile ovunque nel file. Per modificarla dentro una funzione serve la keyword `global` (sconsigliato).
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 contatore = 0           # variabile globale
@@ -502,7 +502,7 @@ def incrementa():
 
 ### Closure
 **Definizione:** Funzione interna che "ricorda" le variabili della funzione esterna in cui e' stata definita, anche dopo che quest'ultima ha terminato l'esecuzione.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 def crea_moltiplicatore(fattore):
@@ -516,7 +516,7 @@ doppio(5)    # 10
 
 ### Lambda
 **Definizione:** Funzione anonima (senza nome) definita in una sola riga con la keyword `lambda`. Utile per funzioni semplici passate come argomento a sorted(), map(), filter().
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 quadrato = lambda x: x ** 2
@@ -529,7 +529,7 @@ sorted(studenti, key=lambda s: s[1])
 
 ### Decoratore
 **Definizione:** Funzione che modifica il comportamento di un'altra funzione senza cambiarne il codice. Si applica con la sintassi `@nome_decoratore` sopra la definizione della funzione.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 def registra(func):
@@ -551,7 +551,7 @@ somma(3, 4)    # stampa "Chiamata a somma", restituisce 7
 
 ### Classe
 **Definizione:** Un modello (template) che definisce la struttura e il comportamento di un tipo di oggetto. Contiene attributi (dati) e metodi (funzioni).
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Studente:
@@ -562,7 +562,7 @@ class Studente:
 
 ### Istanza (oggetto)
 **Definizione:** Un oggetto concreto creato a partire da una classe. Ogni istanza ha i propri valori per gli attributi definiti dalla classe.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 s1 = Studente("Luca", "S12345")    # s1 e' un'istanza di Studente
@@ -571,7 +571,7 @@ s2 = Studente("Anna", "S67890")    # s2 e' un'altra istanza
 
 ### Attributo
 **Definizione:** Una variabile associata a un oggetto o a una classe. Gli attributi di istanza sono specifici di ogni oggetto, quelli di classe sono condivisi da tutte le istanze.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Cerchio:
@@ -583,7 +583,7 @@ class Cerchio:
 
 ### Metodo
 **Definizione:** Una funzione definita all'interno di una classe che opera sull'istanza. Il primo parametro e' sempre `self`, che rappresenta l'istanza su cui il metodo e' chiamato.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Studente:
@@ -597,7 +597,7 @@ class Studente:
 
 ### Costruttore (__init__)
 **Definizione:** Metodo speciale chiamato automaticamente quando si crea una nuova istanza della classe. Serve per inizializzare gli attributi dell'oggetto.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Punto:
@@ -610,7 +610,7 @@ p = Punto(3, 4)    # __init__ viene chiamato automaticamente
 
 ### Ereditarieta'
 **Definizione:** Meccanismo per cui una classe (figlia) puo' ereditare attributi e metodi da un'altra classe (genitore), estendendola o modificandola.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Persona:
@@ -625,7 +625,7 @@ class Studente(Persona):          # eredita da Persona
 
 ### self
 **Definizione:** Riferimento all'istanza corrente della classe. E' il primo parametro di ogni metodo e permette di accedere agli attributi e altri metodi dell'oggetto.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class Contatore:
@@ -638,7 +638,7 @@ class Contatore:
 
 ### Incapsulamento
 **Definizione:** Principio OOP che consiste nel nascondere i dettagli interni di un oggetto e esporre solo un'interfaccia pubblica. In Python e' una convenzione (underscore), non un vincolo rigido.
-**Lezione:** T16
+**Lezione:** T13
 **Esempio:**
 ```python
 class ContoBancario:
@@ -659,7 +659,7 @@ class ContoBancario:
 
 ### File handle
 **Definizione:** Oggetto restituito dalla funzione `open()` che rappresenta un file aperto. Attraverso di esso si possono leggere o scrivere dati nel file.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 f = open("dati.txt", "r")     # f e' il file handle
@@ -669,7 +669,7 @@ f.close()                      # sempre chiudere il file!
 
 ### Encoding (codifica)
 **Definizione:** Il sistema usato per rappresentare i caratteri come sequenze di byte. UTF-8 e' lo standard raccomandato e supporta tutti i caratteri (incluse lettere accentate).
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 # Specificare sempre l'encoding per evitare problemi con le lettere accentate
@@ -678,7 +678,7 @@ f = open("dati.txt", "r", encoding="utf-8")
 
 ### Eccezione
 **Definizione:** Un errore che si verifica durante l'esecuzione del programma. Se non gestita, interrompe il programma. Esempi comuni: ValueError, TypeError, FileNotFoundError, KeyError.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 int("abc")      # ValueError: invalid literal for int()
@@ -688,7 +688,7 @@ lista[5]        # IndexError: list index out of range
 
 ### try/except
 **Definizione:** Struttura per gestire le eccezioni. Il codice nel blocco `try` viene eseguito; se si verifica un'eccezione del tipo specificato in `except`, viene eseguito il blocco except anziche' interrompere il programma.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 try:
@@ -704,7 +704,7 @@ finally:
 
 ### Context manager (with)
 **Definizione:** Costrutto che garantisce la corretta gestione delle risorse (apertura/chiusura). Con `with`, il file viene chiuso automaticamente alla fine del blocco, anche in caso di errore.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 with open("dati.txt", "r", encoding="utf-8") as f:
@@ -714,7 +714,7 @@ with open("dati.txt", "r", encoding="utf-8") as f:
 
 ### CSV
 **Definizione:** Formato di file testuale (Comma-Separated Values) in cui ogni riga rappresenta un record e i campi sono separati da virgole (o punto e virgola). Molto usato per dati tabulari.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 import csv
@@ -726,7 +726,7 @@ with open("dati.csv", "r") as f:
 
 ### JSON
 **Definizione:** Formato di file testuale (JavaScript Object Notation) per dati strutturati, basato su coppie chiave-valore e liste. Molto usato per scambio dati e API web.
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 import json
@@ -739,7 +739,7 @@ with open("output.json", "w") as f:
 
 ### Percorso (path)
 **Definizione:** La posizione di un file o cartella nel file system. Puo' essere assoluto (dalla radice: `/home/utente/file.txt`) o relativo (dalla posizione corrente: `dati/file.txt`).
-**Lezione:** T15
+**Lezione:** T18
 **Esempio:**
 ```python
 from pathlib import Path
@@ -756,7 +756,7 @@ print(percorso.stem)          # "output"
 
 ### Modulo
 **Definizione:** Un file Python (`.py`) che contiene definizioni di funzioni, classi e variabili. Puo' essere importato in altri file per riutilizzare il codice.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 # File: utilita.py
@@ -770,7 +770,7 @@ print(utilita.saluta("Luca"))
 
 ### Pacchetto
 **Definizione:** Una cartella contenente piu' moduli Python e un file `__init__.py`. Permette di organizzare il codice in gerarchie logiche (es. `numpy.random`).
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 # Struttura:
@@ -784,7 +784,7 @@ from mio_pacchetto import analisi
 
 ### Libreria
 **Definizione:** Termine generico per un insieme di moduli e pacchetti che forniscono funzionalita' aggiuntive. Esempi: NumPy (calcolo numerico), Pandas (analisi dati), Matplotlib (grafici).
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 import numpy as np         # libreria per calcolo numerico
@@ -794,7 +794,7 @@ import matplotlib.pyplot as plt  # libreria per grafici
 
 ### import
 **Definizione:** Istruzione che rende disponibile nel file corrente il codice definito in un modulo esterno. Diverse forme: `import modulo`, `from modulo import funzione`, `import modulo as alias`.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 import math                     # tutto il modulo
@@ -805,7 +805,7 @@ from os.path import join        # da sotto-modulo
 
 ### pip
 **Definizione:** Il gestore di pacchetti di Python. Permette di installare, aggiornare e rimuovere librerie esterne dal Python Package Index (PyPI).
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 # Da terminale (non da Python):
@@ -817,7 +817,7 @@ from os.path import join        # da sotto-modulo
 
 ### Ambiente virtuale
 **Definizione:** Una copia isolata dell'ambiente Python con le proprie librerie installate. Permette a progetti diversi di usare versioni diverse delle stesse librerie senza conflitti.
-**Lezione:** T14
+**Lezione:** T19
 **Esempio:**
 ```python
 # Da terminale:

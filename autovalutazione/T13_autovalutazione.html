@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Autovalutazione — T13: Funzioni: fondamenti — Sistemi di Elaborazione</title>
+    <title>Autovalutazione — T13: Programmazione a oggetti — Sistemi di Elaborazione</title>
     <style>
 :root {
     --accent: #2563eb;
@@ -204,267 +204,324 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T13_funzioni_fondamenti.html">Dispensa</a> &bull; <a href="../errori_comuni/T13_errori.html">Errori comuni</a></nav>
-<h1>Autovalutazione — T13: Funzioni: fondamenti</h1>
+<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T13_programmazione_oggetti.html">Dispensa</a> &bull; <a href="../errori_comuni/T13_errori.html">Errori comuni</a></nav>
+<h1>Autovalutazione — T13: Programmazione a oggetti</h1>
 
-<h1>Autovalutazione — T13: Funzioni — Scope, Return e Buone Pratiche</h1>
+<h1>Autovalutazione — T13: Classi e Programmazione a Oggetti</h1>
 <p>Metti alla prova la tua comprensione! Per ogni esercizio, prova a rispondere <strong>prima</strong> di guardare la soluzione.</p>
 <hr>
-<h2>Cosa stampa questo codice?</h2>
+<h2>Trova l'errore</h2>
 <h3>Esercizio 1</h3>
-<pre><code>x <span class="op">=</span> <span class="mi">10</span>
+<pre><code><span class="kw">class</span> <span class="fn">Rettangolo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, base, altezza):
+        base <span class="op">=</span> base
+        altezza <span class="op">=</span> altezza
 
-<span class="kw">def</span> <span class="fn">modifica</span>():
-    x <span class="op">=</span> <span class="mi">20</span>
-    <span class="nb">print</span>(<span class="st">&quot;Dentro:&quot;</span>, x)
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> self.base <span class="op">*</span> self.altezza
 
-modifica()
-<span class="nb">print</span>(<span class="st">&quot;Fuori:&quot;</span>, x)</code></pre>
+r <span class="op">=</span> Rettangolo(<span class="mi">5</span>, <span class="mi">3</span>)
+<span class="nb">print</span>(r.area())</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
-<p><strong>Output:</strong></p>
-<pre><code>Dentro: <span class="mi">20</span>
-Fuori: <span class="mi">10</span></code></pre>
-<p><strong>Spiegazione:</strong> Quando assegniamo <code>x = 20</code> dentro la funzione, Python crea una variabile <strong>locale</strong> che esiste solo all'interno di <code>modifica()</code>. La variabile globale <code>x</code> rimane invariata a <code>10</code>. Questo e' il principio dello <strong>scope</strong>: le variabili definite dentro una funzione sono locali e non modificano quelle esterne con lo stesso nome.</p>
+<p><strong>Errore:</strong> <code>AttributeError: 'Rettangolo' object has no attribute 'base'</code></p>
+<p><strong>Problema:</strong> Nell'<code>__init__</code>, manca <code>self.</code> davanti agli attributi. <code>base = base</code> crea una variabile locale che viene scartata alla fine del metodo, invece di salvare il valore nell'istanza.</p>
+<p><strong>Correzione:</strong></p>
+<pre><code><span class="kw">class</span> <span class="fn">Rettangolo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, base, altezza):
+        self.base <span class="op">=</span> base       <span class="cm"># self. salva nell&#x27;istanza</span>
+        self.altezza <span class="op">=</span> altezza
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> self.base <span class="op">*</span> self.altezza
+
+r <span class="op">=</span> Rettangolo(<span class="mi">5</span>, <span class="mi">3</span>)
+<span class="nb">print</span>(r.area())  <span class="cm"># 15</span></code></pre>
+<p><strong>Lezione:</strong> Dentro <code>__init__</code>, usate sempre <code>self.nome_attributo = valore</code> per salvare i dati nell'istanza. Senza <code>self.</code>, i valori sono solo variabili locali temporanee.</p>
 <p></details></p>
 <hr>
 <h3>Esercizio 2</h3>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">valore</span>, lista<span class="op">=</span>[]):
-    lista.append(valore)
-    <span class="kw">return</span> lista
+<pre><code><span class="kw">class</span> <span class="fn">Cerchio</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, raggio):
+        self.raggio <span class="op">=</span> raggio
+        <span class="kw">return</span> self.raggio <span class="op">*</span> <span class="mi">3.14159</span>
 
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))</code></pre>
+c <span class="op">=</span> Cerchio(<span class="mi">5</span>)</code></pre>
 <p><details></p>
 <p><summary>Mostra la risposta</summary></p>
-<p><strong>Output:</strong></p>
-<pre><code>[<span class="mi">1</span>]
-[<span class="mi">1</span>, <span class="mi">2</span>]
-[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]</code></pre>
-<p><strong>Spiegazione:</strong> Questo e' uno dei tranelli piu' famosi di Python! Il valore di default <code>[]</code> viene creato <strong>una sola volta</strong>, quando la funzione viene definita, non ad ogni chiamata. Quindi tutte le chiamate senza argomento <code>lista</code> condividono la <strong>stessa lista</strong>. Gli elementi si accumulano tra una chiamata e l'altra. Questo e' il problema dei <strong>default mutabili</strong>.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 3</h3>
-<pre><code><span class="kw">def</span> <span class="fn">calcola_doppio</span>(<span class="fn">n</span>):
-    risultato <span class="op">=</span> n <span class="op">*</span> <span class="mi">2</span>
-
-valore <span class="op">=</span> calcola_doppio(<span class="mi">5</span>)
-<span class="nb">print</span>(valore)
-<span class="nb">print</span>(<span class="nb">type</span>(valore))</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Output:</strong></p>
-<pre><code><span class="kw">None</span>
-<span class="op">&lt;</span><span class="kw">class</span> <span class="st">&#x27;NoneType&#x27;</span><span class="op">&gt;</span></code></pre>
-<p><strong>Spiegazione:</strong> La funzione <code>calcola_doppio</code> calcola <code>n * 2</code> e lo assegna a <code>risultato</code>, ma <strong>non ha un'istruzione <code>return</code></strong>. In Python, una funzione senza <code>return</code> esplicito restituisce automaticamente <code>None</code>. Il fatto che il calcolo sia corretto non basta: bisogna restituire il valore con <code>return risultato</code>.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 4</h3>
-<pre><code>contatore <span class="op">=</span> <span class="mi">0</span>
-
-<span class="kw">def</span> <span class="fn">incrementa</span>():
-    <span class="kw">global</span> contatore
-    contatore <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
-
-incrementa()
-incrementa()
-incrementa()
-<span class="nb">print</span>(contatore)</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Output:</strong></p>
-<pre><code><span class="mi">3</span></code></pre>
-<p><strong>Spiegazione:</strong> La parola chiave <code>global</code> dice a Python che <code>contatore</code> dentro la funzione si riferisce alla variabile globale, non a una nuova variabile locale. Senza <code>global</code>, la riga <code>contatore += 1</code> causerebbe un <code>UnboundLocalError</code>, perche' Python interpreterebbe <code>contatore</code> come variabile locale non ancora definita. Con <code>global</code>, la modifica si riflette sulla variabile esterna. Nota: l'uso di <code>global</code> e' generalmente <strong>sconsigliato</strong> perche' rende il codice difficile da seguire.</p>
-<p></details></p>
-<hr>
-<h2>Trova l'errore</h2>
-<h3>Esercizio 5</h3>
-<pre><code><span class="kw">def</span> <span class="fn">registra_studente</span>(<span class="fn">nome</span>, corsi<span class="op">=</span>[]):
-    corsi.append(nome)
-    <span class="kw">return</span> corsi
-
-gruppo_a <span class="op">=</span> registra_studente(<span class="st">&quot;Statistica&quot;</span>)
-gruppo_b <span class="op">=</span> registra_studente(<span class="st">&quot;Informatica&quot;</span>)
-<span class="nb">print</span>(<span class="st">&quot;Gruppo A:&quot;</span>, gruppo_a)
-<span class="nb">print</span>(<span class="st">&quot;Gruppo B:&quot;</span>, gruppo_b)</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Errore:</strong> Entrambi i gruppi mostrano <code>['Statistica', 'Informatica']</code> invece di essere liste separate.</p>
-<p><strong>Problema:</strong> Il default mutabile <code>[]</code> viene condiviso tra tutte le chiamate. <code>gruppo_a</code> e <code>gruppo_b</code> puntano alla stessa lista.</p>
+<p><strong>Errore:</strong> <code>TypeError: __init__() should return None, not 'float'</code></p>
+<p><strong>Problema:</strong> Il metodo <code>__init__</code> <strong>non deve restituire un valore</strong>. Il suo compito e' solo inizializzare l'oggetto, non restituire risultati. Python lo chiama automaticamente dopo la creazione dell'oggetto.</p>
 <p><strong>Correzione:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">registra_studente</span>(<span class="fn">nome</span>, corsi<span class="op">=</span><span class="kw">None</span>):
-    <span class="kw">if</span> corsi <span class="kw">is</span> <span class="kw">None</span>:
-        corsi <span class="op">=</span> []
-    corsi.append(nome)
-    <span class="kw">return</span> corsi
+<pre><code><span class="kw">class</span> <span class="fn">Cerchio</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, raggio):
+        self.raggio <span class="op">=</span> raggio
 
-gruppo_a <span class="op">=</span> registra_studente(<span class="st">&quot;Statistica&quot;</span>)
-gruppo_b <span class="op">=</span> registra_studente(<span class="st">&quot;Informatica&quot;</span>)
-<span class="nb">print</span>(<span class="st">&quot;Gruppo A:&quot;</span>, gruppo_a)  <span class="cm"># [&#x27;Statistica&#x27;]</span>
-<span class="nb">print</span>(<span class="st">&quot;Gruppo B:&quot;</span>, gruppo_b)  <span class="cm"># [&#x27;Informatica&#x27;]</span></code></pre>
-<p><strong>Lezione:</strong> Non usate mai oggetti mutabili (liste, dizionari, insiemi) come valori di default. Usate <code>None</code> e create l'oggetto dentro la funzione.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 6</h3>
-<pre><code>x <span class="op">=</span> <span class="mi">100</span>
+    <span class="kw">def</span> <span class="fn">circonferenza</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="mi">2</span> <span class="op">*</span> <span class="mi">3.14159</span> <span class="op">*</span> self.raggio
 
-<span class="kw">def</span> <span class="fn">mostra</span>():
-    <span class="nb">print</span>(x)
-    x <span class="op">=</span> <span class="mi">200</span>
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="mi">3.14159</span> <span class="op">*</span> self.raggio <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>
 
-mostra()</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Errore:</strong> <code>UnboundLocalError: cannot access local variable 'x' where it is not associated with a value</code></p>
-<p><strong>Problema:</strong> Python analizza l'intera funzione <strong>prima</strong> di eseguirla. Vede che <code>x = 200</code> esiste, quindi considera <code>x</code> come variabile locale. Ma il <code>print(x)</code> avviene <strong>prima</strong> dell'assegnamento, quando <code>x</code> locale non ha ancora un valore. Questo si chiama <strong>shadowing</strong> della variabile globale.</p>
-<p><strong>Correzione (opzione 1 — leggere solo la globale):</strong></p>
-<pre><code>x <span class="op">=</span> <span class="mi">100</span>
-
-<span class="kw">def</span> <span class="fn">mostra</span>():
-    <span class="nb">print</span>(x)  <span class="cm"># Legge la variabile globale</span>
-
-mostra()  <span class="cm"># Stampa: 100</span></code></pre>
-<p><strong>Correzione (opzione 2 — se serve modificare):</strong></p>
-<pre><code>x <span class="op">=</span> <span class="mi">100</span>
-
-<span class="kw">def</span> <span class="fn">mostra</span>():
-    <span class="kw">global</span> x
-    <span class="nb">print</span>(x)
-    x <span class="op">=</span> <span class="mi">200</span>
-
-mostra()  <span class="cm"># Stampa: 100, poi x diventa 200</span></code></pre>
-<p><strong>Lezione:</strong> Se una variabile viene assegnata in qualsiasi punto della funzione, Python la considera locale nell'intera funzione.</p>
-<p></details></p>
-<hr>
-<h3>Esercizio 7</h3>
-<pre><code><span class="kw">def</span> <span class="fn">media</span>(<span class="fn">numeri</span>):
-    <span class="st">&quot;&quot;&quot;Calcola la media di una lista di numeri.&quot;&quot;&quot;</span>
-    somma <span class="op">=</span> <span class="nb">sum</span>(numeri)
-    n <span class="op">=</span> <span class="nb">len</span>(numeri)
-    media <span class="op">=</span> somma <span class="op">/</span> n
-
-risultato <span class="op">=</span> media([<span class="mi">10</span>, <span class="mi">20</span>, <span class="mi">30</span>])
-<span class="nb">print</span>(<span class="st">f&quot;La media e&#x27;: {risultato}&quot;</span>)</code></pre>
-<p><details></p>
-<p><summary>Mostra la risposta</summary></p>
-<p><strong>Output indesiderato:</strong></p>
-<pre><code>La media e<span class="st">&#x27;: None</span></code></pre>
-<p><strong>Problema:</strong> La funzione calcola correttamente la media ma <strong>dimentica il <code>return</code></strong>. Senza <code>return</code>, la funzione restituisce <code>None</code>.</p>
-<p><strong>Correzione:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">media</span>(<span class="fn">numeri</span>):
-    <span class="st">&quot;&quot;&quot;Calcola la media di una lista di numeri.&quot;&quot;&quot;</span>
-    somma <span class="op">=</span> <span class="nb">sum</span>(numeri)
-    n <span class="op">=</span> <span class="nb">len</span>(numeri)
-    <span class="kw">return</span> somma <span class="op">/</span> n
-
-risultato <span class="op">=</span> media([<span class="mi">10</span>, <span class="mi">20</span>, <span class="mi">30</span>])
-<span class="nb">print</span>(<span class="st">f&quot;La media e&#x27;: {risultato}&quot;</span>)
-<span class="cm"># Output: La media e&#x27;: 20.0</span></code></pre>
-<p><strong>Lezione:</strong> Controllate sempre che le vostre funzioni abbiano un <code>return</code> esplicito se devono restituire un valore. Il <code>return</code> implicito (<code>None</code>) e' una fonte comune di bug.</p>
+c <span class="op">=</span> Cerchio(<span class="mi">5</span>)
+<span class="nb">print</span>(c.area())           <span class="cm"># 78.53975</span>
+<span class="nb">print</span>(c.circonferenza())  <span class="cm"># 31.4159</span></code></pre>
+<p><strong>Lezione:</strong> <code>__init__</code> serve solo per inizializzare gli attributi. I calcoli vanno in metodi separati che restituiscono i risultati.</p>
 <p></details></p>
 <hr>
 <h2>Completa il codice</h2>
-<h3>Esercizio 8</h3>
-<p>Completa la funzione con una docstring appropriata, gestione corretta dei default e un <code>return</code> esplicito.</p>
-<pre><code><span class="kw">def</span> <span class="fn">statistiche_base</span>(<span class="fn">dati</span>):
-    <span class="cm"># --- COMPLETA: aggiungi una docstring ---</span>
+<h3>Esercizio 3</h3>
+<p>Completa la classe <code>Studente</code> con <code>__init__</code>, un metodo per aggiungere voti e uno per calcolare la media.</p>
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="cm"># --- COMPLETA: __init__ con nome e lista voti vuota ---</span>
 
-    <span class="kw">if</span> <span class="kw">not</span> dati:
-        <span class="cm"># --- COMPLETA: cosa restituire se la lista e&#x27; vuota? ---</span>
+    <span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">self</span>, voto):
+        <span class="st">&quot;&quot;&quot;Aggiunge un voto se e&#x27; valido (tra 18 e 30).&quot;&quot;&quot;</span>
+        <span class="cm"># --- COMPLETA ---</span>
         <span class="kw">pass</span>
 
-    media <span class="op">=</span> <span class="nb">sum</span>(dati) <span class="op">/</span> <span class="nb">len</span>(dati)
-    minimo <span class="op">=</span> <span class="nb">min</span>(dati)
-    massimo <span class="op">=</span> <span class="nb">max</span>(dati)
+    <span class="kw">def</span> <span class="fn">media</span>(<span class="fn">self</span>):
+        <span class="st">&quot;&quot;&quot;Restituisce la media dei voti, o None se non ci sono voti.&quot;&quot;&quot;</span>
+        <span class="cm"># --- COMPLETA ---</span>
+        <span class="kw">pass</span>
 
-    <span class="cm"># --- COMPLETA: restituisci i tre valori come dizionario ---</span>
-    <span class="kw">pass</span>
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>):
+        <span class="st">&quot;&quot;&quot;Descrizione dello studente.&quot;&quot;&quot;</span>
+        <span class="cm"># --- COMPLETA: restituisci una stringa tipo &quot;Alice - Media: 27.5&quot; ---</span>
+        <span class="kw">pass</span>
 
 <span class="cm"># Test</span>
-<span class="nb">print</span>(statistiche_base([<span class="mi">4</span>, <span class="mi">8</span>, <span class="mi">15</span>, <span class="mi">16</span>, <span class="mi">23</span>, <span class="mi">42</span>]))
-<span class="cm"># Output atteso: {&#x27;media&#x27;: 18.0, &#x27;minimo&#x27;: 4, &#x27;massimo&#x27;: 42}</span>
-<span class="nb">print</span>(statistiche_base([]))
-<span class="cm"># Output atteso: None</span></code></pre>
+s <span class="op">=</span> Studente(<span class="st">&quot;Alice&quot;</span>)
+s.aggiungi_voto(<span class="mi">28</span>)
+s.aggiungi_voto(<span class="mi">30</span>)
+s.aggiungi_voto(<span class="mi">15</span>)  <span class="cm"># Non valido, deve essere ignorato</span>
+s.aggiungi_voto(<span class="mi">26</span>)
+<span class="nb">print</span>(s)           <span class="cm"># Alice - Media: 28.0</span>
+<span class="nb">print</span>(s.media())   <span class="cm"># 28.0</span></code></pre>
 <p><details></p>
 <p><summary>Mostra la soluzione</summary></p>
-<pre><code><span class="kw">def</span> <span class="fn">statistiche_base</span>(<span class="fn">dati</span>):
-    <span class="st">&quot;&quot;&quot;Calcola media, minimo e massimo di una lista di numeri.
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+        self.voti <span class="op">=</span> []
 
-    Args:
-        dati: lista di numeri.
+    <span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">self</span>, voto):
+        <span class="st">&quot;&quot;&quot;Aggiunge un voto se e&#x27; valido (tra 18 e 30).&quot;&quot;&quot;</span>
+        <span class="kw">if</span> <span class="mi">18</span> <span class="op">&lt;</span><span class="op">=</span> voto <span class="op">&lt;</span><span class="op">=</span> <span class="mi">30</span>:
+            self.voti.append(voto)
 
-    Returns:
-        Dizionario con chiavi &#x27;media&#x27;, &#x27;minimo&#x27;, &#x27;massimo&#x27;,
-        oppure None se la lista e&#x27; vuota.
-    &quot;&quot;&quot;</span>
-    <span class="kw">if</span> <span class="kw">not</span> dati:
-        <span class="kw">return</span> <span class="kw">None</span>
+    <span class="kw">def</span> <span class="fn">media</span>(<span class="fn">self</span>):
+        <span class="st">&quot;&quot;&quot;Restituisce la media dei voti, o None se non ci sono voti.&quot;&quot;&quot;</span>
+        <span class="kw">if</span> <span class="kw">not</span> self.voti:
+            <span class="kw">return</span> <span class="kw">None</span>
+        <span class="kw">return</span> <span class="nb">sum</span>(self.voti) <span class="op">/</span> <span class="nb">len</span>(self.voti)
 
-    media <span class="op">=</span> <span class="nb">sum</span>(dati) <span class="op">/</span> <span class="nb">len</span>(dati)
-    minimo <span class="op">=</span> <span class="nb">min</span>(dati)
-    massimo <span class="op">=</span> <span class="nb">max</span>(dati)
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>):
+        <span class="st">&quot;&quot;&quot;Descrizione dello studente.&quot;&quot;&quot;</span>
+        m <span class="op">=</span> self.media()
+        <span class="kw">if</span> m <span class="kw">is</span> <span class="kw">None</span>:
+            <span class="kw">return</span> <span class="st">f&quot;{self.nome} - Nessun voto&quot;</span>
+        <span class="kw">return</span> <span class="st">f&quot;{self.nome} - Media: {m}&quot;</span>
 
-    <span class="kw">return</span> {<span class="st">&quot;media&quot;</span>: media, <span class="st">&quot;minimo&quot;</span>: minimo, <span class="st">&quot;massimo&quot;</span>: massimo}
-
-<span class="nb">print</span>(statistiche_base([<span class="mi">4</span>, <span class="mi">8</span>, <span class="mi">15</span>, <span class="mi">16</span>, <span class="mi">23</span>, <span class="mi">42</span>]))
-<span class="cm"># Output: {&#x27;media&#x27;: 18.0, &#x27;minimo&#x27;: 4, &#x27;massimo&#x27;: 42}</span>
-<span class="nb">print</span>(statistiche_base([]))
-<span class="cm"># Output: None</span></code></pre>
-<p><strong>Spiegazione:</strong> La docstring descrive cosa fa la funzione, i parametri e il valore restituito. Il <code>return None</code> nel caso di lista vuota e' esplicito per chiarezza. Il dizionario finale raccoglie i tre risultati con chiavi descrittive.</p>
+s <span class="op">=</span> Studente(<span class="st">&quot;Alice&quot;</span>)
+s.aggiungi_voto(<span class="mi">28</span>)
+s.aggiungi_voto(<span class="mi">30</span>)
+s.aggiungi_voto(<span class="mi">15</span>)  <span class="cm"># Ignorato</span>
+s.aggiungi_voto(<span class="mi">26</span>)
+<span class="nb">print</span>(s)           <span class="cm"># Alice - Media: 28.0</span>
+<span class="nb">print</span>(s.media())   <span class="cm"># 28.0</span></code></pre>
+<p><strong>Spiegazione:</strong> La lista <code>voti</code> e' inizializzata in <code>__init__</code> come attributo di istanza. <code>aggiungi_voto</code> valida il voto prima di aggiungerlo. <code>media</code> gestisce il caso di lista vuota restituendo <code>None</code>. <code>__repr__</code> viene usato da <code>print()</code> per mostrare l'oggetto.</p>
 <p></details></p>
 <hr>
-<h3>Esercizio 9</h3>
-<p>Completa la funzione evitando il problema del default mutabile.</p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">studente</span>, voto, registro<span class="op">=</span>???):
-    <span class="st">&quot;&quot;&quot;Aggiunge un voto al registro dello studente.
+<h2>Fuori programma</h2>
+<blockquote>
+<p>Queste voci non fanno parte del programma d'esame.</p>
+</blockquote>
+<h3>Esercizio 4</h3>
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    universita <span class="op">=</span> <span class="st">&quot;La Sapienza&quot;</span>  <span class="cm"># attributo di classe</span>
 
-    Args:
-        studente: nome dello studente.
-        voto: voto da aggiungere.
-        registro: dizionario dei voti (opzionale).
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, matricola):
+        self.nome <span class="op">=</span> nome          <span class="cm"># attributo di istanza</span>
+        self.matricola <span class="op">=</span> matricola
 
-    Returns:
-        Il registro aggiornato.
-    &quot;&quot;&quot;</span>
-    <span class="cm"># --- COMPLETA: gestisci il default in modo sicuro ---</span>
+s1 <span class="op">=</span> Studente(<span class="st">&quot;Alice&quot;</span>, <span class="mi">12345</span>)
+s2 <span class="op">=</span> Studente(<span class="st">&quot;Bob&quot;</span>, <span class="mi">67890</span>)
 
-    <span class="kw">if</span> studente <span class="kw">not</span> <span class="kw">in</span> registro:
-        registro[studente] <span class="op">=</span> []
-    registro[studente].append(voto)
-    <span class="kw">return</span> registro
+<span class="nb">print</span>(s1.universita)
+<span class="nb">print</span>(s2.universita)
+
+Studente.universita <span class="op">=</span> <span class="st">&quot;Tor Vergata&quot;</span>
+<span class="nb">print</span>(s1.universita)
+<span class="nb">print</span>(s2.universita)</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Output:</strong></p>
+<pre><code>La Sapienza
+La Sapienza
+Tor Vergata
+Tor Vergata</code></pre>
+<p><strong>Spiegazione:</strong> <code>universita</code> e' un <strong>attributo di classe</strong>, condiviso da tutte le istanze. Quando lo modifichiamo tramite <code>Studente.universita</code>, il cambiamento e' visibile da tutte le istanze. Questo accade perche' <code>s1.universita</code> e <code>s2.universita</code> non trovano un attributo di istanza con quel nome, quindi risalgono all'attributo di classe.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 5</h3>
+<pre><code><span class="kw">class</span> <span class="fn">Contatore</span>:
+    conteggio <span class="op">=</span> <span class="mi">0</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>):
+        Contatore.conteggio <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+
+    <span class="kw">def</span> <span class="fn">quanti</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> Contatore.conteggio
+
+c1 <span class="op">=</span> Contatore()
+c2 <span class="op">=</span> Contatore()
+c3 <span class="op">=</span> Contatore()
+<span class="nb">print</span>(c1.quanti())
+<span class="nb">print</span>(c2.quanti())</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Output:</strong></p>
+<pre><code><span class="mi">3</span>
+<span class="mi">3</span></code></pre>
+<p><strong>Spiegazione:</strong> Ogni volta che viene creata un'istanza, <code>__init__</code> incrementa l'attributo di classe <code>conteggio</code>. Dopo tre istanze, <code>conteggio</code> vale <code>3</code>. Il metodo <code>quanti()</code> restituisce il valore dell'attributo di classe, che e' lo stesso per tutte le istanze. Sia <code>c1.quanti()</code> che <code>c2.quanti()</code> restituiscono <code>3</code>.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 6</h3>
+<pre><code><span class="kw">class</span> <span class="fn">Animale</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+
+    <span class="kw">def</span> <span class="fn">parla</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;{self.nome} fa un suono generico&quot;</span>
+
+<span class="kw">class</span> <span class="fn">Cane</span>(<span class="fn">Animale</span>):
+    <span class="kw">def</span> <span class="fn">parla</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;{self.nome} fa: Bau!&quot;</span>
+
+<span class="kw">class</span> <span class="fn">Gatto</span>(<span class="fn">Animale</span>):
+    <span class="kw">def</span> <span class="fn">parla</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;{self.nome} fa: Miao!&quot;</span>
+
+animali <span class="op">=</span> [Cane(<span class="st">&quot;Fido&quot;</span>), Gatto(<span class="st">&quot;Micio&quot;</span>), Animale(<span class="st">&quot;Creatura&quot;</span>)]
+<span class="kw">for</span> a <span class="kw">in</span> animali:
+    <span class="nb">print</span>(a.parla())</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Output:</strong></p>
+<pre><code>Fido fa: Bau<span class="op">!</span>
+Micio fa: Miao<span class="op">!</span>
+Creatura fa un suono generico</code></pre>
+<p><strong>Spiegazione:</strong> Questo e' un esempio di <strong>ereditarieta'</strong> e <strong>polimorfismo</strong>. <code>Cane</code> e <code>Gatto</code> ereditano da <code>Animale</code> e sovrascrivono il metodo <code>parla()</code>. Quando chiamiamo <code>a.parla()</code>, Python usa il metodo della classe specifica dell'oggetto. <code>Cane</code> usa il suo <code>parla()</code>, <code>Gatto</code> usa il suo, e <code>Animale</code> usa quello generico. Tutti e tre condividono l'<code>__init__</code> della classe base.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 7</h3>
+<pre><code><span class="kw">class</span> <span class="fn">Squadra</span>:
+    giocatori <span class="op">=</span> []  <span class="cm"># attributo di classe</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+
+    <span class="kw">def</span> <span class="fn">aggiungi</span>(<span class="fn">self</span>, giocatore):
+        self.giocatori.append(giocatore)
+
+roma <span class="op">=</span> Squadra(<span class="st">&quot;Roma&quot;</span>)
+lazio <span class="op">=</span> Squadra(<span class="st">&quot;Lazio&quot;</span>)
+roma.aggiungi(<span class="st">&quot;Totti&quot;</span>)
+lazio.aggiungi(<span class="st">&quot;Immobile&quot;</span>)
+
+<span class="nb">print</span>(<span class="st">f&quot;Roma: {roma.giocatori}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Lazio: {lazio.giocatori}&quot;</span>)</code></pre>
+<p><details></p>
+<p><summary>Mostra la risposta</summary></p>
+<p><strong>Output indesiderato:</strong></p>
+<pre><code>Roma: [<span class="st">&#x27;Totti&#x27;</span>, <span class="st">&#x27;Immobile&#x27;</span>]
+Lazio: [<span class="st">&#x27;Totti&#x27;</span>, <span class="st">&#x27;Immobile&#x27;</span>]</code></pre>
+<p><strong>Problema:</strong> <code>giocatori = []</code> e' un <strong>attributo di classe mutabile</strong>. La lista e' condivisa tra tutte le istanze. Quando <code>roma.aggiungi("Totti")</code> fa <code>append</code>, modifica la stessa lista visibile anche da <code>lazio</code>.</p>
+<p><strong>Correzione:</strong></p>
+<pre><code><span class="kw">class</span> <span class="fn">Squadra</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+        self.giocatori <span class="op">=</span> []  <span class="cm"># attributo di istanza: ogni squadra ha la sua lista</span>
+
+    <span class="kw">def</span> <span class="fn">aggiungi</span>(<span class="fn">self</span>, giocatore):
+        self.giocatori.append(giocatore)
+
+roma <span class="op">=</span> Squadra(<span class="st">&quot;Roma&quot;</span>)
+lazio <span class="op">=</span> Squadra(<span class="st">&quot;Lazio&quot;</span>)
+roma.aggiungi(<span class="st">&quot;Totti&quot;</span>)
+lazio.aggiungi(<span class="st">&quot;Immobile&quot;</span>)
+
+<span class="nb">print</span>(<span class="st">f&quot;Roma: {roma.giocatori}&quot;</span>)   <span class="cm"># Roma: [&#x27;Totti&#x27;]</span>
+<span class="nb">print</span>(<span class="st">f&quot;Lazio: {lazio.giocatori}&quot;</span>) <span class="cm"># Lazio: [&#x27;Immobile&#x27;]</span></code></pre>
+<p><strong>Lezione:</strong> Non usate attributi di classe <strong>mutabili</strong> (liste, dizionari) se ogni istanza deve avere la propria copia. Inizializzateli dentro <code>__init__</code> con <code>self.</code>.</p>
+<p></details></p>
+<hr>
+<h3>Esercizio 8</h3>
+<p>Completa le classi usando l'ereditarieta'.</p>
+<pre><code><span class="kw">class</span> <span class="fn">Forma</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, colore):
+        self.colore <span class="op">=</span> colore
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">raise</span> <span class="nb">NotImplementedError</span>(<span class="st">&quot;Le sottoclassi devono implementare area()&quot;</span>)
+
+    <span class="kw">def</span> <span class="fn">descrizione</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;Forma {self.colore} con area {self.area():.2f}&quot;</span>
+
+
+<span class="kw">class</span> <span class="fn">Quadrato</span>(<span class="fn">Forma</span>):
+    <span class="cm"># --- COMPLETA: __init__ e area ---</span>
+    <span class="kw">pass</span>
+
+
+<span class="kw">class</span> <span class="fn">CerchioColorato</span>(<span class="fn">Forma</span>):
+    <span class="cm"># --- COMPLETA: __init__ e area ---</span>
+    <span class="kw">pass</span>
+
 
 <span class="cm"># Test</span>
-r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Alice&quot;</span>, <span class="mi">28</span>)
-r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Bob&quot;</span>, <span class="mi">30</span>)
-<span class="nb">print</span>(r1)  <span class="cm"># {&#x27;Alice&#x27;: [28]}</span>
-<span class="nb">print</span>(r2)  <span class="cm"># {&#x27;Bob&#x27;: [30]}  (NON deve contenere Alice!)</span></code></pre>
+q <span class="op">=</span> Quadrato(<span class="st">&quot;rosso&quot;</span>, <span class="mi">4</span>)
+c <span class="op">=</span> CerchioColorato(<span class="st">&quot;blu&quot;</span>, <span class="mi">3</span>)
+<span class="nb">print</span>(q.descrizione())  <span class="cm"># Forma rosso con area 16.00</span>
+<span class="nb">print</span>(c.descrizione())  <span class="cm"># Forma blu con area 28.27</span></code></pre>
 <p><details></p>
 <p><summary>Mostra la soluzione</summary></p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">studente</span>, voto, registro<span class="op">=</span><span class="kw">None</span>):
-    <span class="st">&quot;&quot;&quot;Aggiunge un voto al registro dello studente.
+<pre><code><span class="kw">import</span> math
 
-    Args:
-        studente: nome dello studente.
-        voto: voto da aggiungere.
-        registro: dizionario dei voti (opzionale).
+<span class="kw">class</span> <span class="fn">Forma</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, colore):
+        self.colore <span class="op">=</span> colore
 
-    Returns:
-        Il registro aggiornato.
-    &quot;&quot;&quot;</span>
-    <span class="kw">if</span> registro <span class="kw">is</span> <span class="kw">None</span>:
-        registro <span class="op">=</span> {}
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">raise</span> <span class="nb">NotImplementedError</span>(<span class="st">&quot;Le sottoclassi devono implementare area()&quot;</span>)
 
-    <span class="kw">if</span> studente <span class="kw">not</span> <span class="kw">in</span> registro:
-        registro[studente] <span class="op">=</span> []
-    registro[studente].append(voto)
-    <span class="kw">return</span> registro
+    <span class="kw">def</span> <span class="fn">descrizione</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;Forma {self.colore} con area {self.area():.2f}&quot;</span>
 
-r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Alice&quot;</span>, <span class="mi">28</span>)
-r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Bob&quot;</span>, <span class="mi">30</span>)
-<span class="nb">print</span>(r1)  <span class="cm"># {&#x27;Alice&#x27;: [28]}</span>
-<span class="nb">print</span>(r2)  <span class="cm"># {&#x27;Bob&#x27;: [30]}</span></code></pre>
-<p><strong>Spiegazione:</strong> Usiamo <code>None</code> come valore di default e creiamo un nuovo dizionario <code>{}</code> dentro la funzione ad ogni chiamata. In questo modo ogni chiamata senza argomento <code>registro</code> ottiene un dizionario indipendente. Il confronto <code>is None</code> e' preferibile a <code>== None</code> perche' e' piu' efficiente e idiomatico.</p>
+
+<span class="kw">class</span> <span class="fn">Quadrato</span>(<span class="fn">Forma</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, colore, lato):
+        <span class="nb">super</span>().__init__(colore)
+        self.lato <span class="op">=</span> lato
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> self.lato <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>
+
+
+<span class="kw">class</span> <span class="fn">CerchioColorato</span>(<span class="fn">Forma</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, colore, raggio):
+        <span class="nb">super</span>().__init__(colore)
+        self.raggio <span class="op">=</span> raggio
+
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> math.pi <span class="op">*</span> self.raggio <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>
+
+
+q <span class="op">=</span> Quadrato(<span class="st">&quot;rosso&quot;</span>, <span class="mi">4</span>)
+c <span class="op">=</span> CerchioColorato(<span class="st">&quot;blu&quot;</span>, <span class="mi">3</span>)
+<span class="nb">print</span>(q.descrizione())  <span class="cm"># Forma rosso con area 16.00</span>
+<span class="nb">print</span>(c.descrizione())  <span class="cm"># Forma blu con area 28.27</span></code></pre>
+<p><strong>Spiegazione:</strong> <code>super().__init__(colore)</code> chiama l'<code>__init__</code> della classe base <code>Forma</code> per inizializzare <code>self.colore</code>. Ogni sottoclasse aggiunge i propri attributi specifici (<code>lato</code> o <code>raggio</code>) e implementa il metodo <code>area()</code>. Il metodo <code>descrizione()</code> ereditato da <code>Forma</code> funziona correttamente perche' chiama <code>self.area()</code>, che grazie al polimorfismo usa la versione della sottoclasse.</p>
 <p></details></p>
 <nav class="bottom-nav"><span></span><span><a href="../index.html">Home</a></span><span></span></nav>
 </body>

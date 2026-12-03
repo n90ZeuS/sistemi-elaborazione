@@ -5,7 +5,7 @@ Questo programma implementa una rubrica contatti con operazioni CRUD,
 persistenza su file JSON e interfaccia a menu.
 Include sia una versione procedurale che una versione orientata agli oggetti.
 
-Argomenti trattati: T07, T08, T09, T12, T13, T15, T16
+Argomenti trattati: T07, T08, T09, T17, T12, T18, T13
 """
 
 import json

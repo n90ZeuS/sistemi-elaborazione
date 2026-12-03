@@ -7,9 +7,9 @@ In questo progetto analizzerai dati meteorologici di tre citta' italiane (Roma, 
 - Lavorare con strutture dati complesse (**T09** - Strutture dati)
 - Gestire errori e dati mancanti (**T10** - Gestione errori)
 - Usare NumPy per calcoli numerici (**T11** - Librerie scientifiche)
-- Organizzare codice con funzioni (**T12**, **T15** - Funzioni)
-- Controllare il flusso con condizioni e cicli (**T13** - Controllo di flusso)
-- Usare Pandas e Matplotlib (**T17** - Analisi e visualizzazione dati)
+- Organizzare codice con funzioni (**T17**, **T18** - Funzioni)
+- Controllare il flusso con condizioni e cicli (**T12** - Controllo di flusso)
+- Usare Pandas e Matplotlib (**T20** - Analisi e visualizzazione dati)
 
 Il file `dati_meteo.csv` contiene 90 righe (30 giorni x 3 citta') con le colonne: data, citta, temperatura_max, temperatura_min, pioggia_mm, umidita_pct. Alcuni valori sono mancanti (celle vuote).
 

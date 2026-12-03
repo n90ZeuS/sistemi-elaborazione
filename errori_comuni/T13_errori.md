@@ -1,223 +1,262 @@
-# Errori comuni — T13: Funzioni: fondamenti
+# Errori comuni — T13: Programmazione a oggetti
 
 Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T13.
 Ogni errore include il codice sbagliato, la spiegazione e la correzione.
 
 ---
 
-### Errore 1: Argomento default mutabile `def f(x=[])`
+### Errore 1: Dimenticare `self` nei metodi della classe
 
 **Codice errato:**
 ```python
-def aggiungi_elemento(elemento, lista=[]):
-    lista.append(elemento)
-    return lista
+class Studente:
+    def __init__(nome, cognome, matricola):
+        nome = nome
+        cognome = cognome
+        matricola = matricola
 
-print(aggiungi_elemento(1))
-print(aggiungi_elemento(2))
-print(aggiungi_elemento(3))
+    def presentati():
+        return f"Sono {nome} {cognome}"
+
+s = Studente("Luca", "Rossi", "MAT001")
 ```
 
 **Cosa succede:**
 ```
-[1]
-[1, 2]
-[1, 2, 3]
+TypeError: Studente.__init__() takes 3 positional arguments but 4 were given
 ```
-Lo studente si aspettava tre liste separate `[1]`, `[2]`, `[3]`.
 
-**Perché è sbagliato:** La lista `[]` usata come valore default viene creata una sola volta, al momento della definizione della funzione. Ogni chiamata successiva lavora sulla stessa lista, che accumula tutti gli elementi. Questo è uno dei tranelli più insidiosi di Python.
+**Perché è sbagliato:** Ogni metodo di una classe riceve automaticamente l'istanza come primo argomento, che per convenzione si chiama `self`. Senza `self`, Python non sa dove salvare gli attributi dell'oggetto. Inoltre, `nome = nome` senza `self.` assegna il parametro a se stesso (una variabile locale), senza salvare nulla nell'istanza.
 
 **Codice corretto:**
 ```python
-def aggiungi_elemento(elemento, lista=None):
-    if lista is None:
-        lista = []
-    lista.append(elemento)
-    return lista
+class Studente:
+    def __init__(self, nome, cognome, matricola):
+        self.nome = nome
+        self.cognome = cognome
+        self.matricola = matricola
 
-print(aggiungi_elemento(1))  # [1]
-print(aggiungi_elemento(2))  # [2]
-print(aggiungi_elemento(3))  # [3]
+    def presentati(self):
+        return f"Sono {self.nome} {self.cognome}"
+
+s = Studente("Luca", "Rossi", "MAT001")
+print(s.presentati())  # Sono Luca Rossi
 ```
 
-**Regola da ricordare:** Non usare mai oggetti mutabili (`[]`, `{}`, `set()`) come valori default dei parametri: usa `None` e crea l'oggetto dentro la funzione.
+**Regola da ricordare:** Ogni metodo di una classe deve avere `self` come primo parametro, e gli attributi dell'oggetto vanno assegnati con `self.attributo`.
 
 ---
 
-### Errore 2: Variabile locale che nasconde (shadow) una variabile globale
+### Errore 2: `__init__` che restituisce un valore
 
 **Codice errato:**
 ```python
-contatore = 10
+class Rettangolo:
+    def __init__(self, base, altezza):
+        self.base = base
+        self.altezza = altezza
+        return base * altezza  # lo studente vuole calcolare l'area
 
-def incrementa():
-    contatore = contatore + 1  # sembra che usi la variabile globale
-    return contatore
-
-print(incrementa())
+r = Rettangolo(5, 3)
 ```
 
 **Cosa succede:**
 ```
-UnboundLocalError: cannot access local variable 'contatore' where it is not associated with a value
+TypeError: __init__() should return None, not 'int'
 ```
 
-**Perché è sbagliato:** Quando Python vede un assegnamento a `contatore` dentro la funzione, tratta `contatore` come variabile locale. Ma a destra di `=` si cerca di leggere `contatore` prima che le sia stato assegnato un valore locale, causando l'errore. La variabile globale è "nascosta" da quella locale.
+**Perché è sbagliato:** Il metodo `__init__` serve solo a inizializzare l'oggetto, impostando i suoi attributi. Non può restituire valori con `return`. Python crea l'oggetto internamente e `__init__` lo configura: il risultato di `Rettangolo(5, 3)` è sempre l'oggetto creato, non un valore di ritorno.
 
 **Codice corretto:**
 ```python
-contatore = 10
+class Rettangolo:
+    def __init__(self, base, altezza):
+        self.base = base
+        self.altezza = altezza
 
-def incrementa(valore):
-    return valore + 1
+    def area(self):
+        return self.base * self.altezza
 
-contatore = incrementa(contatore)
-print(contatore)  # 11
+r = Rettangolo(5, 3)
+print(r.area())  # 15
 ```
 
-**Regola da ricordare:** Non modificare variabili globali dentro le funzioni: passa il valore come argomento e restituisci il risultato.
+**Regola da ricordare:** Il metodo `__init__` non deve mai contenere `return valore`: serve solo a impostare gli attributi con `self.`, non a restituire risultati.
 
 ---
 
-### Errore 3: Dimenticare l'istruzione `return`
+### Errore 3: Confondere metodo e attributo (parentesi mancanti o in eccesso)
 
 **Codice errato:**
 ```python
-def calcola_media(voti):
-    media = sum(voti) / len(voti)
-    # manca il return!
+class Cerchio:
+    def __init__(self, raggio):
+        self.raggio = raggio
 
-risultato = calcola_media([28, 30, 25, 27])
-print(f"La media è: {risultato}")
+    def area(self):
+        return 3.14159 * self.raggio ** 2
+
+c = Cerchio(5)
+print(c.area)       # dimentica le parentesi
+print(c.raggio())   # aggiunge parentesi a un attributo
 ```
 
 **Cosa succede:**
 ```
-La media è: None
+<bound method Cerchio.area of <__main__.Cerchio object at 0x...>>
+TypeError: 'int' object is not callable
 ```
-Nessun errore, ma il risultato è `None` invece del valore calcolato.
+`c.area` senza parentesi restituisce il riferimento al metodo, non il risultato. `c.raggio()` con le parentesi cerca di "chiamare" un intero.
 
-**Perché è sbagliato:** Se una funzione non contiene un'istruzione `return`, Python restituisce automaticamente `None`. Il calcolo viene eseguito correttamente, ma il risultato viene perso perché non viene restituito al chiamante.
+**Perché è sbagliato:** I metodi sono funzioni e vanno chiamati con le parentesi `()`. Gli attributi sono valori e non vanno chiamati. Confondere i due porta a risultati inattesi o errori. `c.area` senza `()` restituisce l'oggetto metodo, non il suo risultato. `c.raggio()` tenta di invocare il numero come funzione.
 
 **Codice corretto:**
 ```python
-def calcola_media(voti):
-    media = sum(voti) / len(voti)
-    return media
-
-risultato = calcola_media([28, 30, 25, 27])
-print(f"La media è: {risultato}")  # La media è: 27.5
+c = Cerchio(5)
+print(c.area())   # 78.53975 — chiama il metodo con ()
+print(c.raggio)   # 5 — accede all'attributo senza ()
 ```
 
-**Regola da ricordare:** Se la funzione deve produrre un risultato, aggiungi sempre `return valore` alla fine: senza `return`, la funzione restituisce `None`.
+**Regola da ricordare:** I metodi si chiamano con le parentesi `oggetto.metodo()`, gli attributi si accedono senza: `oggetto.attributo`.
 
 ---
 
-### Errore 4: Credere che i type hints impongano il tipo
+### Errore 4: Creare un'istanza senza le parentesi
 
 **Codice errato:**
 ```python
-def somma(a: int, b: int) -> int:
-    return a + b
+class Studente:
+    def __init__(self, nome):
+        self.nome = nome
 
-# Lo studente pensa che questo dia errore
-risultato = somma("ciao", "mondo")
-print(risultato)
+    def saluta(self):
+        return f"Ciao, sono {self.nome}"
+
+s = Studente  # mancano le parentesi e l'argomento!
+print(s.saluta())
 ```
 
 **Cosa succede:**
 ```
-ciaomondo
+TypeError: Studente.saluta() missing 1 required positional argument: 'self'
 ```
-Nessun errore: Python esegue la concatenazione di stringhe senza protestare.
 
-**Perché è sbagliato:** I type hints in Python sono solo annotazioni informative: servono come documentazione e per strumenti di analisi statica (come `mypy`), ma Python non li controlla a runtime. Si possono passare argomenti di qualsiasi tipo e Python non genererà errori basandosi sui type hints.
+**Perché è sbagliato:** Senza parentesi, `s = Studente` assegna a `s` la classe stessa, non un'istanza della classe. `s` diventa un alias per la classe `Studente`. Quando si chiama `s.saluta()`, Python lo interpreta come una chiamata al metodo sulla classe (non su un'istanza), e non sa quale `self` usare.
 
 **Codice corretto:**
 ```python
-def somma(a: int, b: int) -> int:
-    """Somma due numeri interi."""
-    return a + b
+class Studente:
+    def __init__(self, nome):
+        self.nome = nome
 
-# I type hints documentano l'uso previsto, ma tocca a noi rispettarli
-risultato = somma(3, 5)
-print(risultato)  # 8
+    def saluta(self):
+        return f"Ciao, sono {self.nome}"
 
-# Per un controllo esplicito:
-def somma_sicura(a: int, b: int) -> int:
-    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
-        raise TypeError("I parametri devono essere numerici")
-    return a + b
+s = Studente("Luca")  # crea un'istanza con le parentesi
+print(s.saluta())     # Ciao, sono Luca
 ```
 
-**Regola da ricordare:** I type hints sono solo suggerimenti per il programmatore e gli strumenti di analisi: Python non li verifica durante l'esecuzione.
+**Regola da ricordare:** Per creare un oggetto scrivi `variabile = NomeClasse(argomenti)` con le parentesi: senza parentesi, ottieni la classe, non un'istanza.
 
 ---
 
-### Errore 5: Numero di argomenti sbagliato nella chiamata
+## Fuori programma
+
+> Queste voci non fanno parte del programma d'esame.
+
+### Errore 5: Attributo di classe mutabile condiviso tra istanze
 
 **Codice errato:**
 ```python
-def calcola_bmi(peso, altezza):
-    return peso / (altezza ** 2)
+class Corso:
+    iscritti = []  # attributo di classe (condiviso!)
 
-# Chiamata con un solo argomento
-risultato = calcola_bmi(75)
+    def __init__(self, nome):
+        self.nome = nome
+
+    def iscrivi(self, studente):
+        self.iscritti.append(studente)
+
+statistica = Corso("Statistica")
+informatica = Corso("Informatica")
+
+statistica.iscrivi("Luca")
+informatica.iscrivi("Anna")
+
+print(f"Iscritti a Informatica: {informatica.iscritti}")
 ```
 
 **Cosa succede:**
 ```
-TypeError: calcola_bmi() missing 1 required positional argument: 'altezza'
+Iscritti a Informatica: ['Luca', 'Anna']
 ```
+Luca compare anche tra gli iscritti a Informatica, anche se è stato iscritto solo a Statistica.
 
-**Perché è sbagliato:** La funzione `calcola_bmi` richiede esattamente due argomenti posizionali (`peso` e `altezza`). Passarne uno solo o tre causa un `TypeError`. Python è rigoroso: il numero di argomenti nella chiamata deve corrispondere alla definizione.
+**Perché è sbagliato:** `iscritti = []` è un attributo di classe, condiviso tra tutte le istanze. Tutte le istanze di `Corso` puntano alla stessa lista. Quando si modifica la lista tramite un'istanza, la modifica è visibile da tutte le altre. Gli attributi mutabili (liste, dizionari, set) devono essere creati nel `__init__`.
 
 **Codice corretto:**
 ```python
-def calcola_bmi(peso, altezza):
-    return peso / (altezza ** 2)
+class Corso:
+    def __init__(self, nome):
+        self.nome = nome
+        self.iscritti = []  # attributo di istanza (separato per ogni oggetto)
 
-risultato = calcola_bmi(75, 1.80)
-print(f"BMI: {risultato:.1f}")  # BMI: 23.1
+    def iscrivi(self, studente):
+        self.iscritti.append(studente)
+
+statistica = Corso("Statistica")
+informatica = Corso("Informatica")
+
+statistica.iscrivi("Luca")
+informatica.iscrivi("Anna")
+
+print(f"Iscritti a Informatica: {informatica.iscritti}")  # ['Anna']
 ```
 
-**Regola da ricordare:** Controlla sempre la definizione della funzione per passare esattamente il numero e il tipo di argomenti richiesti.
+**Regola da ricordare:** Non usare mai liste, dizionari o altri oggetti mutabili come attributi di classe: creali dentro `__init__` con `self.` per avere una copia separata per ogni istanza.
 
 ---
 
-### Errore 6: Confondere `print()` e `return`
+### Errore 6: Dimenticare `super().__init__()` nelle sottoclassi
 
 **Codice errato:**
 ```python
-def quadrato(n):
-    print(n ** 2)  # stampa il risultato, ma non lo restituisce
+class Persona:
+    def __init__(self, nome, età):
+        self.nome = nome
+        self.età = età
 
-# Lo studente prova a usare il risultato
-risultato = quadrato(5)
-doppio = risultato * 2
+class Studente(Persona):
+    def __init__(self, nome, età, matricola):
+        # manca super().__init__(nome, età)
+        self.matricola = matricola
+
+s = Studente("Luca", 21, "MAT001")
+print(s.nome)
 ```
 
 **Cosa succede:**
 ```
-25
-TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'
+AttributeError: 'Studente' object has no attribute 'nome'
 ```
-Il `25` viene stampato, ma `risultato` è `None` e non si può moltiplicare.
 
-**Perché è sbagliato:** `print()` mostra un valore sullo schermo ma non lo restituisce alla funzione chiamante. La funzione `quadrato` stampa `25` ma restituisce `None` (perché non ha `return`). Quando si prova a fare `None * 2`, Python solleva un errore.
+**Perché è sbagliato:** Quando una sottoclasse definisce il proprio `__init__`, sovrascrive quello della classe genitore. Se non si chiama `super().__init__(...)`, gli attributi definiti nel `__init__` del genitore (`nome`, `età`) non vengono mai creati. L'oggetto `Studente` avrà solo l'attributo `matricola`.
 
 **Codice corretto:**
 ```python
-def quadrato(n):
-    return n ** 2  # restituisce il risultato
+class Persona:
+    def __init__(self, nome, età):
+        self.nome = nome
+        self.età = età
 
-risultato = quadrato(5)
-print(risultato)    # 25
-doppio = risultato * 2
-print(doppio)       # 50
+class Studente(Persona):
+    def __init__(self, nome, età, matricola):
+        super().__init__(nome, età)  # inizializza gli attributi del genitore
+        self.matricola = matricola
+
+s = Studente("Luca", 21, "MAT001")
+print(s.nome)       # Luca
+print(s.matricola)  # MAT001
 ```
 
-**Regola da ricordare:** `print()` mostra un valore a schermo, `return` lo restituisce al chiamante: per riutilizzare il risultato di una funzione serve `return`.
-
----
+**Regola da ricordare:** Quando una sottoclasse ha il proprio `__init__`, chiama sempre `super().__init__(...)` per inizializzare gli attributi ereditati dalla classe genitore.

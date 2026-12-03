@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T14_esercitazione_facsimile/soluzione2.py — Sistemi di Elaborazione</title>
+    <style>
+:root {
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-dark: #1e40af;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+nav.top-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.top-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.top-nav a:hover { text-decoration: underline; }
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 0.2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+h4 { font-size: 1.05rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+
+p { margin-bottom: 0.8rem; }
+
+ul, ol { margin-left: 1.5rem; margin-bottom: 0.8rem; }
+li { margin-bottom: 0.3rem; }
+
+code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace;
+    font-size: 0.88em;
+    background: var(--bg-alt);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* Syntax highlighting (monokai-inspired) */
+.kw { color: #f92672; }       /* keywords */
+.fn { color: #a6e22e; }       /* function names */
+.st { color: #e6db74; }       /* strings */
+.cm { color: #75715e; }       /* comments */
+.nb { color: #66d9ef; }       /* builtins */
+.mi { color: #ae81ff; }       /* numbers */
+.op { color: #f8f8f2; }       /* operators */
+.dc { color: #a6e22e; }       /* decorators */
+
+blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    border-radius: 0 4px 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+th {
+    background: var(--accent-dark);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover { background: var(--bg-alt); }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 2rem 0;
+}
+
+a { color: var(--accent); }
+a.link-soluzione { display: inline-block; font-size: 0.85em; font-weight: 600; padding: 0.15em 0.8em; border: 1.5px solid var(--accent); border-radius: 999px; text-decoration: none; }
+a.link-soluzione:hover { background: var(--accent); color: #fff; }
+[id^="sol-"] { scroll-margin-top: 1.5em; }
+[id^="sol-"]:target { background: #fef3c7; font-weight: 700; }
+
+.download-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.download-link:hover { background: var(--accent-dark); }
+
+nav.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.bottom-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.bottom-nav a:hover { text-decoration: underline; }
+
+@media print {
+    nav.top-nav, nav.bottom-nav, .download-link { display: none; }
+    body { max-width: none; padding: 0; }
+    pre, table, blockquote { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="../../dispense/frontali/T14_esercitazione_facsimile.html">Dispensa</a> &bull; <a href="../../presentazioni/T14_esercitazione_facsimile.html">Presentazione</a> &bull; <a href="esercizio1.html">Esercizio1</a> &bull; <a href="esercizio2.html">Esercizio2</a> &bull; <a href="esercizio3.html">Esercizio3</a> &bull; <a href="soluzione1.html">Soluzione1</a> &bull; <a href="soluzione3.html">Soluzione3</a></nav>
+<h1>T14_esercitazione_facsimile/soluzione2.py</h1>
+<a class="download-link" href="soluzione2.py" download>Scarica file .py</a>
+<pre><code><span class="cm"># T14 — Esercitazione: facsimile d&#x27;esame</span>
+<span class="cm"># Soluzione dell&#x27;esercizio 2: Iscrizioni in formato testo (10 punti)</span>
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># ESERCIZIO 2 — Iscrizioni in formato testo (liste e stringhe)</span>
+<span class="cm"># ============================================================</span>
+
+
+<span class="cm"># 2.1</span>
+<span class="kw">def</span> <span class="fn">normalizza_nome</span>(<span class="fn">nome</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+    parole: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> nome.split()
+    risultato: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    <span class="kw">for</span> parola <span class="kw">in</span> parole:
+        risultato.append(parola.capitalize())
+    <span class="kw">return</span> <span class="st">&quot; &quot;</span>.join(risultato)
+
+
+<span class="cm"># 2.2</span>
+<span class="kw">def</span> <span class="fn">sigla</span>(<span class="fn">nome</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+    iniziali: <span class="nb">str</span> <span class="op">=</span> <span class="st">&quot;&quot;</span>
+    <span class="kw">for</span> parola <span class="kw">in</span> nome.split():
+        iniziali <span class="op">+</span><span class="op">=</span> parola[<span class="mi">0</span>].upper()
+    <span class="kw">return</span> iniziali
+
+
+<span class="cm"># 2.3</span>
+<span class="kw">def</span> <span class="fn">codice_valido</span>(<span class="fn">codice</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+    <span class="kw">if</span> <span class="nb">len</span>(codice) <span class="op">!</span><span class="op">=</span> <span class="mi">13</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> codice[:<span class="mi">4</span>] <span class="op">!</span><span class="op">=</span> <span class="st">&quot;PAL-&quot;</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> <span class="kw">not</span> codice[<span class="mi">4</span>:<span class="mi">8</span>].isdigit():
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> codice[<span class="mi">8</span>] <span class="op">!</span><span class="op">=</span> <span class="st">&quot;-&quot;</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> codice[<span class="mi">9</span>:].isdigit()
+
+
+<span class="cm"># 2.4</span>
+<span class="kw">def</span> <span class="fn">elabora_iscrizioni</span>(<span class="fn">righe</span>: <span class="nb">list</span>[<span class="nb">str</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">list</span>[<span class="nb">str</span>], <span class="nb">int</span>]:
+    valide: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    scartate: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> riga <span class="kw">in</span> righe:
+        campi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> riga.split(<span class="st">&quot;;&quot;</span>)
+        <span class="kw">if</span> <span class="nb">len</span>(campi) <span class="op">=</span><span class="op">=</span> <span class="mi">3</span> <span class="kw">and</span> codice_valido(campi[<span class="mi">1</span>].strip()):
+            nome: <span class="nb">str</span> <span class="op">=</span> normalizza_nome(campi[<span class="mi">0</span>])
+            corso: <span class="nb">str</span> <span class="op">=</span> campi[<span class="mi">2</span>].strip().lower()
+            valide.append(<span class="st">f&quot;{sigla(nome)}: {nome} ({corso})&quot;</span>)
+        <span class="kw">else</span>:
+            scartate <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+    <span class="kw">return</span> valide, scartate
+
+
+<span class="cm"># COLLAUDO: non dà punti, serve a provare il file con python3 esercizio2.py</span>
+<span class="cm"># Accanto a ogni print c&#x27;è l&#x27;output atteso.</span>
+<span class="kw">def</span> <span class="fn">collaudo</span>() <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    righe <span class="op">=</span> [
+        <span class="st">&quot;  mario ROSSI ;PAL-2026-0042;yoga&quot;</span>,
+        <span class="st">&quot;giulia bianchi;PAL-2025-0107; NUOTO &quot;</span>,
+        <span class="st">&quot;luca verdi;PAL-2026-12;spinning&quot;</span>,
+        <span class="st">&quot;anna maria de luca;PAL-2024-0003;Pilates&quot;</span>,
+        <span class="st">&quot;paolo neri;PAL-2026-0150&quot;</span>,
+    ]
+
+    <span class="cm"># 2.1</span>
+    <span class="nb">print</span>(normalizza_nome(<span class="st">&quot;  mario ROSSI &quot;</span>))  <span class="cm"># Mario Rossi</span>
+    <span class="nb">print</span>(normalizza_nome(<span class="st">&quot;anna   maria  de LUCA&quot;</span>))  <span class="cm"># Anna Maria De Luca</span>
+
+    <span class="cm"># 2.2</span>
+    <span class="nb">print</span>(sigla(<span class="st">&quot;Mario Rossi&quot;</span>))  <span class="cm"># MR</span>
+    <span class="nb">print</span>(sigla(<span class="st">&quot;Anna Maria De Luca&quot;</span>))  <span class="cm"># AMDL</span>
+
+    <span class="cm"># 2.3</span>
+    <span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-0042&quot;</span>))  <span class="cm"># True</span>
+    <span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-26-0042&quot;</span>))  <span class="cm"># False</span>
+    <span class="nb">print</span>(codice_valido(<span class="st">&quot;pal-2026-0042&quot;</span>))  <span class="cm"># False</span>
+    <span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-00A2&quot;</span>))  <span class="cm"># False</span>
+    <span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-042&quot;</span>))  <span class="cm"># False</span>
+
+    <span class="cm"># 2.4</span>
+    <span class="nb">print</span>(elabora_iscrizioni(righe))  <span class="cm"># ([&#x27;MR: Mario Rossi (yoga)&#x27;, &#x27;GB: Giulia Bianchi (nuoto)&#x27;, &#x27;AMDL: Anna Maria De Luca (pilates)&#x27;], 2)</span>
+    <span class="nb">print</span>(elabora_iscrizioni([]))  <span class="cm"># ([], 0)</span>
+
+
+collaudo()
+</code></pre>
+<nav class="bottom-nav"><span></span><span><a href="../../index.html">Home</a></span><span></span></nav>
+</body>
+</html>

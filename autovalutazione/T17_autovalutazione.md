@@ -1,4 +1,6 @@
-# Autovalutazione — T17: NumPy e Pandas
+# Autovalutazione — T17: Dizionari e Insiemi
+
+> **Fuori programma.** Questa lezione non fa parte del programma d'esame.
 
 Metti alla prova la tua comprensione! Per ogni esercizio, prova a rispondere **prima** di guardare la soluzione.
 
@@ -9,13 +11,9 @@ Metti alla prova la tua comprensione! Per ogni esercizio, prova a rispondere **p
 ### Esercizio 1
 
 ```python
-import numpy as np
-
-a = np.array([1, 2, 3, 4])
-b = np.array([10, 20, 30, 40])
-print(a + b)
-print(a * b)
-print(a ** 2)
+voti = {"Alice": 28, "Bob": 30, "Carla": 25}
+print(voti.get("Diana", "non trovato"))
+print(voti.get("Alice", 0))
 ```
 
 <details>
@@ -23,16 +21,11 @@ print(a ** 2)
 
 **Output:**
 ```
-[11 22 33 44]
-[ 10  40  90 160]
-[ 1  4  9 16]
+non trovato
+28
 ```
 
-**Spiegazione:** A differenza delle liste Python, le operazioni sugli array NumPy sono **elemento per elemento** (element-wise):
-- `a + b` somma ogni elemento di `a` con l'elemento corrispondente di `b`.
-- `a * b` moltiplica elemento per elemento.
-- `a ** 2` eleva al quadrato ogni elemento.
-Questo e' molto diverso dal comportamento delle liste, dove `+` concatena e `*` ripete.
+**Spiegazione:** Il metodo `.get(chiave, valore_default)` restituisce il valore associato alla chiave se questa esiste nel dizionario, altrimenti restituisce il valore di default. `"Diana"` non esiste, quindi viene restituito `"non trovato"`. `"Alice"` esiste con valore `28`, quindi viene restituito `28` (il default `0` viene ignorato).
 </details>
 
 ---
@@ -40,14 +33,11 @@ Questo e' molto diverso dal comportamento delle liste, dove `+` concatena e `*` 
 ### Esercizio 2
 
 ```python
-import numpy as np
-
-matrice = np.array([[1, 2, 3],
-                    [4, 5, 6]])
-
-print(matrice + 10)
-print()
-print(matrice * np.array([1, 0, 1]))
+A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+print(A | B)
+print(A & B)
+print(A - B)
 ```
 
 <details>
@@ -55,17 +45,15 @@ print(matrice * np.array([1, 0, 1]))
 
 **Output:**
 ```
-[[11 12 13]
- [14 15 16]]
-
-[[1 0 3]
- [4 0 6]]
+{1, 2, 3, 4, 5, 6}
+{3, 4}
+{1, 2}
 ```
 
-**Spiegazione:** Questo e' il **broadcasting** di NumPy:
-- `matrice + 10`: lo scalare `10` viene "espanso" per essere sommato a ogni elemento della matrice.
-- `matrice * np.array([1, 0, 1])`: l'array `[1, 0, 1]` ha 3 elementi come le colonne della matrice. Viene moltiplicato per ogni riga. La seconda colonna viene azzerata (moltiplicata per 0).
-Il broadcasting permette operazioni tra array di forme diverse, seguendo regole precise.
+**Spiegazione:**
+- `A | B` calcola l'**unione**: tutti gli elementi presenti in almeno uno dei due insiemi.
+- `A & B` calcola l'**intersezione**: solo gli elementi presenti in entrambi.
+- `A - B` calcola la **differenza**: gli elementi di `A` che non sono in `B`.
 </details>
 
 ---
@@ -73,16 +61,11 @@ Il broadcasting permette operazioni tra array di forme diverse, seguendo regole 
 ### Esercizio 3
 
 ```python
-import pandas as pd
-
-dati = {"nome": ["Alice", "Bob", "Carla"],
-        "voto": [28, 24, 30],
-        "corso": ["Stat", "Info", "Stat"]}
-df = pd.DataFrame(dati)
-
-print(df[df["voto"] >= 27])
-print()
-print(df["nome"].values)
+d1 = {"x": [1, 2, 3]}
+d2 = d1
+d2["x"].append(4)
+print(d1["x"])
+print(d1 is d2)
 ```
 
 <details>
@@ -90,16 +73,11 @@ print(df["nome"].values)
 
 **Output:**
 ```
-    nome  voto corso
-0  Alice    28  Stat
-2  Carla    30  Stat
-
-['Alice' 'Bob' 'Carla']
+[1, 2, 3, 4]
+True
 ```
 
-**Spiegazione:**
-- `df["voto"] >= 27` crea una Serie booleana: `[True, False, True]`. Usata come filtro su `df`, restituisce solo le righe dove la condizione e' vera (Alice e Carla).
-- `df["nome"].values` restituisce i valori della colonna "nome" come array NumPy. Notate che gli indici originali (0 e 2) vengono mantenuti nel DataFrame filtrato.
+**Spiegazione:** L'assegnamento `d2 = d1` **non** crea una copia del dizionario: `d1` e `d2` sono due nomi che puntano allo **stesso oggetto** in memoria (aliasing). Modificare la lista tramite `d2["x"]` modifica lo stesso oggetto visibile anche tramite `d1["x"]`. L'operatore `is` conferma che si tratta dello stesso identico oggetto.
 </details>
 
 ---
@@ -107,16 +85,11 @@ print(df["nome"].values)
 ### Esercizio 4
 
 ```python
-import numpy as np
-
-a = np.array([1, 2, 3])
-b = a
-b[0] = 99
-print(a)
-
-c = a.copy()
-c[1] = 88
-print(a)
+parole = "ciao come ciao stai ciao".split()
+contatore = {}
+for p in parole:
+    contatore[p] = contatore.get(p, 0) + 1
+print(contatore)
 ```
 
 <details>
@@ -124,11 +97,10 @@ print(a)
 
 **Output:**
 ```
-[99  2  3]
-[99  2  3]
+{'ciao': 3, 'come': 1, 'stai': 1}
 ```
 
-**Spiegazione:** Come per le liste, `b = a` crea un **alias**: `a` e `b` puntano allo stesso array. Modificare `b[0]` modifica anche `a`. Invece `c = a.copy()` crea una **copia indipendente**: modificare `c[1]` non influenza `a`. Questo comportamento e' identico a quello visto con le liste Python.
+**Spiegazione:** Per ogni parola, `.get(p, 0)` restituisce il conteggio attuale (o `0` se la parola non e' ancora nel dizionario), poi aggiunge 1. Questo e' un pattern molto comune per contare le frequenze. La parola `"ciao"` appare 3 volte, `"come"` e `"stai"` una volta ciascuna.
 </details>
 
 ---
@@ -138,37 +110,25 @@ print(a)
 ### Esercizio 5
 
 ```python
-import numpy as np
-
-a = np.array([1, 2, 3])
-b = np.array([4, 5])
-c = a + b
-print(c)
+studente = {"nome": "Luca", "eta": 20}
+print(studente["matricola"])
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Errore:** `ValueError: operands could not be broadcast together with shapes (3,) (2,)`
+**Errore:** `KeyError: 'matricola'`
 
-**Problema:** Il broadcasting di NumPy ha regole precise. Due array possono essere sommati solo se le loro dimensioni sono compatibili. Un array di 3 elementi e uno di 2 elementi non sono compatibili: non c'e' modo di "allinearli" elemento per elemento.
+**Problema:** Accedere a una chiave inesistente con `[]` causa un `KeyError`.
 
-**Correzione (dipende dall'intento):**
+**Correzione:**
 ```python
-import numpy as np
-
-# Opzione 1: assicurarsi che abbiano la stessa lunghezza
-a = np.array([1, 2, 3])
-b = np.array([4, 5, 6])
-print(a + b)  # [5 7 9]
-
-# Opzione 2: usare il padding se serve
-a = np.array([1, 2, 3])
-b = np.array([4, 5, 0])  # aggiungiamo uno 0
-print(a + b)  # [5 7 3]
+studente = {"nome": "Luca", "eta": 20}
+# Usare .get() con un valore di default
+print(studente.get("matricola", "non disponibile"))
 ```
 
-**Lezione:** Prima di fare operazioni tra array, verificate le forme con `.shape`. Le regole del broadcasting richiedono che le dimensioni siano uguali o che una delle due sia 1.
+**Lezione:** Quando non siete sicuri che una chiave esista, usate `.get()` con un valore di default, oppure controllate prima con `if "matricola" in studente:`.
 </details>
 
 ---
@@ -176,46 +136,26 @@ print(a + b)  # [5 7 3]
 ### Esercizio 6
 
 ```python
-import pandas as pd
-
-df = pd.DataFrame({
-    "nome": ["Alice", "Bob", "Carla"],
-    "voto": [28, 24, 30]
-})
-
-# Vogliamo il voto di Bob
-print(df["Bob"])
+# Vogliamo creare un insieme di liste
+gruppi = {[1, 2], [3, 4], [5, 6]}
+print(gruppi)
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Errore:** `KeyError: 'Bob'`
+**Errore:** `TypeError: unhashable type: 'list'`
 
-**Problema:** `df["Bob"]` cerca una **colonna** chiamata "Bob", non una riga. In Pandas, `df[...]` con una stringa accede alle colonne, non alle righe.
+**Problema:** Gli insiemi (`set`) possono contenere solo elementi **hashable** (immutabili). Le liste sono mutabili e quindi non possono essere inserite in un insieme.
 
 **Correzione:**
 ```python
-import pandas as pd
-
-df = pd.DataFrame({
-    "nome": ["Alice", "Bob", "Carla"],
-    "voto": [28, 24, 30]
-})
-
-# Metodo 1: filtrare con condizione booleana
-print(df[df["nome"] == "Bob"])
-#   nome  voto
-# 1  Bob    24
-
-# Metodo 2: usare .loc con un indice personalizzato
-df_indicizzato = df.set_index("nome")
-print(df_indicizzato.loc["Bob"])
-# voto    24
-# Name: Bob, dtype: int64
+# Usare tuple al posto delle liste
+gruppi = {(1, 2), (3, 4), (5, 6)}
+print(gruppi)
 ```
 
-**Lezione:** In Pandas, `df["..."]` seleziona **colonne**. Per selezionare **righe**, usate `df.loc[...]` (per etichette) o `df.iloc[...]` (per posizione numerica), oppure filtrate con condizioni booleane.
+**Lezione:** Se avete bisogno di sequenze come elementi di un insieme (o come chiavi di un dizionario), usate le **tuple**, che sono immutabili e quindi hashable.
 </details>
 
 ---
@@ -223,34 +163,42 @@ print(df_indicizzato.loc["Bob"])
 ### Esercizio 7
 
 ```python
-import numpy as np
+config_default = {"tema": "chiaro", "lingua": "it", "opzioni": [1, 2]}
+config_utente = config_default  # "copia" per l'utente
+config_utente["tema"] = "scuro"
+config_utente["opzioni"].append(3)
 
-interi = np.array([1, 2, 3])
-risultato = np.array([1, 2, 3]) / 2
-print(risultato)
-print(risultato.dtype)
-
-misto = np.array([1, 2, "tre"])
-print(misto)
-print(misto.dtype)
+print("Default:", config_default)
+print("Utente:", config_utente)
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Output:**
+**Problema:** Entrambi i `print` mostrano le stesse modifiche, perche' `config_utente` e `config_default` puntano allo stesso dizionario (aliasing).
+
+**Output indesiderato:**
 ```
-[0.5 1.  1.5]
-float64
-['1' '2' 'tre']
-<U21
+Default: {'tema': 'scuro', 'lingua': 'it', 'opzioni': [1, 2, 3]}
+Utente: {'tema': 'scuro', 'lingua': 'it', 'opzioni': [1, 2, 3]}
 ```
 
-**Problema illustrato (dtype promotion):**
-- La divisione `/` converte automaticamente gli interi in float: il risultato e' `float64` anche se gli input erano interi.
-- Quando un array contiene tipi misti (numeri e stringhe), NumPy converte **tutto** al tipo piu' generale. `1` e `2` diventano le stringhe `'1'` e `'2'`. Il dtype `<U21` significa "stringa Unicode fino a 21 caratteri".
+**Correzione:**
+```python
+import copy
+config_default = {"tema": "chiaro", "lingua": "it", "opzioni": [1, 2]}
+# Usare copy.deepcopy per creare una copia indipendente
+config_utente = copy.deepcopy(config_default)
+config_utente["tema"] = "scuro"
+config_utente["opzioni"].append(3)
 
-**Attenzione:** Con l'array misto, operazioni numeriche come `misto + 1` causerebbero un errore, perche' non si puo' sommare 1 a una stringa. Assicuratevi che i vostri array contengano dati omogenei.
+print("Default:", config_default)
+# Output: Default: {'tema': 'chiaro', 'lingua': 'it', 'opzioni': [1, 2]}
+print("Utente:", config_utente)
+# Output: Utente: {'tema': 'scuro', 'lingua': 'it', 'opzioni': [1, 2, 3]}
+```
+
+**Lezione:** Per copiare un dizionario che contiene oggetti mutabili (come liste), usate `copy.deepcopy()`. Il semplice `dict.copy()` crea solo una copia superficiale.
 </details>
 
 ---
@@ -259,156 +207,86 @@ float64
 
 ### Esercizio 8
 
-Completa la funzione che usa NumPy per calcolare statistiche base di un dataset.
+Completa la funzione che conta la frequenza di ogni parola in una frase.
 
 ```python
-import numpy as np
-
-def statistiche_array(dati):
-    """Calcola statistiche descrittive di un array numerico.
-
-    Args:
-        dati: lista o array di numeri.
-
-    Returns:
-        Dizionario con media, mediana, deviazione standard, minimo e massimo.
-    """
-    arr = np.array(dati)
-
-    # --- COMPLETA: calcola le statistiche usando funzioni NumPy ---
-    return {
-        "media": ???,
-        "mediana": ???,
-        "dev_std": ???,
-        "minimo": ???,
-        "massimo": ???
-    }
+def conta_frequenze(frase):
+    """Restituisce un dizionario con la frequenza di ogni parola."""
+    parole = frase.lower().split()
+    frequenze = {}
+    for parola in parole:
+        # --- COMPLETA QUI ---
+        pass
+        # --------------------
+    return frequenze
 
 # Test
-risultato = statistiche_array([4, 8, 15, 16, 23, 42])
-for chiave, valore in risultato.items():
-    print(f"{chiave}: {valore:.2f}")
-# Output atteso:
-# media: 18.00
-# mediana: 15.50
-# dev_std: 12.66
-# minimo: 4.00
-# massimo: 42.00
+risultato = conta_frequenze("il gatto e il cane e il pesce")
+print(risultato)
+# Output atteso: {'il': 3, 'gatto': 1, 'e': 2, 'cane': 1, 'pesce': 1}
 ```
 
 <details>
 <summary>Mostra la soluzione</summary>
 
 ```python
-import numpy as np
+def conta_frequenze(frase):
+    """Restituisce un dizionario con la frequenza di ogni parola."""
+    parole = frase.lower().split()
+    frequenze = {}
+    for parola in parole:
+        frequenze[parola] = frequenze.get(parola, 0) + 1
+    return frequenze
 
-def statistiche_array(dati):
-    """Calcola statistiche descrittive di un array numerico.
-
-    Args:
-        dati: lista o array di numeri.
-
-    Returns:
-        Dizionario con media, mediana, deviazione standard, minimo e massimo.
-    """
-    arr = np.array(dati)
-
-    return {
-        "media": np.mean(arr),
-        "mediana": np.median(arr),
-        "dev_std": np.std(arr),
-        "minimo": np.min(arr),
-        "massimo": np.max(arr)
-    }
-
-risultato = statistiche_array([4, 8, 15, 16, 23, 42])
-for chiave, valore in risultato.items():
-    print(f"{chiave}: {valore:.2f}")
+risultato = conta_frequenze("il gatto e il cane e il pesce")
+print(risultato)
+# Output: {'il': 3, 'gatto': 1, 'e': 2, 'cane': 1, 'pesce': 1}
 ```
 
-**Spiegazione:** NumPy fornisce funzioni ottimizzate per le statistiche:
-- `np.mean()` calcola la media aritmetica.
-- `np.median()` calcola la mediana (valore centrale).
-- `np.std()` calcola la deviazione standard (popolazione, non campionaria).
-- `np.min()` e `np.max()` trovano il minimo e il massimo.
-Queste funzioni sono molto piu' veloci dei corrispondenti Python puro su grandi dataset.
+**Spiegazione:** Usiamo il pattern `.get(parola, 0) + 1` per incrementare il contatore. Se la parola non esiste ancora nel dizionario, `.get()` restituisce `0`, e aggiungiamo `1`. Se esiste gia', restituisce il valore attuale e aggiungiamo `1`.
 </details>
 
 ---
 
 ### Esercizio 9
 
-Completa la funzione che crea un DataFrame e risponde a una domanda sui dati.
+Completa la funzione che trova gli studenti iscritti a entrambi i corsi.
 
 ```python
-import pandas as pd
-
-def analisi_esami(nomi, voti, corsi):
-    """Crea un DataFrame e calcola la media per corso.
-
-    Args:
-        nomi: lista di nomi studenti.
-        voti: lista di voti.
-        corsi: lista di nomi dei corsi.
-
-    Returns:
-        Serie Pandas con la media dei voti per ogni corso.
+def studenti_in_comune(corso_A, corso_B):
     """
-    # --- COMPLETA: crea il DataFrame ---
-
-    # --- COMPLETA: calcola la media raggruppando per corso ---
+    Riceve due liste di nomi di studenti.
+    Restituisce un insieme con i nomi presenti in entrambi i corsi.
+    """
+    # --- COMPLETA QUI ---
+    pass
+    # --------------------
 
 # Test
-nomi = ["Alice", "Bob", "Carla", "Diana", "Eva", "Franco"]
-voti = [28, 24, 30, 22, 27, 25]
-corsi = ["Stat", "Info", "Stat", "Info", "Stat", "Info"]
-
-risultato = analisi_esami(nomi, voti, corsi)
-print(risultato)
-# Output atteso:
-# corso
-# Info    23.666667
-# Stat    28.333333
-# Name: voto, dtype: float64
+statistica = ["Alice", "Bob", "Carla", "Diana"]
+informatica = ["Bob", "Eva", "Carla", "Franco"]
+print(studenti_in_comune(statistica, informatica))
+# Output atteso: {'Bob', 'Carla'}
 ```
 
 <details>
 <summary>Mostra la soluzione</summary>
 
 ```python
-import pandas as pd
-
-def analisi_esami(nomi, voti, corsi):
-    """Crea un DataFrame e calcola la media per corso.
-
-    Args:
-        nomi: lista di nomi studenti.
-        voti: lista di voti.
-        corsi: lista di nomi dei corsi.
-
-    Returns:
-        Serie Pandas con la media dei voti per ogni corso.
+def studenti_in_comune(corso_A, corso_B):
     """
-    df = pd.DataFrame({
-        "nome": nomi,
-        "voto": voti,
-        "corso": corsi
-    })
+    Riceve due liste di nomi di studenti.
+    Restituisce un insieme con i nomi presenti in entrambi i corsi.
+    """
+    insieme_A = set(corso_A)
+    insieme_B = set(corso_B)
+    return insieme_A & insieme_B
 
-    medie_per_corso = df.groupby("corso")["voto"].mean()
-    return medie_per_corso
-
-nomi = ["Alice", "Bob", "Carla", "Diana", "Eva", "Franco"]
-voti = [28, 24, 30, 22, 27, 25]
-corsi = ["Stat", "Info", "Stat", "Info", "Stat", "Info"]
-
-risultato = analisi_esami(nomi, voti, corsi)
-print(risultato)
+statistica = ["Alice", "Bob", "Carla", "Diana"]
+informatica = ["Bob", "Eva", "Carla", "Franco"]
+print(studenti_in_comune(statistica, informatica))
+# Output: {'Bob', 'Carla'}
 ```
 
-**Spiegazione:**
-1. `pd.DataFrame({...})` crea una tabella a partire da un dizionario dove ogni chiave diventa il nome di una colonna.
-2. `df.groupby("corso")` raggruppa le righe per valore della colonna "corso".
-3. `["voto"].mean()` seleziona la colonna "voto" e calcola la media per ogni gruppo.
-Il risultato e' una Serie Pandas indicizzata per corso. `groupby` e' uno degli strumenti piu' potenti di Pandas per l'analisi dei dati.
+**Spiegazione:** Convertiamo le due liste in insiemi con `set()`, poi usiamo l'operatore `&` per calcolare l'intersezione, cioe' gli elementi presenti in entrambi. In alternativa si poteva usare `insieme_A.intersection(insieme_B)`.
 </details>

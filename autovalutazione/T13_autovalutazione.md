@@ -1,34 +1,48 @@
-# Autovalutazione — T13: Funzioni — Scope, Return e Buone Pratiche
+# Autovalutazione — T13: Classi e Programmazione a Oggetti
 
 Metti alla prova la tua comprensione! Per ogni esercizio, prova a rispondere **prima** di guardare la soluzione.
 
 ---
 
-## Cosa stampa questo codice?
+## Trova l'errore
 
 ### Esercizio 1
 
 ```python
-x = 10
+class Rettangolo:
+    def __init__(self, base, altezza):
+        base = base
+        altezza = altezza
 
-def modifica():
-    x = 20
-    print("Dentro:", x)
+    def area(self):
+        return self.base * self.altezza
 
-modifica()
-print("Fuori:", x)
+r = Rettangolo(5, 3)
+print(r.area())
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Output:**
-```
-Dentro: 20
-Fuori: 10
+**Errore:** `AttributeError: 'Rettangolo' object has no attribute 'base'`
+
+**Problema:** Nell'`__init__`, manca `self.` davanti agli attributi. `base = base` crea una variabile locale che viene scartata alla fine del metodo, invece di salvare il valore nell'istanza.
+
+**Correzione:**
+```python
+class Rettangolo:
+    def __init__(self, base, altezza):
+        self.base = base       # self. salva nell'istanza
+        self.altezza = altezza
+
+    def area(self):
+        return self.base * self.altezza
+
+r = Rettangolo(5, 3)
+print(r.area())  # 15
 ```
 
-**Spiegazione:** Quando assegniamo `x = 20` dentro la funzione, Python crea una variabile **locale** che esiste solo all'interno di `modifica()`. La variabile globale `x` rimane invariata a `10`. Questo e' il principio dello **scope**: le variabili definite dentro una funzione sono locali e non modificano quelle esterne con lo stesso nome.
+**Lezione:** Dentro `__init__`, usate sempre `self.nome_attributo = valore` per salvare i dati nell'istanza. Senza `self.`, i valori sono solo variabili locali temporanee.
 </details>
 
 ---
@@ -36,68 +50,177 @@ Fuori: 10
 ### Esercizio 2
 
 ```python
-def aggiungi_elemento(valore, lista=[]):
-    lista.append(valore)
-    return lista
+class Cerchio:
+    def __init__(self, raggio):
+        self.raggio = raggio
+        return self.raggio * 3.14159
 
-print(aggiungi_elemento(1))
-print(aggiungi_elemento(2))
-print(aggiungi_elemento(3))
+c = Cerchio(5)
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Output:**
-```
-[1]
-[1, 2]
-[1, 2, 3]
+**Errore:** `TypeError: __init__() should return None, not 'float'`
+
+**Problema:** Il metodo `__init__` **non deve restituire un valore**. Il suo compito e' solo inizializzare l'oggetto, non restituire risultati. Python lo chiama automaticamente dopo la creazione dell'oggetto.
+
+**Correzione:**
+```python
+class Cerchio:
+    def __init__(self, raggio):
+        self.raggio = raggio
+
+    def circonferenza(self):
+        return 2 * 3.14159 * self.raggio
+
+    def area(self):
+        return 3.14159 * self.raggio ** 2
+
+c = Cerchio(5)
+print(c.area())           # 78.53975
+print(c.circonferenza())  # 31.4159
 ```
 
-**Spiegazione:** Questo e' uno dei tranelli piu' famosi di Python! Il valore di default `[]` viene creato **una sola volta**, quando la funzione viene definita, non ad ogni chiamata. Quindi tutte le chiamate senza argomento `lista` condividono la **stessa lista**. Gli elementi si accumulano tra una chiamata e l'altra. Questo e' il problema dei **default mutabili**.
+**Lezione:** `__init__` serve solo per inizializzare gli attributi. I calcoli vanno in metodi separati che restituiscono i risultati.
 </details>
 
 ---
+
+## Completa il codice
 
 ### Esercizio 3
 
-```python
-def calcola_doppio(n):
-    risultato = n * 2
+Completa la classe `Studente` con `__init__`, un metodo per aggiungere voti e uno per calcolare la media.
 
-valore = calcola_doppio(5)
-print(valore)
-print(type(valore))
+```python
+class Studente:
+    # --- COMPLETA: __init__ con nome e lista voti vuota ---
+
+    def aggiungi_voto(self, voto):
+        """Aggiunge un voto se e' valido (tra 18 e 30)."""
+        # --- COMPLETA ---
+        pass
+
+    def media(self):
+        """Restituisce la media dei voti, o None se non ci sono voti."""
+        # --- COMPLETA ---
+        pass
+
+    def __repr__(self):
+        """Descrizione dello studente."""
+        # --- COMPLETA: restituisci una stringa tipo "Alice - Media: 27.5" ---
+        pass
+
+# Test
+s = Studente("Alice")
+s.aggiungi_voto(28)
+s.aggiungi_voto(30)
+s.aggiungi_voto(15)  # Non valido, deve essere ignorato
+s.aggiungi_voto(26)
+print(s)           # Alice - Media: 28.0
+print(s.media())   # 28.0
 ```
 
 <details>
-<summary>Mostra la risposta</summary>
+<summary>Mostra la soluzione</summary>
 
-**Output:**
-```
-None
-<class 'NoneType'>
+```python
+class Studente:
+    def __init__(self, nome):
+        self.nome = nome
+        self.voti = []
+
+    def aggiungi_voto(self, voto):
+        """Aggiunge un voto se e' valido (tra 18 e 30)."""
+        if 18 <= voto <= 30:
+            self.voti.append(voto)
+
+    def media(self):
+        """Restituisce la media dei voti, o None se non ci sono voti."""
+        if not self.voti:
+            return None
+        return sum(self.voti) / len(self.voti)
+
+    def __repr__(self):
+        """Descrizione dello studente."""
+        m = self.media()
+        if m is None:
+            return f"{self.nome} - Nessun voto"
+        return f"{self.nome} - Media: {m}"
+
+s = Studente("Alice")
+s.aggiungi_voto(28)
+s.aggiungi_voto(30)
+s.aggiungi_voto(15)  # Ignorato
+s.aggiungi_voto(26)
+print(s)           # Alice - Media: 28.0
+print(s.media())   # 28.0
 ```
 
-**Spiegazione:** La funzione `calcola_doppio` calcola `n * 2` e lo assegna a `risultato`, ma **non ha un'istruzione `return`**. In Python, una funzione senza `return` esplicito restituisce automaticamente `None`. Il fatto che il calcolo sia corretto non basta: bisogna restituire il valore con `return risultato`.
+**Spiegazione:** La lista `voti` e' inizializzata in `__init__` come attributo di istanza. `aggiungi_voto` valida il voto prima di aggiungerlo. `media` gestisce il caso di lista vuota restituendo `None`. `__repr__` viene usato da `print()` per mostrare l'oggetto.
 </details>
 
 ---
+
+## Fuori programma
+
+> Queste voci non fanno parte del programma d'esame.
 
 ### Esercizio 4
 
 ```python
-contatore = 0
+class Studente:
+    universita = "La Sapienza"  # attributo di classe
 
-def incrementa():
-    global contatore
-    contatore += 1
+    def __init__(self, nome, matricola):
+        self.nome = nome          # attributo di istanza
+        self.matricola = matricola
 
-incrementa()
-incrementa()
-incrementa()
-print(contatore)
+s1 = Studente("Alice", 12345)
+s2 = Studente("Bob", 67890)
+
+print(s1.universita)
+print(s2.universita)
+
+Studente.universita = "Tor Vergata"
+print(s1.universita)
+print(s2.universita)
+```
+
+<details>
+<summary>Mostra la risposta</summary>
+
+**Output:**
+```
+La Sapienza
+La Sapienza
+Tor Vergata
+Tor Vergata
+```
+
+**Spiegazione:** `universita` e' un **attributo di classe**, condiviso da tutte le istanze. Quando lo modifichiamo tramite `Studente.universita`, il cambiamento e' visibile da tutte le istanze. Questo accade perche' `s1.universita` e `s2.universita` non trovano un attributo di istanza con quel nome, quindi risalgono all'attributo di classe.
+</details>
+
+---
+
+### Esercizio 5
+
+```python
+class Contatore:
+    conteggio = 0
+
+    def __init__(self):
+        Contatore.conteggio += 1
+
+    def quanti(self):
+        return Contatore.conteggio
+
+c1 = Contatore()
+c2 = Contatore()
+c3 = Contatore()
+print(c1.quanti())
+print(c2.quanti())
 ```
 
 <details>
@@ -106,50 +229,10 @@ print(contatore)
 **Output:**
 ```
 3
+3
 ```
 
-**Spiegazione:** La parola chiave `global` dice a Python che `contatore` dentro la funzione si riferisce alla variabile globale, non a una nuova variabile locale. Senza `global`, la riga `contatore += 1` causerebbe un `UnboundLocalError`, perche' Python interpreterebbe `contatore` come variabile locale non ancora definita. Con `global`, la modifica si riflette sulla variabile esterna. Nota: l'uso di `global` e' generalmente **sconsigliato** perche' rende il codice difficile da seguire.
-</details>
-
----
-
-## Trova l'errore
-
-### Esercizio 5
-
-```python
-def registra_studente(nome, corsi=[]):
-    corsi.append(nome)
-    return corsi
-
-gruppo_a = registra_studente("Statistica")
-gruppo_b = registra_studente("Informatica")
-print("Gruppo A:", gruppo_a)
-print("Gruppo B:", gruppo_b)
-```
-
-<details>
-<summary>Mostra la risposta</summary>
-
-**Errore:** Entrambi i gruppi mostrano `['Statistica', 'Informatica']` invece di essere liste separate.
-
-**Problema:** Il default mutabile `[]` viene condiviso tra tutte le chiamate. `gruppo_a` e `gruppo_b` puntano alla stessa lista.
-
-**Correzione:**
-```python
-def registra_studente(nome, corsi=None):
-    if corsi is None:
-        corsi = []
-    corsi.append(nome)
-    return corsi
-
-gruppo_a = registra_studente("Statistica")
-gruppo_b = registra_studente("Informatica")
-print("Gruppo A:", gruppo_a)  # ['Statistica']
-print("Gruppo B:", gruppo_b)  # ['Informatica']
-```
-
-**Lezione:** Non usate mai oggetti mutabili (liste, dizionari, insiemi) come valori di default. Usate `None` e create l'oggetto dentro la funzione.
+**Spiegazione:** Ogni volta che viene creata un'istanza, `__init__` incrementa l'attributo di classe `conteggio`. Dopo tre istanze, `conteggio` vale `3`. Il metodo `quanti()` restituisce il valore dell'attributo di classe, che e' lo stesso per tutte le istanze. Sia `c1.quanti()` che `c2.quanti()` restituiscono `3`.
 </details>
 
 ---
@@ -157,45 +240,37 @@ print("Gruppo B:", gruppo_b)  # ['Informatica']
 ### Esercizio 6
 
 ```python
-x = 100
+class Animale:
+    def __init__(self, nome):
+        self.nome = nome
 
-def mostra():
-    print(x)
-    x = 200
+    def parla(self):
+        return f"{self.nome} fa un suono generico"
 
-mostra()
+class Cane(Animale):
+    def parla(self):
+        return f"{self.nome} fa: Bau!"
+
+class Gatto(Animale):
+    def parla(self):
+        return f"{self.nome} fa: Miao!"
+
+animali = [Cane("Fido"), Gatto("Micio"), Animale("Creatura")]
+for a in animali:
+    print(a.parla())
 ```
 
 <details>
 <summary>Mostra la risposta</summary>
 
-**Errore:** `UnboundLocalError: cannot access local variable 'x' where it is not associated with a value`
-
-**Problema:** Python analizza l'intera funzione **prima** di eseguirla. Vede che `x = 200` esiste, quindi considera `x` come variabile locale. Ma il `print(x)` avviene **prima** dell'assegnamento, quando `x` locale non ha ancora un valore. Questo si chiama **shadowing** della variabile globale.
-
-**Correzione (opzione 1 — leggere solo la globale):**
-```python
-x = 100
-
-def mostra():
-    print(x)  # Legge la variabile globale
-
-mostra()  # Stampa: 100
+**Output:**
+```
+Fido fa: Bau!
+Micio fa: Miao!
+Creatura fa un suono generico
 ```
 
-**Correzione (opzione 2 — se serve modificare):**
-```python
-x = 100
-
-def mostra():
-    global x
-    print(x)
-    x = 200
-
-mostra()  # Stampa: 100, poi x diventa 200
-```
-
-**Lezione:** Se una variabile viene assegnata in qualsiasi punto della funzione, Python la considera locale nell'intera funzione.
+**Spiegazione:** Questo e' un esempio di **ereditarieta'** e **polimorfismo**. `Cane` e `Gatto` ereditano da `Animale` e sovrascrivono il metodo `parla()`. Quando chiamiamo `a.parla()`, Python usa il metodo della classe specifica dell'oggetto. `Cane` usa il suo `parla()`, `Gatto` usa il suo, e `Animale` usa quello generico. Tutti e tre condividono l'`__init__` della classe base.
 </details>
 
 ---
@@ -203,14 +278,22 @@ mostra()  # Stampa: 100, poi x diventa 200
 ### Esercizio 7
 
 ```python
-def media(numeri):
-    """Calcola la media di una lista di numeri."""
-    somma = sum(numeri)
-    n = len(numeri)
-    media = somma / n
+class Squadra:
+    giocatori = []  # attributo di classe
 
-risultato = media([10, 20, 30])
-print(f"La media e': {risultato}")
+    def __init__(self, nome):
+        self.nome = nome
+
+    def aggiungi(self, giocatore):
+        self.giocatori.append(giocatore)
+
+roma = Squadra("Roma")
+lazio = Squadra("Lazio")
+roma.aggiungi("Totti")
+lazio.aggiungi("Immobile")
+
+print(f"Roma: {roma.giocatori}")
+print(f"Lazio: {lazio.giocatori}")
 ```
 
 <details>
@@ -218,149 +301,109 @@ print(f"La media e': {risultato}")
 
 **Output indesiderato:**
 ```
-La media e': None
+Roma: ['Totti', 'Immobile']
+Lazio: ['Totti', 'Immobile']
 ```
 
-**Problema:** La funzione calcola correttamente la media ma **dimentica il `return`**. Senza `return`, la funzione restituisce `None`.
+**Problema:** `giocatori = []` e' un **attributo di classe mutabile**. La lista e' condivisa tra tutte le istanze. Quando `roma.aggiungi("Totti")` fa `append`, modifica la stessa lista visibile anche da `lazio`.
 
 **Correzione:**
 ```python
-def media(numeri):
-    """Calcola la media di una lista di numeri."""
-    somma = sum(numeri)
-    n = len(numeri)
-    return somma / n
+class Squadra:
+    def __init__(self, nome):
+        self.nome = nome
+        self.giocatori = []  # attributo di istanza: ogni squadra ha la sua lista
 
-risultato = media([10, 20, 30])
-print(f"La media e': {risultato}")
-# Output: La media e': 20.0
+    def aggiungi(self, giocatore):
+        self.giocatori.append(giocatore)
+
+roma = Squadra("Roma")
+lazio = Squadra("Lazio")
+roma.aggiungi("Totti")
+lazio.aggiungi("Immobile")
+
+print(f"Roma: {roma.giocatori}")   # Roma: ['Totti']
+print(f"Lazio: {lazio.giocatori}") # Lazio: ['Immobile']
 ```
 
-**Lezione:** Controllate sempre che le vostre funzioni abbiano un `return` esplicito se devono restituire un valore. Il `return` implicito (`None`) e' una fonte comune di bug.
+**Lezione:** Non usate attributi di classe **mutabili** (liste, dizionari) se ogni istanza deve avere la propria copia. Inizializzateli dentro `__init__` con `self.`.
 </details>
 
 ---
-
-## Completa il codice
 
 ### Esercizio 8
 
-Completa la funzione con una docstring appropriata, gestione corretta dei default e un `return` esplicito.
+Completa le classi usando l'ereditarieta'.
 
 ```python
-def statistiche_base(dati):
-    # --- COMPLETA: aggiungi una docstring ---
+class Forma:
+    def __init__(self, colore):
+        self.colore = colore
 
-    if not dati:
-        # --- COMPLETA: cosa restituire se la lista e' vuota? ---
-        pass
+    def area(self):
+        raise NotImplementedError("Le sottoclassi devono implementare area()")
 
-    media = sum(dati) / len(dati)
-    minimo = min(dati)
-    massimo = max(dati)
+    def descrizione(self):
+        return f"Forma {self.colore} con area {self.area():.2f}"
 
-    # --- COMPLETA: restituisci i tre valori come dizionario ---
+
+class Quadrato(Forma):
+    # --- COMPLETA: __init__ e area ---
     pass
 
+
+class CerchioColorato(Forma):
+    # --- COMPLETA: __init__ e area ---
+    pass
+
+
 # Test
-print(statistiche_base([4, 8, 15, 16, 23, 42]))
-# Output atteso: {'media': 18.0, 'minimo': 4, 'massimo': 42}
-print(statistiche_base([]))
-# Output atteso: None
+q = Quadrato("rosso", 4)
+c = CerchioColorato("blu", 3)
+print(q.descrizione())  # Forma rosso con area 16.00
+print(c.descrizione())  # Forma blu con area 28.27
 ```
 
 <details>
 <summary>Mostra la soluzione</summary>
 
 ```python
-def statistiche_base(dati):
-    """Calcola media, minimo e massimo di una lista di numeri.
+import math
 
-    Args:
-        dati: lista di numeri.
+class Forma:
+    def __init__(self, colore):
+        self.colore = colore
 
-    Returns:
-        Dizionario con chiavi 'media', 'minimo', 'massimo',
-        oppure None se la lista e' vuota.
-    """
-    if not dati:
-        return None
+    def area(self):
+        raise NotImplementedError("Le sottoclassi devono implementare area()")
 
-    media = sum(dati) / len(dati)
-    minimo = min(dati)
-    massimo = max(dati)
+    def descrizione(self):
+        return f"Forma {self.colore} con area {self.area():.2f}"
 
-    return {"media": media, "minimo": minimo, "massimo": massimo}
 
-print(statistiche_base([4, 8, 15, 16, 23, 42]))
-# Output: {'media': 18.0, 'minimo': 4, 'massimo': 42}
-print(statistiche_base([]))
-# Output: None
+class Quadrato(Forma):
+    def __init__(self, colore, lato):
+        super().__init__(colore)
+        self.lato = lato
+
+    def area(self):
+        return self.lato ** 2
+
+
+class CerchioColorato(Forma):
+    def __init__(self, colore, raggio):
+        super().__init__(colore)
+        self.raggio = raggio
+
+    def area(self):
+        return math.pi * self.raggio ** 2
+
+
+q = Quadrato("rosso", 4)
+c = CerchioColorato("blu", 3)
+print(q.descrizione())  # Forma rosso con area 16.00
+print(c.descrizione())  # Forma blu con area 28.27
 ```
 
-**Spiegazione:** La docstring descrive cosa fa la funzione, i parametri e il valore restituito. Il `return None` nel caso di lista vuota e' esplicito per chiarezza. Il dizionario finale raccoglie i tre risultati con chiavi descrittive.
-</details>
-
----
-
-### Esercizio 9
-
-Completa la funzione evitando il problema del default mutabile.
-
-```python
-def aggiungi_voto(studente, voto, registro=???):
-    """Aggiunge un voto al registro dello studente.
-
-    Args:
-        studente: nome dello studente.
-        voto: voto da aggiungere.
-        registro: dizionario dei voti (opzionale).
-
-    Returns:
-        Il registro aggiornato.
-    """
-    # --- COMPLETA: gestisci il default in modo sicuro ---
-
-    if studente not in registro:
-        registro[studente] = []
-    registro[studente].append(voto)
-    return registro
-
-# Test
-r1 = aggiungi_voto("Alice", 28)
-r2 = aggiungi_voto("Bob", 30)
-print(r1)  # {'Alice': [28]}
-print(r2)  # {'Bob': [30]}  (NON deve contenere Alice!)
-```
-
-<details>
-<summary>Mostra la soluzione</summary>
-
-```python
-def aggiungi_voto(studente, voto, registro=None):
-    """Aggiunge un voto al registro dello studente.
-
-    Args:
-        studente: nome dello studente.
-        voto: voto da aggiungere.
-        registro: dizionario dei voti (opzionale).
-
-    Returns:
-        Il registro aggiornato.
-    """
-    if registro is None:
-        registro = {}
-
-    if studente not in registro:
-        registro[studente] = []
-    registro[studente].append(voto)
-    return registro
-
-r1 = aggiungi_voto("Alice", 28)
-r2 = aggiungi_voto("Bob", 30)
-print(r1)  # {'Alice': [28]}
-print(r2)  # {'Bob': [30]}
-```
-
-**Spiegazione:** Usiamo `None` come valore di default e creiamo un nuovo dizionario `{}` dentro la funzione ad ogni chiamata. In questo modo ogni chiamata senza argomento `registro` ottiene un dizionario indipendente. Il confronto `is None` e' preferibile a `== None` perche' e' piu' efficiente e idiomatico.
+**Spiegazione:** `super().__init__(colore)` chiama l'`__init__` della classe base `Forma` per inizializzare `self.colore`. Ogni sottoclasse aggiunge i propri attributi specifici (`lato` o `raggio`) e implementa il metodo `area()`. Il metodo `descrizione()` ereditato da `Forma` funziona correttamente perche' chiama `self.area()`, che grazie al polimorfismo usa la versione della sottoclasse.
 </details>

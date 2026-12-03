@@ -357,7 +357,7 @@ dati_lavoro = copy.deepcopy(dati_originali)
 dati_lavoro[0][0] = 0.0  # dati_originali resta intatta
 ```
 
-Regola pratica: se la lista contiene solo tipi immutabili (int, float, str, tuple), basta `copy()`. Se contiene oggetti mutabili (altre liste, dizionari), serve `deepcopy()`.
+Regola pratica: se la lista contiene solo tipi immutabili (int, float, str, tuple), basta `copy()`. Se contiene oggetti mutabili (ad esempio altre liste), serve `deepcopy()`.
 
 ---
 
@@ -390,7 +390,7 @@ coordinate[0] = 41.9028  # TypeError: 'tuple' object does not support item assig
 
 ### Perché esistono le tuple?
 
-Se le liste possono fare tutto ciò che fanno le tuple (e di più), perché esistono le tuple? Tre motivi.
+Se le liste possono fare tutto ciò che fanno le tuple (e di più), perché esistono le tuple? Due motivi.
 
 **1. Garanzia di immutabilità.** Quando passate una tupla a una funzione, avete la certezza che la funzione non potrà modificare i dati. Questo rende il codice più sicuro e facile da ragionare. È un contratto: "questi dati non cambieranno".
 
@@ -400,23 +400,7 @@ def distanza_da_origine(punto: tuple[float, float]) -> float:
     return (punto[0] ** 2 + punto[1] ** 2) ** 0.5
 ```
 
-**2. Hashabilità.** Le tuple (purché contengano solo elementi immutabili) sono *hashable*, cioè possono essere usate come chiavi di dizionario o elementi di un insieme (`set`). Le liste no.
-
-```python
-# Le tuple possono essere chiavi di dizionario
-posizioni: dict[tuple[int, int], str] = {
-    (0, 0): "origine",
-    (1, 0): "destra",
-    (0, 1): "sopra",
-}
-
-# Le liste NO
-# {[0, 0]: "origine"}  # TypeError: unhashable type: 'list'
-```
-
-Questo è fondamentale quando dovrete contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.
-
-**3. Efficienza.** Le tuple occupano meno memoria delle liste e sono leggermente più veloci da creare e accedere. Per dati che non devono cambiare, sono la scelta appropriata.
+**2. Efficienza.** Le tuple occupano meno memoria delle liste e sono leggermente più veloci da creare e accedere. Per dati che non devono cambiare, sono la scelta appropriata.
 
 ---
 
@@ -668,7 +652,7 @@ media_temp: float = sum(temperature) / len(temperature)
 print(f"Temperatura media: {media_temp:.1f}°C")
 
 # Trovare il rilevamento con temperatura massima
-piu_caldo: Misurazione = max(rilevamenti, key=lambda m: m.temperatura)
+piu_caldo: Misurazione = rilevamenti[temperature.index(max(temperature))]
 print(f"Picco: {piu_caldo.temperatura}°C alle {piu_caldo.ora}")
 ```
 
@@ -677,7 +661,10 @@ print(f"Picco: {piu_caldo.temperatura}°C alle {piu_caldo.ora}")
 ```python
 def distribuzione_frequenze(dati: list[int]) -> list[tuple[int, int]]:
     """Restituisce coppie (valore, frequenza) ordinate per valore."""
-    valori_unici: list[int] = sorted(set(dati))
+    valori_unici: list[int] = []
+    for valore in sorted(dati):
+        if valore not in valori_unici:
+            valori_unici.append(valore)
     frequenze: list[tuple[int, int]] = []
     for valore in valori_unici:
         freq: int = dati.count(valore)
@@ -705,7 +692,7 @@ for voto, freq in distribuzione_frequenze(voti_esame):
 
 6. **Quando serve `copy.deepcopy()` invece di `copy()` o slicing?** Fate un esempio con una lista di liste.
 
-7. **Elencate tre motivi per cui esistono le tuple, nonostante le liste sembrino più versatili.**
+7. **Elencate due motivi per cui esistono le tuple, nonostante le liste sembrino più versatili.**
 
 8. **Cos'è l'unpacking e perché è utile quando una funzione restituisce più valori?**
 
@@ -737,23 +724,13 @@ for voto, freq in distribuzione_frequenze(voti_esame):
 
 7. Scrivete una funzione `normalizza(valori: list[float]) -> list[float]` che restituisce una nuova lista in cui ogni valore e' stato trasformato con la normalizzazione z-score: z = (x - media) / deviazione_standard. Calcolate media e deviazione standard manualmente (senza librerie).
 
-8. Implementate una funzione `tabella_contingenza(var1: list[str], var2: list[str]) -> dict[tuple[str, str], int]` che, date due liste di variabili categoriali della stessa lunghezza, restituisce un dizionario dove le chiavi sono tuple `(valore_var1, valore_var2)` e i valori sono le frequenze congiunte. Testatela con dati inventati (es. genere e preferenza).
-
-   ```python
-   genere: list[str] = ["M", "F", "F", "M", "F", "M", "M", "F"]
-   sport: list[str] = ["calcio", "tennis", "tennis", "calcio", "nuoto", "nuoto", "calcio", "tennis"]
-
-   tabella: dict[tuple[str, str], int] = tabella_contingenza(genere, sport)
-   # Dovrebbe produrre: {("M", "calcio"): 2, ("F", "tennis"): 3, ...}
-   ```
-
 ### Comprehension e stringhe
 
-9. Data `numeri: list[int] = list(range(1, 11))`, scrivete una list comprehension che produca i numeri pari moltiplicati per 3. Risultato atteso: `[6, 12, 18, 24, 30]`.
+8. Data `numeri: list[int] = list(range(1, 11))`, scrivete una list comprehension che produca i numeri pari moltiplicati per 3. Risultato atteso: `[6, 12, 18, 24, 30]`.
 
-10. Data `riga: str = "  Mario Rossi , 25 , Roma  "`, estraete i tre campi puliti in una lista con `strip()`, `split(",")` e una comprehension. Risultato atteso: `['Mario Rossi', '25', 'Roma']`.
+9. Data `riga: str = "  Mario Rossi , 25 , Roma  "`, estraete i tre campi puliti in una lista con `strip()`, `split(",")` e una comprehension. Risultato atteso: `['Mario Rossi', '25', 'Roma']`.
 
-11. Data `frase: str = "la  statistica   è una   scienza"`, stampate la frase con un solo spazio tra le parole usando `split()` e `join()`.
+10. Data `frase: str = "la  statistica   è una   scienza"`, stampate la frase con un solo spazio tra le parole usando `split()` e `join()`.
 
 ---
 
@@ -769,4 +746,40 @@ Due osservazioni per il futuro:
 
 2. **L'unpacking e le tuple** diventeranno ancora piu' utili quando vedrete le funzioni in dettaglio. Restituire piu' valori come tupla e spacchettarli nel chiamante e' un idioma Python cosi' frequente che diventa seconda natura.
 
-Nella prossima lezione esploreremo i **dizionari e gli insiemi** — strutture dati che non si basano sull'ordine posizionale ma su chiavi e appartenenza, aprendo la porta a un modo completamente diverso di organizzare i dati.
+In fondo trovate alcuni approfondimenti fuori programma.
+
+---
+
+## Approfondimenti — fuori programma
+
+> Questa parte non fa parte del programma d'esame.
+
+### Hashabilità delle tuple
+
+Le tuple (purché contengano solo elementi immutabili) sono *hashable*, cioè possono essere usate come chiavi di dizionario o elementi di un insieme (`set`). Le liste no.
+
+```python
+# Le tuple possono essere chiavi di dizionario
+posizioni: dict[tuple[int, int], str] = {
+    (0, 0): "origine",
+    (1, 0): "destra",
+    (0, 1): "sopra",
+}
+
+# Le liste NO
+# {[0, 0]: "origine"}  # TypeError: unhashable type: 'list'
+```
+
+Questo è fondamentale quando dovrete contare combinazioni, creare tabelle di contingenza, o usare coordinate come chiavi.
+
+### Domande ed esercizi fuori programma
+
+1. Implementate una funzione `tabella_contingenza(var1: list[str], var2: list[str]) -> dict[tuple[str, str], int]` che, date due liste di variabili categoriali della stessa lunghezza, restituisce un dizionario dove le chiavi sono tuple `(valore_var1, valore_var2)` e i valori sono le frequenze congiunte. Testatela con dati inventati (es. genere e preferenza).
+
+   ```python
+   genere: list[str] = ["M", "F", "F", "M", "F", "M", "M", "F"]
+   sport: list[str] = ["calcio", "tennis", "tennis", "calcio", "nuoto", "nuoto", "calcio", "tennis"]
+
+   tabella: dict[tuple[str, str], int] = tabella_contingenza(genere, sport)
+   # Dovrebbe produrre: {("M", "calcio"): 2, ("F", "tennis"): 3, ...}
+   ```

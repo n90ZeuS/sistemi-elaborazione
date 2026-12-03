@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T14 — Esercitazione: facsimile d&#x27;esame — Sistemi di Elaborazione</title>
+    <style>
+:root {
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-dark: #1e40af;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+nav.top-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.top-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.top-nav a:hover { text-decoration: underline; }
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 0.2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+h4 { font-size: 1.05rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+
+p { margin-bottom: 0.8rem; }
+
+ul, ol { margin-left: 1.5rem; margin-bottom: 0.8rem; }
+li { margin-bottom: 0.3rem; }
+
+code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace;
+    font-size: 0.88em;
+    background: var(--bg-alt);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* Syntax highlighting (monokai-inspired) */
+.kw { color: #f92672; }       /* keywords */
+.fn { color: #a6e22e; }       /* function names */
+.st { color: #e6db74; }       /* strings */
+.cm { color: #75715e; }       /* comments */
+.nb { color: #66d9ef; }       /* builtins */
+.mi { color: #ae81ff; }       /* numbers */
+.op { color: #f8f8f2; }       /* operators */
+.dc { color: #a6e22e; }       /* decorators */
+
+blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    border-radius: 0 4px 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+th {
+    background: var(--accent-dark);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover { background: var(--bg-alt); }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 2rem 0;
+}
+
+a { color: var(--accent); }
+a.link-soluzione { display: inline-block; font-size: 0.85em; font-weight: 600; padding: 0.15em 0.8em; border: 1.5px solid var(--accent); border-radius: 999px; text-decoration: none; }
+a.link-soluzione:hover { background: var(--accent); color: #fff; }
+[id^="sol-"] { scroll-margin-top: 1.5em; }
+[id^="sol-"]:target { background: #fef3c7; font-weight: 700; }
+
+.download-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.download-link:hover { background: var(--accent-dark); }
+
+nav.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.bottom-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.bottom-nav a:hover { text-decoration: underline; }
+
+@media print {
+    nav.top-nav, nav.bottom-nav, .download-link { display: none; }
+    body { max-width: none; padding: 0; }
+    pre, table, blockquote { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="T04_sistemi_operativi.html">← T04</a> &bull; <a href="T15_cicli_annidati_ordinamento.html">T15 →</a> &bull; <a href="../../presentazioni/T14_esercitazione_facsimile.html">Presentazione</a></nav>
+<h1>T14 — Esercitazione: facsimile d&#x27;esame</h1>
+<a class="download-link" href="T14_esercitazione_facsimile.pdf" download>Scarica PDF</a>
+<h1>Lezione 14 — Esercitazione: facsimile d'esame</h1>
+<h2>Introduzione</h2>
+<p>Oggi non c'è teoria nuova. Svolgiamo insieme un facsimile d'esame: stessa struttura, stessi punteggi, stessi vincoli di una prova vera. Prima si legge la traccia, poi si prova a fare ogni punto da soli per qualche minuto, poi si guarda la soluzione e si discute. Il tema è una palestra universitaria.</p>
+<p>Il codice è in <code>codice/T14_esercitazione_facsimile/</code>: <code>esercizio1.py</code>, <code>esercizio2.py</code>, <code>esercizio3.py</code> sono le tracce da completare, <code>soluzione1.py</code>, <code>soluzione2.py</code>, <code>soluzione3.py</code> hanno le soluzioni. Ogni file ha in fondo il suo collaudo: una funzione <code>collaudo()</code> con le chiamate degli esempi dentro <code>print(...)</code>, e accanto l'output atteso. Si lancia il file e si confronta quello che esce con quello che è scritto.</p>
+<hr>
+<h2>1. Come è fatto l'esame</h2>
+<p>L'esame di programmazione dura un'ora e mezza e ha tre esercizi da 10 punti ciascuno, 30 in totale.</p>
+<table>
+<thead><tr>
+<th>Esercizio</th>
+<th>Argomento</th>
+<th>Punti</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Una classe e funzioni su una lista di oggetti</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Liste e stringhe</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Un algoritmo (cicli, scansioni, cicli annidati)</td>
+<td>10</td>
+</tr>
+</tbody></table>
+<p>Ogni esercizio è diviso in punti numerati (1.1, 1.2, ...) con il punteggio tra parentesi quadre, per esempio <code>[2 punti]</code>. I punti di solito crescono di difficoltà, ma non sono obbligati: si può saltare un punto e farne uno successivo. Spesso un punto usa quelli precedenti (la consegna lo dice), ma se il precedente non funziona si può comunque usarlo come se funzionasse.</p>
+<h3>Come si prova il codice</h3>
+<p>Si consegnano tre file, uno per esercizio. Il codice non si prova riga per riga nell'interprete: si scrive dentro il file. In fondo a ogni file si aggiunge un <strong>collaudo</strong>: una funzione <code>def collaudo() -> None:</code> con le chiamate alle funzioni dentro <code>print(...)</code>, seguita dalla riga <code>collaudo()</code> all'ultima riga del file. Si lancia il file con <code>python3 esercizio1.py</code> (oppure con il pulsante Run dell'editor) e si guarda cosa stampa. Il collaudo non dà punti: serve a provare il proprio lavoro. Gli esempi della traccia sono scritti proprio così: un blocco di codice e, sotto, l'output che il programma stampa. Il collaudo può restare nel file consegnato, basta che il file giri senza errori.</p>
+<p>Attenzione: <code>print</code> di una stringa non mostra gli apici, <code>print</code> di una lista sì.</p>
+<h3>Le regole</h3>
+<ul>
+<li><strong>Type hints</strong> su tutte le funzioni e su tutti i metodi (parametri e valore di ritorno). Per le variabili sono consigliati.</li>
+<li><strong>File da consegnare:</strong> <code>esercizio1.py</code>, <code>esercizio2.py</code>, <code>esercizio3.py</code>, uno per esercizio.</li>
+<li><strong>Nomi e firme:</strong> devono essere esattamente quelli della consegna. La correzione chiama le funzioni per nome.</li>
+<li><strong>«Non usare ...»:</strong> se la consegna vieta una funzione (<code>max</code>, <code>sum</code>, <code>sort</code>...), il ciclo va scritto a mano. Usarla vuol dire perdere il punto.</li>
+<li><strong>Niente <code>import</code>, dizionari, set, lambda, file, eccezioni.</strong></li>
+<li><strong><code>return</code> o <code>print</code>:</strong> le funzioni restituiscono, non stampano.</li>
+</ul>
+<h3>Cosa si valuta</h3>
+<table>
+<thead><tr>
+<th>Cosa</th>
+<th>In pratica</th>
+</tr></thead><tbody>
+<tr>
+<td>Correttezza</td>
+<td>Il codice produce i risultati degli esempi e funziona anche nei casi limite (lista vuota, un solo elemento)</td>
+</tr>
+<tr>
+<td>Rispetto della consegna</td>
+<td>Nomi, firme, tipo di ritorno, divieti</td>
+</tr>
+<tr>
+<td>Chiarezza</td>
+<td>Nomi di variabili leggibili, codice ordinato, type hints</td>
+</tr>
+<tr>
+<td>Idea</td>
+<td>Un punto con l'idea giusta e un piccolo errore vale più di un punto vuoto</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. La traccia</h2>
+<p>Tempo: un'ora e mezza. Tutte le funzioni e i metodi devono avere i type hints. File da consegnare: <code>esercizio1.py</code>, <code>esercizio2.py</code>, <code>esercizio3.py</code>. Non si usano dizionari, set, lambda, import, file, try/raise. Dove è scritto «non usare» una funzione, il divieto vale.</p>
+<h3>Esercizio 1 — Corsi della palestra [10 punti]</h3>
+<p>Una palestra universitaria organizza dei corsi (yoga, nuoto, spinning...). Ogni corso ha un nome, un numero di posti e un numero di iscritti. Nel file <code>esercizio1.py</code> scrivere la classe <code>Corso</code> e due funzioni che lavorano su una lista di corsi.</p>
+<p>Nel collaudo, in fondo al file, si usano questi dati:</p>
+<pre><code>corsi <span class="op">=</span> [
+    Corso(<span class="st">&quot;Yoga&quot;</span>, <span class="mi">20</span>, <span class="mi">18</span>),
+    Corso(<span class="st">&quot;Pilates&quot;</span>, <span class="mi">15</span>, <span class="mi">15</span>),
+    Corso(<span class="st">&quot;Spinning&quot;</span>, <span class="mi">25</span>, <span class="mi">10</span>),
+    Corso(<span class="st">&quot;Crossfit&quot;</span>, <span class="mi">12</span>, <span class="mi">2</span>),
+    Corso(<span class="st">&quot;Nuoto&quot;</span>, <span class="mi">30</span>, <span class="mi">22</span>),
+]</code></pre>
+<p><strong>1.1</strong> [2 punti] Scrivere la classe <code>Corso</code>. Il costruttore riceve <code>nome</code> (str), <code>posti</code> (int) e <code>iscritti</code> (int, con valore di default 0) e li salva negli attributi con lo stesso nome.</p>
+<pre><code><span class="nb">print</span>(Corso(<span class="st">&quot;Yoga&quot;</span>, <span class="mi">20</span>, <span class="mi">18</span>).posti)
+<span class="nb">print</span>(Corso(<span class="st">&quot;Nuoto&quot;</span>, <span class="mi">30</span>).iscritti)</code></pre>
+<p>Output:</p>
+<pre><code>20
+0</code></pre>
+<p><strong>1.2</strong> [1 punto] Aggiungere il metodo <code>__repr__</code> che restituisce una stringa nel formato <code>Yoga: 18/20 iscritti (90.0%)</code>. La percentuale è iscritti diviso posti, con una cifra decimale.</p>
+<pre><code><span class="nb">print</span>(Corso(<span class="st">&quot;Yoga&quot;</span>, <span class="mi">20</span>, <span class="mi">18</span>))</code></pre>
+<p>Output:</p>
+<pre><code>Yoga: 18/20 iscritti (90.0%)</code></pre>
+<p><strong>1.3</strong> [1 punto] Aggiungere il metodo <code>occupazione()</code> che restituisce la frazione di posti occupati (iscritti diviso posti), come <code>float</code>.</p>
+<pre><code><span class="nb">print</span>(corsi[<span class="mi">0</span>].occupazione())
+<span class="nb">print</span>(corsi[<span class="mi">2</span>].occupazione())</code></pre>
+<p>Output:</p>
+<pre><code>0.9
+0.4</code></pre>
+<p><strong>1.4</strong> [2 punti] Aggiungere il metodo <code>stato()</code> che restituisce una stringa in base all'occupazione: <code>"completo"</code> se è almeno 1 (tutti i posti presi), <code>"quasi pieno"</code> se è almeno 0.7, <code>"attivo"</code> se è almeno 0.3, <code>"a rischio"</code> altrimenti.</p>
+<pre><code><span class="nb">print</span>([c.stato() <span class="kw">for</span> c <span class="kw">in</span> corsi])</code></pre>
+<p>Output:</p>
+<pre><code>[&#x27;quasi pieno&#x27;, &#x27;completo&#x27;, &#x27;attivo&#x27;, &#x27;a rischio&#x27;, &#x27;quasi pieno&#x27;]</code></pre>
+<p><strong>1.5</strong> [2 punti] Scrivere la funzione <code>corsi_con_stato(corsi, stato)</code> che riceve una lista di <code>Corso</code> e una stringa, e restituisce la lista dei corsi con quello stato, nello stesso ordine della lista iniziale.</p>
+<pre><code><span class="nb">print</span>(corsi_con_stato(corsi, <span class="st">&quot;quasi pieno&quot;</span>))
+<span class="nb">print</span>(corsi_con_stato(corsi, <span class="st">&quot;chiuso&quot;</span>))</code></pre>
+<p>Output:</p>
+<pre><code>[Yoga: 18/20 iscritti (90.0%), Nuoto: 22/30 iscritti (73.3%)]
+[]</code></pre>
+<p><strong>1.6</strong> [2 punti] Scrivere la funzione <code>corso_piu_pieno(corsi)</code> che restituisce il corso con l'occupazione più alta. La lista contiene almeno un corso. A parità vale il primo. Non usare <code>max()</code>.</p>
+<pre><code><span class="nb">print</span>(corso_piu_pieno(corsi))</code></pre>
+<p>Output:</p>
+<pre><code>Pilates: 15/15 iscritti (100.0%)</code></pre>
+<h3>Esercizio 2 — Iscrizioni in formato testo [10 punti]</h3>
+<p>Le iscrizioni arrivano come righe di testo con tre campi separati da <code>;</code>: nome e cognome, codice tessera, corso. Esempio: <code>"  mario ROSSI ;PAL-2026-0042;yoga"</code>. I nomi sono scritti in modo disordinato. Nel file <code>esercizio2.py</code> scrivere le funzioni seguenti.</p>
+<p>Nel collaudo, in fondo al file, si usano questi dati:</p>
+<pre><code>righe <span class="op">=</span> [
+    <span class="st">&quot;  mario ROSSI ;PAL-2026-0042;yoga&quot;</span>,
+    <span class="st">&quot;giulia bianchi;PAL-2025-0107; NUOTO &quot;</span>,
+    <span class="st">&quot;luca verdi;PAL-2026-12;spinning&quot;</span>,
+    <span class="st">&quot;anna maria de luca;PAL-2024-0003;Pilates&quot;</span>,
+    <span class="st">&quot;paolo neri;PAL-2026-0150&quot;</span>,
+]</code></pre>
+<p><strong>2.1</strong> [2 punti] Scrivere la funzione <code>normalizza_nome(nome)</code> che toglie gli spazi inutili (anche quelli doppi tra le parole) e scrive ogni parola con l'iniziale maiuscola e il resto minuscolo.</p>
+<pre><code><span class="nb">print</span>(normalizza_nome(<span class="st">&quot;  mario ROSSI &quot;</span>))
+<span class="nb">print</span>(normalizza_nome(<span class="st">&quot;anna   maria  de LUCA&quot;</span>))</code></pre>
+<p>Output:</p>
+<pre><code>Mario Rossi
+Anna Maria De Luca</code></pre>
+<p><strong>2.2</strong> [2 punti] Scrivere la funzione <code>sigla(nome)</code> che riceve un nome già normalizzato e restituisce le iniziali di tutte le parole, in maiuscolo, come stringa.</p>
+<pre><code><span class="nb">print</span>(sigla(<span class="st">&quot;Mario Rossi&quot;</span>))
+<span class="nb">print</span>(sigla(<span class="st">&quot;Anna Maria De Luca&quot;</span>))</code></pre>
+<p>Output:</p>
+<pre><code>MR
+AMDL</code></pre>
+<p><strong>2.3</strong> [3 punti] Un codice tessera è valido se ha la forma <code>PAL-AAAA-NNNN</code>: le lettere <code>PAL</code> maiuscole, un trattino, quattro cifre, un trattino, quattro cifre (13 caratteri in tutto). Scrivere la funzione <code>codice_valido(codice)</code> che restituisce <code>True</code> o <code>False</code>.</p>
+<pre><code><span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-0042&quot;</span>))
+<span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-26-0042&quot;</span>))
+<span class="nb">print</span>(codice_valido(<span class="st">&quot;pal-2026-0042&quot;</span>))
+<span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-00A2&quot;</span>))
+<span class="nb">print</span>(codice_valido(<span class="st">&quot;PAL-2026-042&quot;</span>))</code></pre>
+<p>Output:</p>
+<pre><code>True
+False
+False
+False
+False</code></pre>
+<p><strong>2.4</strong> [3 punti] Scrivere la funzione <code>elabora_iscrizioni(righe)</code> che riceve una lista di righe <code>"nome;codice;corso"</code>. Una riga è scartata se non ha esattamente 3 campi o se il codice non è valido. Per le altre si costruisce la stringa <code>"SIGLA: Nome Normalizzato (corso)"</code>, con il corso in minuscolo e senza spazi intorno. Restituire una tupla: la lista delle stringhe costruite e il numero di righe scartate. Si possono usare le funzioni dei punti precedenti.</p>
+<pre><code><span class="nb">print</span>(elabora_iscrizioni(righe))
+<span class="nb">print</span>(elabora_iscrizioni([]))</code></pre>
+<p>Output:</p>
+<pre><code>([&#x27;MR: Mario Rossi (yoga)&#x27;, &#x27;GB: Giulia Bianchi (nuoto)&#x27;, &#x27;AMDL: Anna Maria De Luca (pilates)&#x27;], 2)
+([], 0)</code></pre>
+<h3>Esercizio 3 — Ingressi giornalieri [10 punti]</h3>
+<p>La palestra registra ogni giorno quante persone sono entrate. I dati sono una lista di interi: <code>ingressi[0]</code> è il primo giorno, <code>ingressi[1]</code> il secondo, e così via. Nel file <code>esercizio3.py</code> scrivere le funzioni seguenti.</p>
+<p>Nel collaudo, in fondo al file, si usano questi dati:</p>
+<pre><code>ingressi <span class="op">=</span> [<span class="mi">12</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">8</span>, <span class="mi">40</span>, <span class="mi">41</span>, <span class="mi">35</span>, <span class="mi">38</span>, <span class="mi">5</span>, <span class="mi">22</span>]</code></pre>
+<p><strong>3.1</strong> [3 punti] Scrivere la funzione <code>serie_piu_lunga(ingressi, soglia)</code> che restituisce la lunghezza della serie più lunga di giorni consecutivi con almeno <code>soglia</code> ingressi. Se nessun giorno raggiunge la soglia, restituire 0. Non usare <code>max()</code>.</p>
+<pre><code><span class="nb">print</span>(serie_piu_lunga(ingressi, <span class="mi">20</span>))
+<span class="nb">print</span>(serie_piu_lunga(ingressi, <span class="mi">38</span>))
+<span class="nb">print</span>(serie_piu_lunga(ingressi, <span class="mi">100</span>))
+<span class="nb">print</span>(serie_piu_lunga([<span class="mi">1</span>, <span class="mi">9</span>, <span class="mi">9</span>, <span class="mi">9</span>], <span class="mi">5</span>))</code></pre>
+<p>Output:</p>
+<pre><code>4
+2
+0
+3</code></pre>
+<p><strong>3.2</strong> [3 punti] Scrivere la funzione <code>coppie_giorni(ingressi, totale)</code> che restituisce la lista delle coppie di giorni <code>(i, j)</code>, con <code>i < j</code>, in cui la somma degli ingressi è uguale a <code>totale</code>. Le coppie sono in ordine di <code>i</code> e poi di <code>j</code>. Ogni coppia compare una volta sola. Non usare <code>sum()</code>.</p>
+<pre><code><span class="nb">print</span>(coppie_giorni([<span class="mi">10</span>, <span class="mi">25</span>, <span class="mi">15</span>, <span class="mi">30</span>, <span class="mi">5</span>], <span class="mi">40</span>))
+<span class="nb">print</span>(coppie_giorni([<span class="mi">20</span>, <span class="mi">20</span>, <span class="mi">20</span>], <span class="mi">40</span>))
+<span class="nb">print</span>(coppie_giorni([<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>], <span class="mi">100</span>))</code></pre>
+<p>Output:</p>
+<pre><code>[(0, 3), (1, 2)]
+[(0, 1), (0, 2), (1, 2)]
+[]</code></pre>
+<p><strong>3.3</strong> [4 punti] Le due sedi della palestra registrano gli ingressi giornalieri e li tengono già in ordine crescente. Scrivere la funzione <code>fondi(a, b)</code> che riceve due liste ordinate e restituisce una nuova lista ordinata con tutti gli elementi di entrambe. Non usare <code>sort()</code> né <code>sorted()</code>: si sfrutta il fatto che le liste sono già ordinate.</p>
+<pre><code><span class="nb">print</span>(fondi([<span class="mi">2</span>, <span class="mi">5</span>, <span class="mi">9</span>], [<span class="mi">1</span>, <span class="mi">5</span>, <span class="mi">7</span>, <span class="mi">12</span>]))
+<span class="nb">print</span>(fondi([], [<span class="mi">3</span>, <span class="mi">4</span>]))
+<span class="nb">print</span>(fondi([<span class="mi">3</span>, <span class="mi">4</span>], []))</code></pre>
+<p>Output:</p>
+<pre><code>[1, 2, 5, 5, 7, 9, 12]
+[3, 4]
+[3, 4]</code></pre>
+<hr>
+<h2>3. Soluzioni commentate</h2>
+<p>Per ogni punto: come leggere la consegna, il ragionamento, il codice, gli errori tipici. Il codice completo è nei file <code>soluzione1.py</code>, <code>soluzione2.py</code>, <code>soluzione3.py</code> in <code>codice/T14_esercitazione_facsimile/</code>.</p>
+<h3>Esercizio 1 — Corsi della palestra</h3>
+<h4>1.1 — Costruttore [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> La consegna dà i nomi: la classe si chiama <code>Corso</code>, gli attributi <code>nome</code>, <code>posti</code>, <code>iscritti</code>. L'ordine dei parametri è quello scritto. «Valore di default 0» vuol dire <code>iscritti: int = 0</code> nella firma.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Il costruttore si chiama sempre <code>__init__</code> e il primo parametro è <code>self</code>.</li>
+<li>Per ogni parametro serve una riga <code>self.x: tipo = x</code>.</li>
+<li>Il costruttore non ha <code>return</code>: il tipo di ritorno è <code>None</code>.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">class</span> <span class="fn">Corso</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome: <span class="nb">str</span>, posti: <span class="nb">int</span>, iscritti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+        self.nome: <span class="nb">str</span> <span class="op">=</span> nome
+        self.posti: <span class="nb">int</span> <span class="op">=</span> posti
+        self.iscritti: <span class="nb">int</span> <span class="op">=</span> iscritti</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Dimenticare <code>self.</code> davanti all'attributo: <code>nome = nome</code> non salva nulla.</li>
+<li>Scrivere <code>return</code> nel costruttore, o dimenticare <code>self</code> tra i parametri.</li>
+<li>Mettere il default a <code>nome</code> o <code>posti</code> invece che a <code>iscritti</code>.</li>
+</ul>
+<h4>1.2 — <em>_repr</em>_ [1 punto]</h4>
+<p><strong>Come leggere la consegna.</strong> Il formato è preciso, spazio per spazio: due punti dopo il nome, la barra tra iscritti e posti, la percentuale tra parentesi. Il testo «iscritti» è fisso. Il punto è piccolo: costa poco se si copia il formato con cura.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li><code>__repr__</code> restituisce una stringa, non la stampa.</li>
+<li>La percentuale si ottiene con il formato <code>.1%</code> della f-string: moltiplica per 100 da solo e aggiunge il simbolo %.</li>
+<li>Dentro la f-string si può scrivere direttamente <code>{self.iscritti / self.posti:.1%}</code>.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code>    <span class="cm"># dentro la classe Corso</span>
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+        <span class="kw">return</span> <span class="st">f&quot;{self.nome}: {self.iscritti}/{self.posti} iscritti ({self.iscritti / self.posti:.1%})&quot;</span></code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Usare <code>print</code> al posto di <code>return</code>: il metodo restituisce <code>None</code>.</li>
+<li>Scrivere <code>:.1f</code> con <code>* 100</code>, e poi aggiungere <code>%</code> a mano: funziona ma si sbaglia facilmente.</li>
+<li>Dimenticare uno spazio o i due punti: il formato non coincide e il punto è perso.</li>
+</ul>
+<h4>1.3 — occupazione() [1 punto]</h4>
+<p><strong>Come leggere la consegna.</strong> Restituisce un numero (non una stringa, non una percentuale scritta). Non ha parametri oltre a <code>self</code>: i dati stanno già nell'oggetto.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Basta una riga: <code>iscritti / posti</code>.</li>
+<li>Si usa <code>/</code> (divisione vera), non <code>//</code>.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code>    <span class="cm"># dentro la classe Corso</span>
+    <span class="kw">def</span> <span class="fn">occupazione</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">float</span>:
+        <span class="kw">return</span> self.iscritti <span class="op">/</span> self.posti</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Usare <code>//</code>: il risultato diventa 0 per ogni corso non completo.</li>
+<li>Scrivere <code>iscritti / posti</code> senza <code>self.</code>: errore di nome.</li>
+<li>Aggiungere parametri <code>iscritti</code> e <code>posti</code> che nell'oggetto ci sono già.</li>
+</ul>
+<h4>1.4 — stato() [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Quattro risultati possibili, quattro fasce. «Almeno» vuol dire <code>>=</code>: un corso con occupazione 0.7 esatta è «quasi pieno». Le stringhe vanno scritte uguali alla consegna, accenti e spazi compresi.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Si parte dalla fascia più alta e si scende: così ogni <code>elif</code> può contare sul fatto che le condizioni sopra sono già false.</li>
+<li>Se si parte dal basso, <code>>= 0.3</code> sarebbe vero anche per un corso completo.</li>
+<li>Si può riusare <code>self.occupazione()</code> invece di rifare la divisione.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code>    <span class="cm"># dentro la classe Corso</span>
+    <span class="kw">def</span> <span class="fn">stato</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+        occ: <span class="nb">float</span> <span class="op">=</span> self.occupazione()
+        <span class="kw">if</span> occ <span class="op">&gt;</span><span class="op">=</span> <span class="mi">1</span>:
+            <span class="kw">return</span> <span class="st">&quot;completo&quot;</span>
+        <span class="kw">elif</span> occ <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0.7</span>:
+            <span class="kw">return</span> <span class="st">&quot;quasi pieno&quot;</span>
+        <span class="kw">elif</span> occ <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0.3</span>:
+            <span class="kw">return</span> <span class="st">&quot;attivo&quot;</span>
+        <span class="kw">else</span>:
+            <span class="kw">return</span> <span class="st">&quot;a rischio&quot;</span></code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Ordine delle condizioni sbagliato (dal basso verso l'alto): tutti i corsi risultano «attivo».</li>
+<li>Usare <code>></code> al posto di <code>>=</code>: il limite esatto finisce nella fascia sbagliata.</li>
+<li>Stampare con <code>print</code> invece di <code>return</code>, o scrivere stringhe leggermente diverse.</li>
+</ul>
+<h4>1.5 — corsi<em>con</em>stato [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> La funzione sta fuori dalla classe (non ha <code>self</code>). Restituisce una lista di oggetti <code>Corso</code>, non di nomi. Se nessuno ha quello stato la lista è vuota: non serve un caso speciale.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>È un filtro: si parte da una lista vuota, si scorre <code>corsi</code>, si aggiunge solo chi ha lo stato richiesto.</li>
+<li>Lo stato di un corso si chiede con <code>corso.stato()</code>.</li>
+<li>Si restituisce la lista alla fine, fuori dal ciclo.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">corsi_con_stato</span>(<span class="fn">corsi</span>: <span class="nb">list</span>[Corso], stato: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[Corso]:
+    risultato: <span class="nb">list</span>[Corso] <span class="op">=</span> []
+    <span class="kw">for</span> corso <span class="kw">in</span> corsi:
+        <span class="kw">if</span> corso.stato() <span class="op">=</span><span class="op">=</span> stato:
+            risultato.append(corso)
+    <span class="kw">return</span> risultato</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li><code>return</code> dentro il ciclo: la funzione si ferma al primo corso.</li>
+<li>Scrivere <code>corso.stato</code> senza parentesi: si confronta il metodo, non il risultato.</li>
+<li>Aggiungere <code>corso.nome</code> invece di <code>corso</code>: la lista contiene stringhe e non oggetti.</li>
+</ul>
+<h4>1.6 — corso<em>piu</em>pieno [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> La lista ha almeno un corso: non serve gestire il caso vuoto. Il ritorno è un oggetto <code>Corso</code>, non un numero. A parità vince il primo: quindi si sostituisce il migliore solo se un corso è strettamente più grande (<code>></code>, non <code>>=</code>). <code>max()</code> è vietato: serve il ciclo.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Lo schema del massimo: si parte dal primo elemento come «migliore finora».</li>
+<li>Per ogni corso: se ha occupazione maggiore del migliore, diventa il nuovo migliore.</li>
+<li>Si restituisce l'oggetto <code>Corso</code>, non la sua occupazione.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">corso_piu_pieno</span>(<span class="fn">corsi</span>: <span class="nb">list</span>[Corso]) <span class="op">-</span><span class="op">&gt;</span> Corso:
+    migliore: Corso <span class="op">=</span> corsi[<span class="mi">0</span>]
+    <span class="kw">for</span> corso <span class="kw">in</span> corsi:
+        <span class="kw">if</span> corso.occupazione() <span class="op">&gt;</span> migliore.occupazione():
+            migliore <span class="op">=</span> corso
+    <span class="kw">return</span> migliore</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Partire da <code>migliore = 0</code> e confrontare l'occupazione con un oggetto, o restituire l'occupazione invece del corso.</li>
+<li>Usare <code>>=</code>: a parità si restituisce l'ultimo e non il primo.</li>
+<li>Usare <code>max()</code>: è vietato dalla consegna.</li>
+</ul>
+<h3>Esercizio 2 — Iscrizioni in formato testo</h3>
+<h4>2.1 — normalizza_nome [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Il nome può avere due, tre o quattro parole: la funzione non deve dipendere dal numero. Gli spazi in più sono all'inizio, alla fine e in mezzo.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li><code>split()</code> senza argomenti spezza sugli spazi e ignora quelli ripetuti: risolve già tutto il problema degli spazi.</li>
+<li>Ogni parola passa da <code>capitalize()</code>: prima lettera maiuscola, resto minuscolo.</li>
+<li><code>" ".join(lista)</code> rimette insieme con uno spazio solo.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">normalizza_nome</span>(<span class="fn">nome</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+    parole: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> nome.split()
+    risultato: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    <span class="kw">for</span> parola <span class="kw">in</span> parole:
+        risultato.append(parola.capitalize())
+    <span class="kw">return</span> <span class="st">&quot; &quot;</span>.join(risultato)</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li><code>nome.split(" ")</code> con un argomento: gli spazi doppi producono parole vuote.</li>
+<li>Usare <code>title()</code> o <code>capitalize()</code> sull'intera stringa: solo la prima parola ha la maiuscola.</li>
+<li>Dimenticare di restituire una stringa: si restituisce la lista.</li>
+</ul>
+<h4>2.2 — sigla [2 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Una lettera per ogni parola, in qualsiasi numero di parole. Il risultato è una stringa (<code>"MR"</code>), non una lista di lettere.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Si spezza il nome con <code>split()</code>.</li>
+<li>Si parte da una stringa vuota e si aggiunge la prima lettera (<code>parola[0]</code>) di ogni parola.</li>
+<li><code>upper()</code> rende maiuscola l'iniziale.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">sigla</span>(<span class="fn">nome</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
+    iniziali: <span class="nb">str</span> <span class="op">=</span> <span class="st">&quot;&quot;</span>
+    <span class="kw">for</span> parola <span class="kw">in</span> nome.split():
+        iniziali <span class="op">+</span><span class="op">=</span> parola[<span class="mi">0</span>].upper()
+    <span class="kw">return</span> iniziali</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Restituire la lista delle iniziali invece della stringa.</li>
+<li>Usare <code>parola[1]</code> (partire da 1 invece che da 0).</li>
+<li>Il <code>return</code> dentro il ciclo: si restituisce solo la prima iniziale.</li>
+</ul>
+<h4>2.3 — codice_valido [3 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Il formato ha una lunghezza fissa e posizioni fisse. «Quattro cifre» vuol dire che tutti e quattro i caratteri devono essere cifre. Maiuscole e minuscole contano.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Prima la lunghezza: se non è 13, il codice è sbagliato e non serve altro (e si evitano indici fuori dai limiti).</li>
+<li>Poi si controllano i pezzi con lo slicing: <code>codice[:4]</code> deve essere <code>"PAL-"</code>, <code>codice[4:8]</code> quattro cifre, <code>codice[8]</code> il trattino, <code>codice[9:]</code> quattro cifre.</li>
+<li><code>isdigit()</code> dice se una stringa contiene solo cifre.</li>
+<li>Ogni controllo che fallisce fa restituire <code>False</code>; l'ultimo controllo si restituisce direttamente.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">codice_valido</span>(<span class="fn">codice</span>: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+    <span class="kw">if</span> <span class="nb">len</span>(codice) <span class="op">!</span><span class="op">=</span> <span class="mi">13</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> codice[:<span class="mi">4</span>] <span class="op">!</span><span class="op">=</span> <span class="st">&quot;PAL-&quot;</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> <span class="kw">not</span> codice[<span class="mi">4</span>:<span class="mi">8</span>].isdigit():
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">if</span> codice[<span class="mi">8</span>] <span class="op">!</span><span class="op">=</span> <span class="st">&quot;-&quot;</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> codice[<span class="mi">9</span>:].isdigit()</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Sbagliare gli indici dello slicing (per esempio <code>codice[4:7]</code> al posto di <code>codice[4:8]</code>): lo slicing esclude l'ultimo indice.</li>
+<li>Dimenticare la lunghezza: «PAL-2026-042» passa o va in errore.</li>
+<li>Scrivere <code>if ...: return True else: return False</code> per ogni pezzo: il primo True chiude la funzione senza controllare il resto.</li>
+</ul>
+<h4>2.4 — elabora_iscrizioni [3 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> La consegna dice «si possono usare i punti precedenti»: è un invito. Le righe scartate sono due tipi: pochi campi, oppure codice non valido. Il risultato sono due cose insieme: una tupla <code>(lista, numero)</code>. Ogni campo va pulito con <code>strip()</code> prima di usarlo.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Due variabili di partenza: la lista <code>valide</code> e il contatore <code>scartate</code>.</li>
+<li>Per ogni riga: <code>split(";")</code> dà i campi. Si controlla prima <code>len(campi) == 3</code>: se i campi sono meno, <code>campi[1]</code> darebbe errore.</li>
+<li>Con <code>and</code> il secondo controllo parte solo se il primo è vero.</li>
+<li>Se è tutto a posto: nome normalizzato, corso pulito e in minuscolo, stringa con f-string. Altrimenti <code>scartate += 1</code>.</li>
+<li><code>return valide, scartate</code> restituisce la tupla.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">elabora_iscrizioni</span>(<span class="fn">righe</span>: <span class="nb">list</span>[<span class="nb">str</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">list</span>[<span class="nb">str</span>], <span class="nb">int</span>]:
+    valide: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    scartate: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> riga <span class="kw">in</span> righe:
+        campi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> riga.split(<span class="st">&quot;;&quot;</span>)
+        <span class="kw">if</span> <span class="nb">len</span>(campi) <span class="op">=</span><span class="op">=</span> <span class="mi">3</span> <span class="kw">and</span> codice_valido(campi[<span class="mi">1</span>].strip()):
+            nome: <span class="nb">str</span> <span class="op">=</span> normalizza_nome(campi[<span class="mi">0</span>])
+            corso: <span class="nb">str</span> <span class="op">=</span> campi[<span class="mi">2</span>].strip().lower()
+            valide.append(<span class="st">f&quot;{sigla(nome)}: {nome} ({corso})&quot;</span>)
+        <span class="kw">else</span>:
+            scartate <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+    <span class="kw">return</span> valide, scartate</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Controllare <code>campi[1]</code> prima della lunghezza: con una riga corta il programma si ferma con IndexError.</li>
+<li>Dimenticare <code>strip()</code> sul codice o sul corso: «NUOTO » e « PAL-...» non si riconoscono.</li>
+<li>Restituire solo la lista, o stampare il numero di scartate invece di restituirlo.</li>
+</ul>
+<h3>Esercizio 3 — Ingressi giornalieri</h3>
+<h4>3.1 — serie<em>piu</em>lunga [3 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> «Consecutivi» vuol dire un giorno dopo l'altro, senza interruzioni. Con soglia 20, nella lista di esempio i giorni 30, 25 formano una serie di 2 e i giorni 40, 41, 35, 38 una serie di 4: vince la seconda. «Almeno» è <code>>=</code>.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Basta una scansione della lista con due numeri di «stato»: la lunghezza della serie in corso e la migliore trovata finora.</li>
+<li>Se il giorno raggiunge la soglia, la serie in corso cresce di 1 e si controlla se è la migliore.</li>
+<li>Se non la raggiunge, la serie si interrompe: la serie in corso torna a 0.</li>
+<li>Aggiornare la migliore subito, dentro il ramo vero, copre anche la serie che arriva fino all'ultimo giorno.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">serie_piu_lunga</span>(<span class="fn">ingressi</span>: <span class="nb">list</span>[<span class="nb">int</span>], soglia: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    migliore: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    corrente: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> valore <span class="kw">in</span> ingressi:
+        <span class="kw">if</span> valore <span class="op">&gt;</span><span class="op">=</span> soglia:
+            corrente <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> corrente <span class="op">&gt;</span> migliore:
+                migliore <span class="op">=</span> corrente
+        <span class="kw">else</span>:
+            corrente <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">return</span> migliore</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Non azzerare <code>corrente</code> quando il giorno è sotto soglia: si contano tutti i giorni buoni, anche non consecutivi.</li>
+<li>Controllare la migliore solo dentro l'<code>else</code>: la serie che finisce con l'ultimo giorno non viene contata.</li>
+<li>Usare <code>></code> invece di <code>>=</code> con la soglia.</li>
+</ul>
+<h4>3.2 — coppie_giorni [3 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Si restituiscono gli indici dei giorni, non i valori. «Una volta sola» e <code>i < j</code> dicono che (0, 3) e (3, 0) sono la stessa coppia e va tenuta una sola volta; un giorno non si accoppia con sé stesso.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Servono due cicli annidati: il primo sceglie <code>i</code>, il secondo sceglie <code>j</code>.</li>
+<li>Perché ogni coppia compaia una volta, <code>j</code> parte da <code>i + 1</code>.</li>
+<li>Per ogni coppia si controlla la somma; se è uguale a <code>totale</code> si aggiunge la tupla <code>(i, j)</code>.</li>
+<li>Con <code>range</code> si usano gli indici perché la consegna li chiede.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">coppie_giorni</span>(<span class="fn">ingressi</span>: <span class="nb">list</span>[<span class="nb">int</span>], totale: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]]:
+    coppie: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]] <span class="op">=</span> []
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(ingressi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(ingressi)):
+            <span class="kw">if</span> ingressi[i] <span class="op">+</span> ingressi[j] <span class="op">=</span><span class="op">=</span> totale:
+                coppie.append((i, j))
+    <span class="kw">return</span> coppie</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Far partire <code>j</code> da 0: ogni coppia compare due volte, e il giorno con sé stesso.</li>
+<li>Scrivere <code>coppie.append(i, j)</code>: append accetta un solo argomento, serve <code>(i, j)</code>.</li>
+<li>Restituire i valori (le somme) al posto degli indici.</li>
+</ul>
+<h4>3.3 — fondi [4 punti]</h4>
+<p><strong>Come leggere la consegna.</strong> Le liste sono già ordinate: è l'indizio per l'algoritmo. I valori uguali (il 5 nell'esempio) compaiono entrambi.</p>
+<p><strong>Ragionamento.</strong></p>
+<ol>
+<li>Il più piccolo di tutti è il primo di <code>a</code> oppure il primo di <code>b</code>. Basta confrontare i due.</li>
+<li>Si tengono due indici: <code>i</code> per <code>a</code> e <code>j</code> per <code>b</code>, entrambi da 0.</li>
+<li>Finché ci sono elementi in tutte e due le liste: si prende il più piccolo, si aggiunge al risultato e si avanza solo nella lista da cui è stato preso.</li>
+<li>Quando una lista finisce, nell'altra restano elementi già ordinati e più grandi di tutto quello che è nel risultato: si copiano in fondo.</li>
+<li>Due cicli <code>while</code> finali: uno per <code>a</code>, uno per <code>b</code>; uno solo dei due farà qualcosa.</li>
+</ol>
+<p><strong>Codice.</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">fondi</span>(<span class="fn">a</span>: <span class="nb">list</span>[<span class="nb">int</span>], b: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    risultato: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    i: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    j: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">while</span> i <span class="op">&lt;</span> <span class="nb">len</span>(a) <span class="kw">and</span> j <span class="op">&lt;</span> <span class="nb">len</span>(b):
+        <span class="kw">if</span> a[i] <span class="op">&lt;</span><span class="op">=</span> b[j]:
+            risultato.append(a[i])
+            i <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+        <span class="kw">else</span>:
+            risultato.append(b[j])
+            j <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+    <span class="kw">while</span> i <span class="op">&lt;</span> <span class="nb">len</span>(a):
+        risultato.append(a[i])
+        i <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+    <span class="kw">while</span> j <span class="op">&lt;</span> <span class="nb">len</span>(b):
+        risultato.append(b[j])
+        j <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+    <span class="kw">return</span> risultato</code></pre>
+<p><strong>Errori tipici.</strong></p>
+<ul>
+<li>Dimenticare di copiare gli elementi rimasti: gli ultimi valori spariscono.</li>
+<li>Dimenticare <code>i += 1</code> o <code>j += 1</code>: il ciclo non finisce.</li>
+<li>Usare <code>+</code> e <code>sorted()</code>: è proprio quello che la consegna vieta.</li>
+<li>Avanzare in tutte e due le liste a ogni passo.</li>
+</ul>
+<hr>
+<h2>4. Consigli per l'esame</h2>
+<ol>
+<li>Leggi tutta la traccia prima di scrivere: 5 minuti per decidere da dove partire.</li>
+<li>Parti da ciò che sai fare meglio: i punti sono indipendenti. Un punto lasciato in bianco costa più di un punto sbagliato.</li>
+<li>Copia la firma dalla consegna: nome, parametri e ordine devono essere identici.</li>
+<li>Prima di scrivere il codice, prova gli esempi della consegna a mano.</li>
+<li>Distingui <code>return</code> e <code>print</code>: la funzione restituisce, non stampa.</li>
+<li>Se la consegna dice «non usare» qualcosa, scrivi il ciclo a mano.</li>
+<li>Pensa ai casi limite: lista vuota, un solo elemento, nessuno che soddisfa la condizione.</li>
+<li>Se non riesci a finire un punto, scrivi la firma e un commento con l'idea: può valere punti.</li>
+<li>Negli ultimi 15 minuti rileggi: type hints, return, nomi di funzioni, file giusto per ogni esercizio.</li>
+<li>Esegui il codice con gli esempi della traccia prima di consegnare: un errore di sintassi vale zero su tutto il file.</li>
+</ol>
+<h3>Come usare questo facsimile per prepararsi</h3>
+<ol>
+<li>Apri <code>esercizio1.py</code>, <code>esercizio2.py</code>, <code>esercizio3.py</code> e prova a risolvere tutto da solo, con un'ora e mezza di tempo.</li>
+<li>Lancia <code>python3 esercizio1.py</code> (e gli altri): il collaudo in fondo stampa i risultati: confrontali con quelli scritti nei commenti.</li>
+<li>Solo alla fine confronta con <code>soluzione1.py</code>, <code>soluzione2.py</code>, <code>soluzione3.py</code>.</li>
+<li>Per i punti che non sono venuti, rileggi la soluzione commentata e riscrivila senza guardare.</li>
+</ol>
+<hr>
+<h2>Osservazioni finali</h2>
+<p>Un esame di programmazione si prepara scrivendo codice, non leggendolo. Il facsimile è fatto per questo: i punti sono piccoli, indipendenti e si possono provare uno alla volta.</p>
+<nav class="bottom-nav"><span><a href="T04_sistemi_operativi.html">← T04</a></span><span><a href="../../index.html">Home</a></span><span><a href="T15_cicli_annidati_ordinamento.html">T15 →</a></span></nav>
+</body>
+</html>

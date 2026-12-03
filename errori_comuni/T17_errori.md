@@ -1,289 +1,194 @@
-# Errori comuni — T17: NumPy, Pandas e visualizzazione
+# Errori comuni — T17: Dizionari, set e mutabilità
+
+> **Fuori programma.** Questa lezione non fa parte del programma d'esame.
 
 Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T17.
 Ogni errore include il codice sbagliato, la spiegazione e la correzione.
 
 ---
 
-### Errore 1: Shape mismatch nelle operazioni tra array NumPy
+### Errore 1: Accesso a una chiave inesistente senza `.get()`
 
 **Codice errato:**
 ```python
-import numpy as np
-
-voti = np.array([28, 30, 25, 27])       # shape (4,)
-pesi = np.array([0.3, 0.3, 0.4])        # shape (3,)
-
-media_pesata = np.sum(voti * pesi)
+studente = {"nome": "Luca", "età": 21}
+voto = studente["voto"]
 ```
 
 **Cosa succede:**
 ```
-ValueError: operands could not be broadcast together with shapes (4,) (3,)
+KeyError: 'voto'
 ```
 
-**Perché è sbagliato:** Le operazioni elemento per elemento tra array NumPy richiedono che gli array abbiano dimensioni compatibili. Un array di 4 elementi non può essere moltiplicato per uno di 3 elementi: NumPy non sa come allinearli. Bisogna assicurarsi che gli array abbiano la stessa shape.
+**Perché è sbagliato:** Quando si accede a una chiave che non esiste nel dizionario con la sintassi `dizionario[chiave]`, Python solleva un `KeyError`. Questo è particolarmente problematico quando si lavora con dati reali dove non tutte le chiavi sono garantite.
 
 **Codice corretto:**
 ```python
-import numpy as np
-
-voti = np.array([28, 30, 25, 27])             # shape (4,)
-pesi = np.array([0.2, 0.3, 0.2, 0.3])        # shape (4,) — stesso numero di elementi
-
-media_pesata = np.sum(voti * pesi)
-print(f"Media pesata: {media_pesata}")  # Media pesata: 27.6
-
-# Verifica sempre le dimensioni:
-print(voti.shape, pesi.shape)  # (4,) (4,)
+studente = {"nome": "Luca", "età": 21}
+voto = studente.get("voto", None)  # restituisce None se la chiave non esiste
+# oppure con un valore di default:
+voto = studente.get("voto", 0)
 ```
 
-**Regola da ricordare:** Prima di fare operazioni tra array NumPy, controlla che le shape siano compatibili con `.shape`: devono avere le stesse dimensioni o essere compatibili con il broadcasting.
+**Regola da ricordare:** Usa `dizionario.get(chiave, default)` quando non sei sicuro che la chiave esista, per evitare `KeyError`.
 
 ---
 
-### Errore 2: Confondere accesso a colonne e righe in un DataFrame Pandas
+### Errore 2: Usare una lista come elemento di un set
 
 **Codice errato:**
 ```python
-import pandas as pd
-
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco"],
-    "voto": [28, 30, 25],
-    "lode": [False, True, False]
-})
-
-# Lo studente prova ad accedere a una riga con la sintassi delle colonne
-prima_riga = df["Luca"]
+insieme = {[1, 2, 3], [4, 5, 6]}
 ```
 
 **Cosa succede:**
 ```
-KeyError: 'Luca'
+TypeError: unhashable type: 'list'
 ```
 
-**Perché è sbagliato:** `df["nome_colonna"]` accede a una colonna del DataFrame, non a una riga. Per accedere alle righe bisogna usare `.loc[]` (per etichetta) o `.iloc[]` (per posizione numerica). "Luca" è un valore contenuto nella colonna "nome", non è un'etichetta di riga né un nome di colonna.
+**Perché è sbagliato:** I set in Python possono contenere solo oggetti *hashable*, cioè immutabili. Le liste sono mutabili, quindi non possono essere usate come elementi di un set né come chiavi di un dizionario. Python non saprebbe come calcolare un valore hash stabile per un oggetto che può cambiare.
 
 **Codice corretto:**
 ```python
-import pandas as pd
-
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco"],
-    "voto": [28, 30, 25],
-    "lode": [False, True, False]
-})
-
-# Accesso a una colonna
-colonna_voti = df["voto"]
-
-# Accesso a una riga per posizione (indice numerico)
-prima_riga = df.iloc[0]
-
-# Accesso a righe con una condizione
-riga_luca = df[df["nome"] == "Luca"]
-print(riga_luca)
+# Converti le liste in tuple (immutabili)
+insieme = {(1, 2, 3), (4, 5, 6)}
 ```
 
-**Regola da ricordare:** Usa `df["colonna"]` per le colonne, `df.iloc[indice]` per le righe per posizione e `df.loc[etichetta]` per le righe per etichetta.
+**Regola da ricordare:** Solo gli oggetti immutabili (numeri, stringhe, tuple) possono essere inseriti in un set o usati come chiavi di un dizionario.
 
 ---
 
-### Errore 3: Promozione di tipo inattesa (dtype promotion) in NumPy
+### Errore 3: Assumere che un dizionario sia ordinato in senso tradizionale
 
 **Codice errato:**
 ```python
-import numpy as np
-
-voti = np.array([28, 30, 25, 27])
-print(voti.dtype)  # int64
-
-# Lo studente aggiunge un valore mancante
-voti_con_mancante = np.append(voti, np.nan)
-print(voti_con_mancante)
-print(voti_con_mancante.dtype)
+voti = {"Luca": 28, "Anna": 30, "Marco": 25}
+# Lo studente pensa di poter accedere al "primo" elemento con un indice
+primo_voto = voti[0]
 ```
 
 **Cosa succede:**
 ```
-int64
-[28. 30. 25. 27. nan]
-float64
+KeyError: 0
 ```
-L'array è diventato di tipo `float64` senza preavviso. I valori `28` sono diventati `28.0`.
 
-**Perché è sbagliato:** `np.nan` è un valore float speciale che non esiste nel tipo intero. Quando si aggiunge `nan` a un array di interi, NumPy promuove automaticamente tutto l'array a `float64` per poter contenere il `nan`. Questo può causare problemi in calcoli successivi che si aspettano numeri interi.
+**Perché è sbagliato:** I dizionari non sono sequenze: non si accede agli elementi tramite un indice numerico, ma tramite la chiave. Da Python 3.7 i dizionari mantengono l'ordine di inserimento, ma questo non li rende indicizzabili come le liste. `voti[0]` cerca la chiave `0`, che non esiste.
 
 **Codice corretto:**
 ```python
-import numpy as np
-import pandas as pd
+voti = {"Luca": 28, "Anna": 30, "Marco": 25}
+# Accesso per chiave
+voto_luca = voti["Luca"]
 
-# Opzione 1: usare un array float fin dall'inizio se ci sono dati mancanti
-voti = np.array([28, 30, 25, 27], dtype=float)
-voti_con_mancante = np.append(voti, np.nan)
-
-# Opzione 2: usare Pandas che gestisce meglio i dati mancanti
-voti_series = pd.array([28, 30, 25, 27, pd.NA], dtype=pd.Int64Dtype())
-print(voti_series)  # [28, 30, 25, 27, <NA>] — mantiene il tipo intero
+# Se serve il "primo" elemento inserito
+prima_chiave = list(voti.keys())[0]
+primo_valore = list(voti.values())[0]
 ```
 
-**Regola da ricordare:** `np.nan` è un float: inserirlo in un array di interi ne cambia il tipo automaticamente; se prevedi valori mancanti, usa `float` oppure Pandas con `pd.Int64Dtype()`.
+**Regola da ricordare:** I dizionari si accedono per chiave, non per posizione numerica: usa `dizionario[chiave]`, non `dizionario[indice]`.
 
 ---
 
-### Errore 4: Il grafico non viene mostrato (manca `plt.show()`)
+### Errore 4: Argomento default mutabile in una funzione che usa un dizionario
 
 **Codice errato:**
 ```python
-import matplotlib.pyplot as plt
+def aggiungi_voto(nome, voto, registro={}):
+    registro[nome] = voto
+    return registro
 
-voti = [28, 30, 25, 27, 22, 30, 26]
-plt.hist(voti, bins=5)
-plt.title("Distribuzione dei voti")
-plt.xlabel("Voto")
-plt.ylabel("Frequenza")
-# manca plt.show()
+r1 = aggiungi_voto("Luca", 28)
+r2 = aggiungi_voto("Anna", 30)
+print(r2)
 ```
 
 **Cosa succede:**
 ```
-(nessun output visibile — il grafico non appare)
-In uno script Python (.py) eseguito dal terminale, la finestra del grafico
-non si apre e non si vede nulla.
+{'Luca': 28, 'Anna': 30}
 ```
+Lo studente si aspettava `{'Anna': 30}`, perché pensava che `registro` fosse un dizionario vuoto ad ogni chiamata. Invece il dizionario è condiviso tra tutte le chiamate.
 
-**Perché è sbagliato:** In uno script Python eseguito da terminale, `matplotlib` accumula le istruzioni di disegno ma non mostra il grafico finché non si chiama `plt.show()`. Senza questa chiamata il grafico viene costruito in memoria ma non viene mai visualizzato. (Nota: in Jupyter Notebook con `%matplotlib inline` il grafico appare automaticamente, ma è buona pratica includere comunque `plt.show()`.)
+**Perché è sbagliato:** In Python, gli argomenti default mutabili (come `{}` o `[]`) vengono creati una sola volta quando la funzione è definita, non ad ogni chiamata. Tutte le chiamate successive condividono lo stesso oggetto.
 
 **Codice corretto:**
 ```python
-import matplotlib.pyplot as plt
+def aggiungi_voto(nome, voto, registro=None):
+    if registro is None:
+        registro = {}
+    registro[nome] = voto
+    return registro
 
-voti = [28, 30, 25, 27, 22, 30, 26]
-plt.hist(voti, bins=5)
-plt.title("Distribuzione dei voti")
-plt.xlabel("Voto")
-plt.ylabel("Frequenza")
-plt.show()  # mostra il grafico
-
-# Per salvare il grafico su file:
-# plt.savefig("distribuzione_voti.png", dpi=150)  # prima di plt.show()
+r1 = aggiungi_voto("Luca", 28)
+r2 = aggiungi_voto("Anna", 30)
+print(r2)  # {'Anna': 30}
 ```
 
-**Regola da ricordare:** Chiama sempre `plt.show()` alla fine delle istruzioni di disegno per visualizzare il grafico, soprattutto negli script eseguiti da terminale.
+**Regola da ricordare:** Non usare mai `{}` o `[]` come valore default di un parametro: usa `None` e crea l'oggetto mutabile dentro la funzione.
 
 ---
 
-### Errore 5: Usare `and`/`or` di Python invece di `&`/`|` con array e DataFrame
+### Errore 5: Aliasing involontario con i dizionari
 
 **Codice errato:**
 ```python
-import pandas as pd
+originale = {"corso": "Statistica", "crediti": 6}
+copia = originale  # sembra una copia, ma non lo è
 
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco", "Sara"],
-    "voto": [28, 30, 25, 30],
-    "lode": [False, True, False, True]
-})
-
-# Lo studente filtra con 'and' di Python
-bravi = df[df["voto"] >= 28 and df["lode"] == True]
+copia["crediti"] = 9
+print(originale["crediti"])
 ```
 
 **Cosa succede:**
 ```
-ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(),
-a.item(), a.any() or a.all().
+9
 ```
+Lo studente si aspettava `6`, ma anche l'originale è stato modificato.
 
-**Perché è sbagliato:** `and` e `or` sono operatori logici di Python che funzionano su singoli valori booleani. Quando si lavora con colonne Pandas o array NumPy, ogni confronto produce una Serie di valori booleani (uno per ogni riga). Python non sa come ridurre una serie intera a un singolo `True`/`False`. Bisogna usare gli operatori elemento per elemento `&` (and) e `|` (or), racchiudendo ogni condizione tra parentesi.
+**Perché è sbagliato:** L'assegnamento `copia = originale` non crea un nuovo dizionario: crea un *alias*, cioè un secondo nome che punta allo stesso oggetto in memoria. Qualsiasi modifica attraverso `copia` si riflette anche su `originale`, perché sono lo stesso dizionario.
 
 **Codice corretto:**
 ```python
-import pandas as pd
+originale = {"corso": "Statistica", "crediti": 6}
+copia = originale.copy()  # crea una copia superficiale
 
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco", "Sara"],
-    "voto": [28, 30, 25, 30],
-    "lode": [False, True, False, True]
-})
-
-# Usa & invece di 'and', con parentesi obbligatorie
-bravi = df[(df["voto"] >= 28) & (df["lode"] == True)]
-print(bravi)
-#   nome  voto  lode
-# 1  Anna    30  True
-# 3  Sara    30  True
-
-# Per 'or' usa |
-sufficienti = df[(df["voto"] >= 28) | (df["lode"] == True)]
+copia["crediti"] = 9
+print(originale["crediti"])  # 6 — l'originale non è toccato
 ```
 
-**Regola da ricordare:** Con Pandas e NumPy usa `&` al posto di `and` e `|` al posto di `or`, mettendo ogni condizione tra parentesi tonde.
+**Regola da ricordare:** Per duplicare un dizionario usa `.copy()`; l'assegnamento `b = a` crea solo un alias, non una copia.
 
 ---
 
-### Errore 6: Index non resettato dopo un filtro in Pandas
+### Errore 6: Confondere `.keys()`, `.values()` e `.items()`
 
 **Codice errato:**
 ```python
-import pandas as pd
+voti = {"Luca": 28, "Anna": 30, "Marco": 25}
 
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco", "Sara", "Giulia"],
-    "voto": [28, 30, 25, 30, 22]
-})
-
-# Filtra solo chi ha voto >= 28
-bravi = df[df["voto"] >= 28]
-print(bravi)
-print()
-
-# Lo studente prova ad accedere per posizione
-for i in range(len(bravi)):
-    print(bravi.iloc[i]["nome"])  # funziona, ma...
-
-# ...poi prova con .loc usando la posizione
-print(bravi.loc[2])  # pensando di prendere il "terzo" studente
+# Lo studente vuole scorrere nomi e voti insieme
+for elemento in voti.keys():
+    print(f"{elemento[0]} ha preso {elemento[1]}")
 ```
 
 **Cosa succede:**
 ```
-   nome  voto
-0  Luca    28
-1  Anna    30
-3  Sara    30
-
-Luca
-Anna
-Sara
-KeyError: 2
+L ha preso u
+A ha preso n
+M ha preso a
 ```
-L'indice 2 (Marco) è stato rimosso dal filtro, ma gli indici originali 0, 1, 3 sono rimasti.
+Python non dà errore, ma i risultati sono completamente sbagliati: `elemento` è una stringa (la chiave), e `elemento[0]` e `elemento[1]` sono i primi due caratteri della stringa.
 
-**Perché è sbagliato:** Quando si filtra un DataFrame, il risultato mantiene gli indici originali. Il DataFrame filtrato ha indici `[0, 1, 3]`, non `[0, 1, 2]`. Usare `.loc[2]` cerca l'indice con etichetta `2`, che non esiste nel DataFrame filtrato.
+**Perché è sbagliato:** `.keys()` restituisce solo le chiavi, `.values()` solo i valori. Per ottenere coppie (chiave, valore) bisogna usare `.items()`, che restituisce tuple `(chiave, valore)`.
 
 **Codice corretto:**
 ```python
-import pandas as pd
+voti = {"Luca": 28, "Anna": 30, "Marco": 25}
 
-df = pd.DataFrame({
-    "nome": ["Luca", "Anna", "Marco", "Sara", "Giulia"],
-    "voto": [28, 30, 25, 30, 22]
-})
-
-bravi = df[df["voto"] >= 28].reset_index(drop=True)
-print(bravi)
-#    nome  voto
-# 0  Luca    28
-# 1  Anna    30
-# 2  Sara    30
-
-# Ora gli indici sono 0, 1, 2 e l'accesso è prevedibile
-print(bravi.loc[2])  # Sara, voto 30
+# .items() restituisce coppie (chiave, valore)
+for nome, voto in voti.items():
+    print(f"{nome} ha preso {voto}")
 ```
 
-**Regola da ricordare:** Dopo un filtro su un DataFrame, usa `.reset_index(drop=True)` per riallineare gli indici da 0 ed evitare `KeyError` con `.loc[]`.
+**Regola da ricordare:** Usa `.items()` per iterare su coppie chiave-valore, `.keys()` per le sole chiavi e `.values()` per i soli valori.
 
 ---

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Errori comuni — T17: NumPy, Pandas e visualizzazione — Sistemi di Elaborazione</title>
+    <title>Errori comuni — T17: Dizionari, set e mutabilità — Sistemi di Elaborazione</title>
     <style>
 :root {
     --accent: #2563eb;
@@ -204,217 +204,123 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T17_numpy_pandas_visualizzazione.html">Dispensa</a> &bull; <a href="../autovalutazione/T17_autovalutazione.html">Autovalutazione</a></nav>
-<h1>Errori comuni — T17: NumPy, Pandas e visualizzazione</h1>
+<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T17_dizionari_set_mutabilita.html">Dispensa</a> &bull; <a href="../autovalutazione/T17_autovalutazione.html">Autovalutazione</a></nav>
+<h1>Errori comuni — T17: Dizionari, set e mutabilità</h1>
 
-<h1>Errori comuni — T17: NumPy, Pandas e visualizzazione</h1>
+<h1>Errori comuni — T17: Dizionari, set e mutabilità</h1>
+<blockquote>
+<p><strong>Fuori programma.</strong> Questa lezione non fa parte del programma d'esame.</p>
+</blockquote>
 <p>Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T17.</p>
 <p>Ogni errore include il codice sbagliato, la spiegazione e la correzione.</p>
 <hr>
-<h3>Errore 1: Shape mismatch nelle operazioni tra array NumPy</h3>
+<h3>Errore 1: Accesso a una chiave inesistente senza <code>.get()</code></h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-
-voti <span class="op">=</span> np.array([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])       <span class="cm"># shape (4,)</span>
-pesi <span class="op">=</span> np.array([<span class="mi">0.3</span>, <span class="mi">0.3</span>, <span class="mi">0.4</span>])        <span class="cm"># shape (3,)</span>
-
-media_pesata <span class="op">=</span> np.<span class="nb">sum</span>(voti <span class="op">*</span> pesi)</code></pre>
+<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;età&quot;</span>: <span class="mi">21</span>}
+voto <span class="op">=</span> studente[<span class="st">&quot;voto&quot;</span>]</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">ValueError</span>: operands could <span class="kw">not</span> be broadcast together <span class="kw">with</span> shapes (<span class="mi">4</span>,) (<span class="mi">3</span>,)</code></pre>
-<p><strong>Perché è sbagliato:</strong> Le operazioni elemento per elemento tra array NumPy richiedono che gli array abbiano dimensioni compatibili. Un array di 4 elementi non può essere moltiplicato per uno di 3 elementi: NumPy non sa come allinearli. Bisogna assicurarsi che gli array abbiano la stessa shape.</p>
+<pre><code><span class="nb">KeyError</span>: <span class="st">&#x27;voto&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> Quando si accede a una chiave che non esiste nel dizionario con la sintassi <code>dizionario[chiave]</code>, Python solleva un <code>KeyError</code>. Questo è particolarmente problematico quando si lavora con dati reali dove non tutte le chiavi sono garantite.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-
-voti <span class="op">=</span> np.array([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])             <span class="cm"># shape (4,)</span>
-pesi <span class="op">=</span> np.array([<span class="mi">0.2</span>, <span class="mi">0.3</span>, <span class="mi">0.2</span>, <span class="mi">0.3</span>])        <span class="cm"># shape (4,) — stesso numero di elementi</span>
-
-media_pesata <span class="op">=</span> np.<span class="nb">sum</span>(voti <span class="op">*</span> pesi)
-<span class="nb">print</span>(<span class="st">f&quot;Media pesata: {media_pesata}&quot;</span>)  <span class="cm"># Media pesata: 27.6</span>
-
-<span class="cm"># Verifica sempre le dimensioni:</span>
-<span class="nb">print</span>(voti.shape, pesi.shape)  <span class="cm"># (4,) (4,)</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Prima di fare operazioni tra array NumPy, controlla che le shape siano compatibili con <code>.shape</code>: devono avere le stesse dimensioni o essere compatibili con il broadcasting.</p>
+<pre><code>studente <span class="op">=</span> {<span class="st">&quot;nome&quot;</span>: <span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;età&quot;</span>: <span class="mi">21</span>}
+voto <span class="op">=</span> studente.get(<span class="st">&quot;voto&quot;</span>, <span class="kw">None</span>)  <span class="cm"># restituisce None se la chiave non esiste</span>
+<span class="cm"># oppure con un valore di default:</span>
+voto <span class="op">=</span> studente.get(<span class="st">&quot;voto&quot;</span>, <span class="mi">0</span>)</code></pre>
+<p><strong>Regola da ricordare:</strong> Usa <code>dizionario.get(chiave, default)</code> quando non sei sicuro che la chiave esista, per evitare <code>KeyError</code>.</p>
 <hr>
-<h3>Errore 2: Confondere accesso a colonne e righe in un DataFrame Pandas</h3>
+<h3>Errore 2: Usare una lista come elemento di un set</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>],
-    <span class="st">&quot;lode&quot;</span>: [<span class="kw">False</span>, <span class="kw">True</span>, <span class="kw">False</span>]
-})
-
-<span class="cm"># Lo studente prova ad accedere a una riga con la sintassi delle colonne</span>
-prima_riga <span class="op">=</span> df[<span class="st">&quot;Luca&quot;</span>]</code></pre>
+<pre><code>insieme <span class="op">=</span> {[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>], [<span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>]}</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">KeyError</span>: <span class="st">&#x27;Luca&#x27;</span></code></pre>
-<p><strong>Perché è sbagliato:</strong> <code>df["nome_colonna"]</code> accede a una colonna del DataFrame, non a una riga. Per accedere alle righe bisogna usare <code>.loc[]</code> (per etichetta) o <code>.iloc[]</code> (per posizione numerica). "Luca" è un valore contenuto nella colonna "nome", non è un'etichetta di riga né un nome di colonna.</p>
+<pre><code><span class="nb">TypeError</span>: unhashable <span class="nb">type</span>: <span class="st">&#x27;list&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> I set in Python possono contenere solo oggetti <em>hashable</em>, cioè immutabili. Le liste sono mutabili, quindi non possono essere usate come elementi di un set né come chiavi di un dizionario. Python non saprebbe come calcolare un valore hash stabile per un oggetto che può cambiare.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>],
-    <span class="st">&quot;lode&quot;</span>: [<span class="kw">False</span>, <span class="kw">True</span>, <span class="kw">False</span>]
-})
-
-<span class="cm"># Accesso a una colonna</span>
-colonna_voti <span class="op">=</span> df[<span class="st">&quot;voto&quot;</span>]
-
-<span class="cm"># Accesso a una riga per posizione (indice numerico)</span>
-prima_riga <span class="op">=</span> df.iloc[<span class="mi">0</span>]
-
-<span class="cm"># Accesso a righe con una condizione</span>
-riga_luca <span class="op">=</span> df[df[<span class="st">&quot;nome&quot;</span>] <span class="op">=</span><span class="op">=</span> <span class="st">&quot;Luca&quot;</span>]
-<span class="nb">print</span>(riga_luca)</code></pre>
-<p><strong>Regola da ricordare:</strong> Usa <code>df["colonna"]</code> per le colonne, <code>df.iloc[indice]</code> per le righe per posizione e <code>df.loc[etichetta]</code> per le righe per etichetta.</p>
+<pre><code><span class="cm"># Converti le liste in tuple (immutabili)</span>
+insieme <span class="op">=</span> {(<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>), (<span class="mi">4</span>, <span class="mi">5</span>, <span class="mi">6</span>)}</code></pre>
+<p><strong>Regola da ricordare:</strong> Solo gli oggetti immutabili (numeri, stringhe, tuple) possono essere inseriti in un set o usati come chiavi di un dizionario.</p>
 <hr>
-<h3>Errore 3: Promozione di tipo inattesa (dtype promotion) in NumPy</h3>
+<h3>Errore 3: Assumere che un dizionario sia ordinato in senso tradizionale</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-
-voti <span class="op">=</span> np.array([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])
-<span class="nb">print</span>(voti.dtype)  <span class="cm"># int64</span>
-
-<span class="cm"># Lo studente aggiunge un valore mancante</span>
-voti_con_mancante <span class="op">=</span> np.append(voti, np.nan)
-<span class="nb">print</span>(voti_con_mancante)
-<span class="nb">print</span>(voti_con_mancante.dtype)</code></pre>
+<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
+<span class="cm"># Lo studente pensa di poter accedere al &quot;primo&quot; elemento con un indice</span>
+primo_voto <span class="op">=</span> voti[<span class="mi">0</span>]</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>int64
-[<span class="mi">28.</span> <span class="mi">30.</span> <span class="mi">25.</span> <span class="mi">27.</span> nan]
-float64</code></pre>
-<p>L'array è diventato di tipo <code>float64</code> senza preavviso. I valori <code>28</code> sono diventati <code>28.0</code>.</p>
-<p><strong>Perché è sbagliato:</strong> <code>np.nan</code> è un valore float speciale che non esiste nel tipo intero. Quando si aggiunge <code>nan</code> a un array di interi, NumPy promuove automaticamente tutto l'array a <code>float64</code> per poter contenere il <code>nan</code>. Questo può causare problemi in calcoli successivi che si aspettano numeri interi.</p>
+<pre><code><span class="nb">KeyError</span>: <span class="mi">0</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> I dizionari non sono sequenze: non si accede agli elementi tramite un indice numerico, ma tramite la chiave. Da Python 3.7 i dizionari mantengono l'ordine di inserimento, ma questo non li rende indicizzabili come le liste. <code>voti[0]</code> cerca la chiave <code>0</code>, che non esiste.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
-<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
+<span class="cm"># Accesso per chiave</span>
+voto_luca <span class="op">=</span> voti[<span class="st">&quot;Luca&quot;</span>]
 
-<span class="cm"># Opzione 1: usare un array float fin dall&#x27;inizio se ci sono dati mancanti</span>
-voti <span class="op">=</span> np.array([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>], dtype<span class="op">=</span><span class="nb">float</span>)
-voti_con_mancante <span class="op">=</span> np.append(voti, np.nan)
-
-<span class="cm"># Opzione 2: usare Pandas che gestisce meglio i dati mancanti</span>
-voti_series <span class="op">=</span> pd.array([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>, pd.NA], dtype<span class="op">=</span>pd.Int64Dtype())
-<span class="nb">print</span>(voti_series)  <span class="cm"># [28, 30, 25, 27, &lt;NA&gt;] — mantiene il tipo intero</span></code></pre>
-<p><strong>Regola da ricordare:</strong> <code>np.nan</code> è un float: inserirlo in un array di interi ne cambia il tipo automaticamente; se prevedi valori mancanti, usa <code>float</code> oppure Pandas con <code>pd.Int64Dtype()</code>.</p>
+<span class="cm"># Se serve il &quot;primo&quot; elemento inserito</span>
+prima_chiave <span class="op">=</span> <span class="nb">list</span>(voti.keys())[<span class="mi">0</span>]
+primo_valore <span class="op">=</span> <span class="nb">list</span>(voti.values())[<span class="mi">0</span>]</code></pre>
+<p><strong>Regola da ricordare:</strong> I dizionari si accedono per chiave, non per posizione numerica: usa <code>dizionario[chiave]</code>, non <code>dizionario[indice]</code>.</p>
 <hr>
-<h3>Errore 4: Il grafico non viene mostrato (manca <code>plt.show()</code>)</h3>
+<h3>Errore 4: Argomento default mutabile in una funzione che usa un dizionario</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">nome</span>, voto, registro<span class="op">=</span>{}):
+    registro[nome] <span class="op">=</span> voto
+    <span class="kw">return</span> registro
 
-voti <span class="op">=</span> [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>, <span class="mi">22</span>, <span class="mi">30</span>, <span class="mi">26</span>]
-plt.hist(voti, bins<span class="op">=</span><span class="mi">5</span>)
-plt.title(<span class="st">&quot;Distribuzione dei voti&quot;</span>)
-plt.xlabel(<span class="st">&quot;Voto&quot;</span>)
-plt.ylabel(<span class="st">&quot;Frequenza&quot;</span>)
-<span class="cm"># manca plt.show()</span></code></pre>
+r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Luca&quot;</span>, <span class="mi">28</span>)
+r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Anna&quot;</span>, <span class="mi">30</span>)
+<span class="nb">print</span>(r2)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>(nessun output visibile — il grafico non appare)
-In uno script Python (.py) eseguito dal terminale, la finestra <span class="kw">del</span> grafico
-non si apre e non si vede nulla.</code></pre>
-<p><strong>Perché è sbagliato:</strong> In uno script Python eseguito da terminale, <code>matplotlib</code> accumula le istruzioni di disegno ma non mostra il grafico finché non si chiama <code>plt.show()</code>. Senza questa chiamata il grafico viene costruito in memoria ma non viene mai visualizzato. (Nota: in Jupyter Notebook con <code>%matplotlib inline</code> il grafico appare automaticamente, ma è buona pratica includere comunque <code>plt.show()</code>.)</p>
+<pre><code>{<span class="st">&#x27;Luca&#x27;</span>: <span class="mi">28</span>, <span class="st">&#x27;Anna&#x27;</span>: <span class="mi">30</span>}</code></pre>
+<p>Lo studente si aspettava <code>{'Anna': 30}</code>, perché pensava che <code>registro</code> fosse un dizionario vuoto ad ogni chiamata. Invece il dizionario è condiviso tra tutte le chiamate.</p>
+<p><strong>Perché è sbagliato:</strong> In Python, gli argomenti default mutabili (come <code>{}</code> o <code>[]</code>) vengono creati una sola volta quando la funzione è definita, non ad ogni chiamata. Tutte le chiamate successive condividono lo stesso oggetto.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<pre><code><span class="kw">def</span> <span class="fn">aggiungi_voto</span>(<span class="fn">nome</span>, voto, registro<span class="op">=</span><span class="kw">None</span>):
+    <span class="kw">if</span> registro <span class="kw">is</span> <span class="kw">None</span>:
+        registro <span class="op">=</span> {}
+    registro[nome] <span class="op">=</span> voto
+    <span class="kw">return</span> registro
 
-voti <span class="op">=</span> [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>, <span class="mi">22</span>, <span class="mi">30</span>, <span class="mi">26</span>]
-plt.hist(voti, bins<span class="op">=</span><span class="mi">5</span>)
-plt.title(<span class="st">&quot;Distribuzione dei voti&quot;</span>)
-plt.xlabel(<span class="st">&quot;Voto&quot;</span>)
-plt.ylabel(<span class="st">&quot;Frequenza&quot;</span>)
-plt.show()  <span class="cm"># mostra il grafico</span>
-
-<span class="cm"># Per salvare il grafico su file:</span>
-<span class="cm"># plt.savefig(&quot;distribuzione_voti.png&quot;, dpi=150)  # prima di plt.show()</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Chiama sempre <code>plt.show()</code> alla fine delle istruzioni di disegno per visualizzare il grafico, soprattutto negli script eseguiti da terminale.</p>
+r1 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Luca&quot;</span>, <span class="mi">28</span>)
+r2 <span class="op">=</span> aggiungi_voto(<span class="st">&quot;Anna&quot;</span>, <span class="mi">30</span>)
+<span class="nb">print</span>(r2)  <span class="cm"># {&#x27;Anna&#x27;: 30}</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Non usare mai <code>{}</code> o <code>[]</code> come valore default di un parametro: usa <code>None</code> e crea l'oggetto mutabile dentro la funzione.</p>
 <hr>
-<h3>Errore 5: Usare <code>and</code>/<code>or</code> di Python invece di <code>&</code>/<code>|</code> con array e DataFrame</h3>
+<h3>Errore 5: Aliasing involontario con i dizionari</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<pre><code>originale <span class="op">=</span> {<span class="st">&quot;corso&quot;</span>: <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;crediti&quot;</span>: <span class="mi">6</span>}
+copia <span class="op">=</span> originale  <span class="cm"># sembra una copia, ma non lo è</span>
 
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Sara&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">30</span>],
-    <span class="st">&quot;lode&quot;</span>: [<span class="kw">False</span>, <span class="kw">True</span>, <span class="kw">False</span>, <span class="kw">True</span>]
-})
-
-<span class="cm"># Lo studente filtra con &#x27;and&#x27; di Python</span>
-bravi <span class="op">=</span> df[df[<span class="st">&quot;voto&quot;</span>] <span class="op">&gt;</span><span class="op">=</span> <span class="mi">28</span> <span class="kw">and</span> df[<span class="st">&quot;lode&quot;</span>] <span class="op">=</span><span class="op">=</span> <span class="kw">True</span>]</code></pre>
+copia[<span class="st">&quot;crediti&quot;</span>] <span class="op">=</span> <span class="mi">9</span>
+<span class="nb">print</span>(originale[<span class="st">&quot;crediti&quot;</span>])</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">ValueError</span>: The truth value of a Series <span class="kw">is</span> ambiguous. Use a.empty, a.<span class="nb">bool</span>(),
-a.item(), a.<span class="nb">any</span>() <span class="kw">or</span> a.<span class="nb">all</span>().</code></pre>
-<p><strong>Perché è sbagliato:</strong> <code>and</code> e <code>or</code> sono operatori logici di Python che funzionano su singoli valori booleani. Quando si lavora con colonne Pandas o array NumPy, ogni confronto produce una Serie di valori booleani (uno per ogni riga). Python non sa come ridurre una serie intera a un singolo <code>True</code>/<code>False</code>. Bisogna usare gli operatori elemento per elemento <code>&</code> (and) e <code>|</code> (or), racchiudendo ogni condizione tra parentesi.</p>
+<pre><code><span class="mi">9</span></code></pre>
+<p>Lo studente si aspettava <code>6</code>, ma anche l'originale è stato modificato.</p>
+<p><strong>Perché è sbagliato:</strong> L'assegnamento <code>copia = originale</code> non crea un nuovo dizionario: crea un <em>alias</em>, cioè un secondo nome che punta allo stesso oggetto in memoria. Qualsiasi modifica attraverso <code>copia</code> si riflette anche su <code>originale</code>, perché sono lo stesso dizionario.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<pre><code>originale <span class="op">=</span> {<span class="st">&quot;corso&quot;</span>: <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;crediti&quot;</span>: <span class="mi">6</span>}
+copia <span class="op">=</span> originale.copy()  <span class="cm"># crea una copia superficiale</span>
 
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Sara&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">30</span>],
-    <span class="st">&quot;lode&quot;</span>: [<span class="kw">False</span>, <span class="kw">True</span>, <span class="kw">False</span>, <span class="kw">True</span>]
-})
-
-<span class="cm"># Usa &amp; invece di &#x27;and&#x27;, con parentesi obbligatorie</span>
-bravi <span class="op">=</span> df[(df[<span class="st">&quot;voto&quot;</span>] <span class="op">&gt;</span><span class="op">=</span> <span class="mi">28</span>) <span class="op">&amp;</span> (df[<span class="st">&quot;lode&quot;</span>] <span class="op">=</span><span class="op">=</span> <span class="kw">True</span>)]
-<span class="nb">print</span>(bravi)
-<span class="cm">#   nome  voto  lode</span>
-<span class="cm"># 1  Anna    30  True</span>
-<span class="cm"># 3  Sara    30  True</span>
-
-<span class="cm"># Per &#x27;or&#x27; usa |</span>
-sufficienti <span class="op">=</span> df[(df[<span class="st">&quot;voto&quot;</span>] <span class="op">&gt;</span><span class="op">=</span> <span class="mi">28</span>) <span class="op">|</span> (df[<span class="st">&quot;lode&quot;</span>] <span class="op">=</span><span class="op">=</span> <span class="kw">True</span>)]</code></pre>
-<p><strong>Regola da ricordare:</strong> Con Pandas e NumPy usa <code>&</code> al posto di <code>and</code> e <code>|</code> al posto di <code>or</code>, mettendo ogni condizione tra parentesi tonde.</p>
+copia[<span class="st">&quot;crediti&quot;</span>] <span class="op">=</span> <span class="mi">9</span>
+<span class="nb">print</span>(originale[<span class="st">&quot;crediti&quot;</span>])  <span class="cm"># 6 — l&#x27;originale non è toccato</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Per duplicare un dizionario usa <code>.copy()</code>; l'assegnamento <code>b = a</code> crea solo un alias, non una copia.</p>
 <hr>
-<h3>Errore 6: Index non resettato dopo un filtro in Pandas</h3>
+<h3>Errore 6: Confondere <code>.keys()</code>, <code>.values()</code> e <code>.items()</code></h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
 
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Sara&quot;</span>, <span class="st">&quot;Giulia&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">30</span>, <span class="mi">22</span>]
-})
-
-<span class="cm"># Filtra solo chi ha voto &gt;= 28</span>
-bravi <span class="op">=</span> df[df[<span class="st">&quot;voto&quot;</span>] <span class="op">&gt;</span><span class="op">=</span> <span class="mi">28</span>]
-<span class="nb">print</span>(bravi)
-<span class="nb">print</span>()
-
-<span class="cm"># Lo studente prova ad accedere per posizione</span>
-<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(bravi)):
-    <span class="nb">print</span>(bravi.iloc[i][<span class="st">&quot;nome&quot;</span>])  <span class="cm"># funziona, ma...</span>
-
-<span class="cm"># ...poi prova con .loc usando la posizione</span>
-<span class="nb">print</span>(bravi.loc[<span class="mi">2</span>])  <span class="cm"># pensando di prendere il &quot;terzo&quot; studente</span></code></pre>
+<span class="cm"># Lo studente vuole scorrere nomi e voti insieme</span>
+<span class="kw">for</span> elemento <span class="kw">in</span> voti.keys():
+    <span class="nb">print</span>(<span class="st">f&quot;{elemento[0]} ha preso {elemento[1]}&quot;</span>)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>   nome  voto
-<span class="mi">0</span>  Luca    <span class="mi">28</span>
-<span class="mi">1</span>  Anna    <span class="mi">30</span>
-<span class="mi">3</span>  Sara    <span class="mi">30</span>
-
-Luca
-Anna
-Sara
-<span class="nb">KeyError</span>: <span class="mi">2</span></code></pre>
-<p>L'indice 2 (Marco) è stato rimosso dal filtro, ma gli indici originali 0, 1, 3 sono rimasti.</p>
-<p><strong>Perché è sbagliato:</strong> Quando si filtra un DataFrame, il risultato mantiene gli indici originali. Il DataFrame filtrato ha indici <code>[0, 1, 3]</code>, non <code>[0, 1, 2]</code>. Usare <code>.loc[2]</code> cerca l'indice con etichetta <code>2</code>, che non esiste nel DataFrame filtrato.</p>
+<pre><code>L ha preso u
+A ha preso n
+M ha preso a</code></pre>
+<p>Python non dà errore, ma i risultati sono completamente sbagliati: <code>elemento</code> è una stringa (la chiave), e <code>elemento[0]</code> e <code>elemento[1]</code> sono i primi due caratteri della stringa.</p>
+<p><strong>Perché è sbagliato:</strong> <code>.keys()</code> restituisce solo le chiavi, <code>.values()</code> solo i valori. Per ottenere coppie (chiave, valore) bisogna usare <code>.items()</code>, che restituisce tuple <code>(chiave, valore)</code>.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<pre><code>voti <span class="op">=</span> {<span class="st">&quot;Luca&quot;</span>: <span class="mi">28</span>, <span class="st">&quot;Anna&quot;</span>: <span class="mi">30</span>, <span class="st">&quot;Marco&quot;</span>: <span class="mi">25</span>}
 
-df <span class="op">=</span> pd.DataFrame({
-    <span class="st">&quot;nome&quot;</span>: [<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Sara&quot;</span>, <span class="st">&quot;Giulia&quot;</span>],
-    <span class="st">&quot;voto&quot;</span>: [<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">30</span>, <span class="mi">22</span>]
-})
-
-bravi <span class="op">=</span> df[df[<span class="st">&quot;voto&quot;</span>] <span class="op">&gt;</span><span class="op">=</span> <span class="mi">28</span>].reset_index(drop<span class="op">=</span><span class="kw">True</span>)
-<span class="nb">print</span>(bravi)
-<span class="cm">#    nome  voto</span>
-<span class="cm"># 0  Luca    28</span>
-<span class="cm"># 1  Anna    30</span>
-<span class="cm"># 2  Sara    30</span>
-
-<span class="cm"># Ora gli indici sono 0, 1, 2 e l&#x27;accesso è prevedibile</span>
-<span class="nb">print</span>(bravi.loc[<span class="mi">2</span>])  <span class="cm"># Sara, voto 30</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Dopo un filtro su un DataFrame, usa <code>.reset_index(drop=True)</code> per riallineare gli indici da 0 ed evitare <code>KeyError</code> con <code>.loc[]</code>.</p>
+<span class="cm"># .items() restituisce coppie (chiave, valore)</span>
+<span class="kw">for</span> nome, voto <span class="kw">in</span> voti.items():
+    <span class="nb">print</span>(<span class="st">f&quot;{nome} ha preso {voto}&quot;</span>)</code></pre>
+<p><strong>Regola da ricordare:</strong> Usa <code>.items()</code> per iterare su coppie chiave-valore, <code>.keys()</code> per le sole chiavi e <code>.values()</code> per i soli valori.</p>
 <hr>
 <nav class="bottom-nav"><span></span><span><a href="../index.html">Home</a></span><span></span></nav>
 </body>

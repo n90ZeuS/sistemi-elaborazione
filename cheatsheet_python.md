@@ -497,7 +497,7 @@ campi: list[str] = [c.strip() for c in riga.strip().split(",")]
 
 ---
 
-## 6. Dizionari, set e mutabilità (T12)
+## 6. Dizionari, set e mutabilità (T17)
 
 ### Creare dizionari
 
@@ -647,7 +647,7 @@ iniziali: set[str] = {nome[0] for nome in nomi}
 
 ---
 
-## 7. Funzioni — fondamenti (T13)
+## 7. Funzioni — fondamenti (T12)
 
 ### Definire e chiamare una funzione
 
@@ -765,7 +765,7 @@ def deviazione_standard(valori: list[float], campione: bool = True) -> float:
 
 ---
 
-## 8. Funzioni avanzate e moduli (T14)
+## 8. Funzioni avanzate e moduli (T19)
 
 ### Funzioni come oggetti
 
@@ -895,7 +895,7 @@ from mio_progetto.utils import pulisci_dati
 
 ---
 
-## 9. File, dati e gestione errori (T15)
+## 9. File, dati e gestione errori (T18)
 
 ### Leggere un file di testo
 
@@ -1047,7 +1047,7 @@ def calcola_media(voti: list[int]) -> float:
 
 ---
 
-## 10. Programmazione a oggetti (T16)
+## 10. Programmazione a oggetti (T13)
 
 ### Definire una classe
 
@@ -1184,7 +1184,7 @@ class Dipartimento:
 
 ---
 
-## 11. NumPy, Pandas e visualizzazione (T17)
+## 11. NumPy, Pandas e visualizzazione (T20)
 
 ### NumPy — creare array
 

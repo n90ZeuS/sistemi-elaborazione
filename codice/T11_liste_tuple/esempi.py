@@ -316,10 +316,6 @@ assert s1_aggiornato.media == 29.0
 print(f"  s1 = {s1}")
 print(f"  s1._replace(media=29.0) = {s1_aggiornato}")
 
-# Conversione a dizionario
-assert s1._asdict() == {"nome": "Alice", "matricola": "0001234", "media": 28.5}
-print(f"  s1._asdict() = {s1._asdict()}")
-
 # Lista di studenti
 classe: list[Studente] = [
     Studente("Alice", "001", 28.5),
@@ -329,7 +325,11 @@ classe: list[Studente] = [
 ]
 
 # Ordinare per media
-per_media: list[Studente] = sorted(classe, key=lambda s: s.media, reverse=True)
+def media_di(s: Studente) -> float:
+    return s.media
+
+
+per_media: list[Studente] = sorted(classe, key=media_di, reverse=True)
 print(f"\n  Classifica per media:")
 for pos, stud in enumerate(per_media, start=1):
     print(f"    {pos}. {stud.nome} — media: {stud.media}")
@@ -423,3 +423,17 @@ print(f"  Iniziali: {'.'.join(iniziali)}.")  # Iniziali: M.L.B.
 
 
 print("\nTutti gli assert passati — esempi T11 completati con successo!")
+
+
+# =====================================================================
+# FUORI PROGRAMMA — non fa parte del programma d'esame
+# =====================================================================
+print("\n--- Fuori programma: named tuple e dizionari ---")
+
+# Conversione a dizionario
+assert s1._asdict() == {"nome": "Alice", "matricola": "0001234", "media": 28.5}
+print(f"  s1._asdict() = {s1._asdict()}")
+
+# Le tuple possono essere chiavi di dizionario
+posizioni: dict[tuple[int, int], str] = {(0, 0): "origine", (1, 0): "destra"}
+assert posizioni[(1, 0)] == "destra"

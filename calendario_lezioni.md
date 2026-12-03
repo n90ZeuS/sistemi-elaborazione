@@ -92,7 +92,7 @@
 
 ### T05 — Rappresentazione dei dati
 
-**Quando:** venerdì 4 dicembre 2026, 12:30-14:30 — B - Complesso Piovego
+**Quando:** mercoledì 16 dicembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
 
 **Argomenti dal programma:** §1.4
 
@@ -133,7 +133,7 @@
 
 ---
 
-## Blocco tematico — Python, strutture dati e librerie
+## Blocco tematico — Programmazione in Python
 
 *Le sezioni qui sotto sono raggruppate per tema, non in ordine cronologico. L'ordine reale di svolgimento è nello schema in fondo alla pagina.*
 
@@ -264,32 +264,11 @@
 
 ---
 
-### T12 — Dizionari, set e mutabilità
-
-**Quando:** venerdì 6 novembre 2026, 12:30-14:30 — B - Complesso Piovego
-
-**Argomenti dal programma:** §2.3.3, §2.3.4, §2.3.5
-
-| Tema | Contenuto |
-|------|-----------|
-| Dizionari | Coppie chiave-valore, accesso O(1). Hash table sotto il cofano. Perché le chiavi devono essere immutabili |
-| Metodi dei dizionari | `get()` con default, `keys()`, `values()`, `items()`, `update()`, `pop()` |
-| `defaultdict` e `Counter` | Dal modulo `collections`: strumenti potentissimi per conteggi e raggruppamenti |
-| Set | Insiemi matematici in Python. Operazioni: `\|`, `&`, `-`, `^`. Test di appartenenza O(1) |
-| Dict e set comprehension | `{k: v for ...}`, `{x for ...}`; normalizzare categorie, da CSV a dizionari |
-| Mutabilità vs immutabilità | Mutabili: list, dict, set. Immutabili: int, float, str, tuple, frozenset. Perché importa: side effect, chiavi dizionario, prevedibilità |
-| Scegliere la struttura giusta | Lista vs tupla vs dizionario vs set: regola del "meno potente che risolve il problema" |
-| Cenni sulla complessità | Perché `x in set` è O(1) e `x in list` è O(n) — introduzione informale alla notazione Big O. Perché conta quando i dati crescono |
-
-**Live coding:** analisi di frequenza delle parole in un testo usando `Counter`. Operazioni insiemistiche su due gruppi di studenti (iscritti a due corsi diversi: chi segue entrambi? chi solo uno?).
-
----
-
 ### 🖥️ L03 — Strutture dati
 
 **Quando:** giovedì 12 novembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
 
-**Prerequisiti frontali:** T11, T12
+**Prerequisiti frontali:** T11
 
 | Attività | Descrizione |
 |----------|-------------|
@@ -297,11 +276,11 @@
 | Esercizi 1-3 | L'appello di Statistica; Come arrivate in aula; La sessione invernale |
 | Extra 1-5 (a casa) | La coda in mensa; Chi segue cosa; Il libretto; Scuola di provenienza ed esito; Ore di studio |
 | Challenge a scelta | Mercati e finanza: Il portafoglio; Sport: Il campionato; Imprese e marketing: Il negozio online; Salute e scienza: Lo studio clinico; Caso e probabilità: Il tavolo da gioco |
-| Soluzioni | All'inizio della lezione T14 |
+| Soluzioni | All'inizio della lezione T19 |
 
 ---
 
-### T13 — Funzioni: fondamenti
+### T12 — Funzioni: fondamenti
 
 **Quando:** mercoledì 11 novembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
 
@@ -320,31 +299,11 @@
 
 ---
 
-### T14 — Funzioni avanzate, moduli e ambienti
-
-**Quando:** mercoledì 18 novembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
-
-**Argomenti dal programma:** §2.4.5, §2.4.6
-
-| Tema | Contenuto |
-|------|-----------|
-| Funzioni come oggetti | Funzioni di prima classe: assegnare a variabili, passare come argomenti |
-| Lambda | Funzioni anonime: `lambda x: x**2`. Quando usarle (argomento di `sorted`, `map`, `filter`) e quando no |
-| `sorted()` con `key=` | Pattern potentissimo: ordinare per criterio personalizzato |
-| `map()`, `filter()` | Strumenti funzionali, confronto con comprehension (in Python le comprehension sono generalmente preferite) |
-| Moduli e `import` | Un file .py è un modulo. `import`, `from ... import`, alias. La libreria standard ("batteries included") |
-| Pacchetti esterni e `pip` | PyPI (500.000+ pacchetti). `pip install` |
-| Virtual environment | Perché servono, come crearli e usarli. `requirements.txt` per la riproducibilità |
-
-**Live coding:** usare `sorted()` con `key=lambda` per ordinare dati complessi. Creare un modulo con funzioni statistiche e importarlo.
-
----
-
 ### 🖥️ L04 — Funzioni e modularità
 
 **Quando:** giovedì 19 novembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
 
-**Prerequisiti frontali:** T13, T14
+**Prerequisiti frontali:** T12
 
 | Attività | Descrizione |
 |----------|-------------|
@@ -352,48 +311,13 @@
 | Esercizi 1-4 | Esito dell'esame; Media ponderata; Media e varianza a mano; Tempi di viaggio |
 | Esercizi 5-8 | Quanto manca all'esame; Classifica del corso; Come arrivate in università; Frequentanti e non frequentanti |
 | Challenge a scelta | Mercati e finanza: Rischio e rendimento; Sport: Il passo gara; Imprese e marketing: Margini e sconti; Salute e scienza: Le variazioni di pressione; Caso e probabilità: Tanti lanci |
-| Soluzioni | All'inizio della lezione T15 |
+| Soluzioni | All'inizio della lezione T18 |
 
 ---
 
-### T15 — File, dati e gestione degli errori
+### T13 — Programmazione orientata agli oggetti
 
 **Quando:** mercoledì 25 novembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
-
-**Argomenti dal programma:** §2.5.1, §2.5.2, §2.5.3, §2.5.4
-
-| Tema | Contenuto |
-|------|-----------|
-| Aprire file | `open()`, modalità (`r`, `w`, `a`), encoding. Il context manager `with` — sempre |
-| Leggere e scrivere | `read()`, `readline()`, iterazione riga per riga, `write()` |
-| `pathlib` | Percorsi cross-platform moderni: `Path("dati") / "file.csv"` |
-| CSV | Modulo `csv`, `DictReader`, separatori europei (`;`). Anticipazione: Pandas semplificherà tutto |
-| JSON | `json.load()`, `json.dump()`. Corrispondenza tipi JSON ↔ Python. Uso con API |
-| Eccezioni | `try/except`: catturare errori specifici. Gerarchia delle eccezioni |
-| Best practice | EAFP vs LBYL. `else` e `finally`. `raise` per validare input. Mai `except Exception:` generico |
-
-**Live coding:** leggere un CSV reale (con problemi: encoding sbagliato, righe mancanti, valori anomali), gestire ogni errore con try/except, produrre un report pulito.
-
----
-
-### 🖥️ L05 — File e gestione dati
-
-**Quando:** giovedì 10 dicembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
-
-**Prerequisiti frontali:** T15
-
-| Attività | Descrizione |
-|----------|-------------|
-| Esercizi 1-4 | Commenti al corso; Le parole più usate; Gli esiti dell'appello; Il verbale d'esame |
-| Esercizi 5-8 | Il registro delle spese; Il sondaggio in JSON; Un appello con errori; Configurazione in JSON |
-| Challenge a scelta | Mercati e finanza: Il portafoglio: prezzi da file; Sport: Il campionato: tempi da file; Imprese e marketing: Il negozio online: ordini da file; Salute e scienza: Lo studio clinico: misure da file; Caso e probabilità: Il tavolo da gioco: lanci da file |
-| Soluzioni | All'inizio della lezione T17 |
-
----
-
-### T16 — Programmazione orientata agli oggetti
-
-**Quando:** mercoledì 9 dicembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
 
 **Argomenti dal programma:** §2.6
 
@@ -411,28 +335,150 @@
 
 ---
 
-### 🖥️ L06 — Classi e oggetti
+### T14 — Esercitazione: facsimile d'esame
 
-**Quando:** giovedì 17 dicembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+**Quando:** venerdì 4 dicembre 2026, 12:30-14:30 — B - Complesso Piovego
 
-**Prerequisiti frontali:** T16
+Lezione di soli esercizi: un facsimile d'esame (tre esercizi da 10 punti: una classe, liste e stringhe, un algoritmo) risolto insieme in aula.
+---
+
+### 🖥️ L05 — Classi e oggetti
+
+**Quando:** giovedì 10 dicembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+
+**Prerequisiti frontali:** T13
 
 | Attività | Descrizione |
 |----------|-------------|
 | Esercizi 1-4 | Un esame del libretto; La tessera della mensa; La coda in segreteria; La graduatoria Erasmus |
 | Esercizi 5-8 | Un campione di misure; Il libretto: un oggetto che contiene oggetti; Abbonamenti ai mezzi pubblici; La biblioteca di dipartimento |
 | Challenge a scelta | Mercati e finanza: Il portafoglio a oggetti; Sport: Il campionato a oggetti; Imprese e marketing: Il negozio online a oggetti; Salute e scienza: Lo studio clinico a oggetti; Caso e probabilità: Il tavolo da gioco a oggetti |
-| Soluzioni | All'inizio del laboratorio L07 |
+| Soluzioni | All'inizio del laboratorio L10 |
 
 ---
 
-### T17 — NumPy, Pandas e visualizzazione
+### T15 — Cicli annidati e ordinamento
 
-**Quando:** mercoledì 16 dicembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
+**Quando:** mercoledì 9 dicembre 2026, 10:30-12:30 — P1 - Ricci Curbastro
+
+**Argomenti dal programma:** §2.2.5
+
+| Tema | Contenuto |
+|------|-----------|
+| Ciclo dentro ciclo | Quante volte gira il corpo: n·m, n·(n−1)/2 |
+| Coppie | Tutte le coppie, coppie senza ripetizioni (`j` da `i + 1`) |
+| Tabelle | Liste di liste: righe e colonne, somme per riga e per colonna |
+| Selection sort | Cerca il minimo della parte non ordinata e lo mette in testa |
+| Bubble sort | Scambi tra elementi vicini, uscita anticipata se non ci sono scambi |
+| Insertion sort | Inserisce ogni elemento al suo posto nella parte già ordinata |
+| In pratica | Stesso risultato di `sorted()` e `.sort()` |
+
+---
+
+### 🖥️ L06 — Cicli annidati e ordinamento
+
+**Quando:** giovedì 17 dicembre 2026, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+
+**Prerequisiti frontali:** T15
+
+Riscaldamento sui cicli annidati, esercizi in aula sugli algoritmi di ordinamento, challenge a scelta tra i 5 temi, extra a casa con soluzione.
+
+---
+
+### 🖥️ L07 — Simulazione d'esame
+
+**Quando:** giovedì 7 gennaio 2027, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+
+**Prerequisiti frontali:** T15
+
+Simulazione d'esame in condizioni reali: tre esercizi da 10 punti, un'ora e mezza. *Materiale in preparazione.*
+
+---
+
+### T16 — Correzione della simulazione d'esame
+
+**Quando:** mercoledì 13 gennaio 2027, 10:30-12:30 — P1 - Ricci Curbastro
+
+Ultima lezione: correzione in aula della simulazione del 7 gennaio. *Materiale in preparazione.*
+
+---
+
+### 🖥️ L08 — Ripasso d'esame
+
+**Quando:** giovedì 14 gennaio 2027, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+
+**Prerequisiti frontali:** T16
+
+Ripasso mirato dopo la correzione della simulazione: riscaldamento «trova l'errore» sugli errori più frequenti, poi tre blocchi di esercizi in stile esame (classi; liste e stringhe; algoritmi). Ognuno lavora sul blocco dove ha preso meno punti. Soluzioni online. *Materiale in preparazione.*
+
+---
+
+## Materiale extra — fuori programma
+
+*Lezioni e laboratori non presentati in aula e senza data: restano disponibili come materiale aggiuntivo e non fanno parte del programma d'esame.*
+
+---
+
+### T17 — Dizionari, set e mutabilità
+
+**Argomenti dal programma:** §2.3.3, §2.3.4, §2.3.5
+
+| Tema | Contenuto |
+|------|-----------|
+| Dizionari | Coppie chiave-valore, accesso O(1). Hash table sotto il cofano. Perché le chiavi devono essere immutabili |
+| Metodi dei dizionari | `get()` con default, `keys()`, `values()`, `items()`, `update()`, `pop()` |
+| `defaultdict` e `Counter` | Dal modulo `collections`: strumenti potentissimi per conteggi e raggruppamenti |
+| Set | Insiemi matematici in Python. Operazioni: `\|`, `&`, `-`, `^`. Test di appartenenza O(1) |
+| Dict e set comprehension | `{k: v for ...}`, `{x for ...}`; normalizzare categorie, da CSV a dizionari |
+| Mutabilità vs immutabilità | Mutabili: list, dict, set. Immutabili: int, float, str, tuple, frozenset. Perché importa: side effect, chiavi dizionario, prevedibilità |
+| Scegliere la struttura giusta | Lista vs tupla vs dizionario vs set: regola del "meno potente che risolve il problema" |
+| Cenni sulla complessità | Perché `x in set` è O(1) e `x in list` è O(n) — introduzione informale alla notazione Big O. Perché conta quando i dati crescono |
+
+**Live coding:** analisi di frequenza delle parole in un testo usando `Counter`. Operazioni insiemistiche su due gruppi di studenti (iscritti a due corsi diversi: chi segue entrambi? chi solo uno?).
+
+---
+
+### T18 — File, dati e gestione degli errori
+
+**Argomenti dal programma:** §2.5.1, §2.5.2, §2.5.3, §2.5.4
+
+| Tema | Contenuto |
+|------|-----------|
+| Aprire file | `open()`, modalità (`r`, `w`, `a`), encoding. Il context manager `with` — sempre |
+| Leggere e scrivere | `read()`, `readline()`, iterazione riga per riga, `write()` |
+| `pathlib` | Percorsi cross-platform moderni: `Path("dati") / "file.csv"` |
+| CSV | Modulo `csv`, `DictReader`, separatori europei (`;`). Anticipazione: Pandas semplificherà tutto |
+| JSON | `json.load()`, `json.dump()`. Corrispondenza tipi JSON ↔ Python. Uso con API |
+| Eccezioni | `try/except`: catturare errori specifici. Gerarchia delle eccezioni |
+| Best practice | EAFP vs LBYL. `else` e `finally`. `raise` per validare input. Mai `except Exception:` generico |
+
+**Live coding:** leggere un CSV reale (con problemi: encoding sbagliato, righe mancanti, valori anomali), gestire ogni errore con try/except, produrre un report pulito.
+
+---
+
+### T19 — Funzioni avanzate, moduli e ambienti
+
+**Argomenti dal programma:** §2.4.5, §2.4.6
+
+| Tema | Contenuto |
+|------|-----------|
+| Funzioni come oggetti | Funzioni di prima classe: assegnare a variabili, passare come argomenti |
+| Lambda | Funzioni anonime: `lambda x: x**2`. Quando usarle (argomento di `sorted`, `map`, `filter`) e quando no |
+| `sorted()` con `key=` | Pattern potentissimo: ordinare per criterio personalizzato |
+| `map()`, `filter()` | Strumenti funzionali, confronto con comprehension (in Python le comprehension sono generalmente preferite) |
+| Moduli e `import` | Un file .py è un modulo. `import`, `from ... import`, alias. La libreria standard ("batteries included") |
+| Pacchetti esterni e `pip` | PyPI (500.000+ pacchetti). `pip install` |
+| Virtual environment | Perché servono, come crearli e usarli. `requirements.txt` per la riproducibilità |
+
+**Live coding:** usare `sorted()` con `key=lambda` per ordinare dati complessi. Creare un modulo con funzioni statistiche e importarlo.
+
+---
+
+### T20 — NumPy, Pandas e visualizzazione
 
 **Argomenti dal programma:** §2.7.1, §2.7.2, §2.7.3, §2.7.4 (cenni), §2.8 (cenni), §2.9 (consolidamento)
 
-*Questa è la lezione più densa: il ritmo è volutamente rapido perché gli studenti hanno ormai le basi per assorbire concetti nuovi velocemente. Il laboratorio 7 e 8 daranno il tempo di praticare.*
+*Questa è la lezione più densa: il ritmo è volutamente rapido perché gli studenti hanno ormai le basi per assorbire concetti nuovi velocemente. Il laboratorio 10 e 8 daranno il tempo di praticare.*
 
 | Tema | Contenuto |
 |------|-----------|
@@ -463,26 +509,35 @@
 
 ---
 
-### 🖥️ L07 — NumPy e Pandas
+### 🖥️ L09 — File e gestione dati
 
-**Quando:** giovedì 7 gennaio 2027, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
+**Prerequisiti frontali:** T18
 
-**Prerequisiti frontali:** T17
+| Attività | Descrizione |
+|----------|-------------|
+| Esercizi 1-4 | Commenti al corso; Le parole più usate; Gli esiti dell'appello; Il verbale d'esame |
+| Esercizi 5-8 | Il registro delle spese; Il sondaggio in JSON; Un appello con errori; Configurazione in JSON |
+| Challenge a scelta | Mercati e finanza: Il portafoglio: prezzi da file; Sport: Il campionato: tempi da file; Imprese e marketing: Il negozio online: ordini da file; Salute e scienza: Lo studio clinico: misure da file; Caso e probabilità: Il tavolo da gioco: lanci da file |
+| Soluzioni | All'inizio della lezione T20 |
+
+---
+
+### 🖥️ L10 — NumPy e Pandas
+
+**Prerequisiti frontali:** T20
 
 | Attività | Descrizione |
 |----------|-------------|
 | Esercizi 1-4 | I voti in un array; Le ore di studio; Altezze simulate; Rispondere a caso |
 | Esercizi 5-8 | Il libretto in un DataFrame; Esplorare un CSV; Pulire un questionario; Gli esami del primo anno |
 | Challenge a scelta | Mercati e finanza: Il portafoglio simulato; Sport: La gara simulata; Imprese e marketing: Un mese di vendite; Salute e scienza: Lo studio simulato; Caso e probabilità: Dadi e porte |
-| Soluzioni | All'inizio del laboratorio L08 |
+| Soluzioni | All'inizio del laboratorio L11 |
 
 ---
 
-### 🖥️ L08 — Visualizzazione e progetto riepilogativo
+### 🖥️ L11 — Visualizzazione e progetto riepilogativo
 
-**Quando:** giovedì 14 gennaio 2027, 12:30-14:30 e 14:30-16:30 — SC140 (due turni)
-
-**Prerequisiti frontali:** T17
+**Prerequisiti frontali:** T20
 
 | Attività | Descrizione |
 |----------|-------------|
@@ -512,19 +567,19 @@
 | 9 | mer 28/10 | Frontale | **T10** Stringhe | P1 - Ricci Curbastro |
 | 10 | gio 29/10 | **Lab** | **L02** Cicli e stringhe | SC140 |
 | 11 | mer 04/11 | Frontale | **T11** Liste e tuple | P1 - Ricci Curbastro |
-| 12 | ven 06/11 | Frontale | **T12** Dizionari, set e mutabilità | B - Complesso Piovego |
-| 13 | mer 11/11 | Frontale | **T13** Funzioni: fondamenti | P1 - Ricci Curbastro |
+| 12 | ven 06/11 | — | *riserva* | B - Complesso Piovego |
+| 13 | mer 11/11 | Frontale | **T12** Funzioni: fondamenti | P1 - Ricci Curbastro |
 | 14 | gio 12/11 | **Lab** | **L03** Strutture dati | SC140 |
-| 15 | mer 18/11 | Frontale | **T14** Funzioni avanzate, moduli e ambienti | P1 - Ricci Curbastro |
+| 15 | mer 18/11 | — | *riserva* | P1 - Ricci Curbastro |
 | 16 | gio 19/11 | **Lab** | **L04** Funzioni e modularità | SC140 |
-| 17 | mer 25/11 | Frontale | **T15** File, dati e gestione degli errori | P1 - Ricci Curbastro |
+| 17 | mer 25/11 | Frontale | **T13** Programmazione orientata agli oggetti | P1 - Ricci Curbastro |
 | 18 | mer 02/12 | Frontale | **T04** Sistemi operativi e software di sistema | P1 - Ricci Curbastro |
-| 19 | ven 04/12 | Frontale | **T05** Rappresentazione dei dati | B - Complesso Piovego |
-| 20 | mer 09/12 | Frontale | **T16** Programmazione orientata agli oggetti | P1 - Ricci Curbastro |
-| 21 | gio 10/12 | **Lab** | **L05** File e gestione dati | SC140 |
-| 22 | mer 16/12 | Frontale | **T17** NumPy, Pandas e visualizzazione | P1 - Ricci Curbastro |
-| 23 | gio 17/12 | **Lab** | **L06** Classi e oggetti | SC140 |
-| 24 | mer 23/12 | — | *riserva / recupero* | P1 - Ricci Curbastro |
-| 25 | gio 07/01 | **Lab** | **L07** NumPy e Pandas | SC140 |
-| 26 | mer 13/01 | — | *riserva / recupero* | P1 - Ricci Curbastro |
-| 27 | gio 14/01 | **Lab** | **L08** Visualizzazione e progetto riepilogativo | SC140 |
+| 19 | ven 04/12 | Frontale | **T14** Esercitazione: facsimile d'esame | B - Complesso Piovego |
+| 20 | mer 09/12 | Frontale | **T15** Cicli annidati e ordinamento | P1 - Ricci Curbastro |
+| 21 | gio 10/12 | **Lab** | **L05** Classi e oggetti | SC140 |
+| 22 | mer 16/12 | Frontale | **T05** Rappresentazione dei dati | P1 - Ricci Curbastro |
+| 23 | gio 17/12 | **Lab** | **L06** Cicli annidati e ordinamento | SC140 |
+| 24 | mer 23/12 | — | *annullata* | P1 - Ricci Curbastro |
+| 25 | gio 07/01 | **Lab** | **L07** Simulazione d'esame | SC140 |
+| 26 | mer 13/01 | Frontale | **T16** Correzione della simulazione d'esame | P1 - Ricci Curbastro |
+| 27 | gio 14/01 | **Lab** | **L08** Ripasso d'esame | SC140 |

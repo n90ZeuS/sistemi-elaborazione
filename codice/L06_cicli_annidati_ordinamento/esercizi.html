@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L06_cicli_annidati_ordinamento/esercizi.py — Sistemi di Elaborazione</title>
+    <style>
+:root {
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-dark: #1e40af;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+nav.top-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.top-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.top-nav a:hover { text-decoration: underline; }
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 0.2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+h4 { font-size: 1.05rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+
+p { margin-bottom: 0.8rem; }
+
+ul, ol { margin-left: 1.5rem; margin-bottom: 0.8rem; }
+li { margin-bottom: 0.3rem; }
+
+code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace;
+    font-size: 0.88em;
+    background: var(--bg-alt);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* Syntax highlighting (monokai-inspired) */
+.kw { color: #f92672; }       /* keywords */
+.fn { color: #a6e22e; }       /* function names */
+.st { color: #e6db74; }       /* strings */
+.cm { color: #75715e; }       /* comments */
+.nb { color: #66d9ef; }       /* builtins */
+.mi { color: #ae81ff; }       /* numbers */
+.op { color: #f8f8f2; }       /* operators */
+.dc { color: #a6e22e; }       /* decorators */
+
+blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    border-radius: 0 4px 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+th {
+    background: var(--accent-dark);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover { background: var(--bg-alt); }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 2rem 0;
+}
+
+a { color: var(--accent); }
+a.link-soluzione { display: inline-block; font-size: 0.85em; font-weight: 600; padding: 0.15em 0.8em; border: 1.5px solid var(--accent); border-radius: 999px; text-decoration: none; }
+a.link-soluzione:hover { background: var(--accent); color: #fff; }
+[id^="sol-"] { scroll-margin-top: 1.5em; }
+[id^="sol-"]:target { background: #fef3c7; font-weight: 700; }
+
+.download-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.download-link:hover { background: var(--accent-dark); }
+
+nav.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.bottom-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.bottom-nav a:hover { text-decoration: underline; }
+
+@media print {
+    nav.top-nav, nav.bottom-nav, .download-link { display: none; }
+    body { max-width: none; padding: 0; }
+    pre, table, blockquote { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="../../dispense/laboratori/L06_cicli_annidati_ordinamento.html">Dispensa</a> &bull; <a href="../../presentazioni/L06_cicli_annidati_ordinamento.html">Presentazione</a></nav>
+<h1>L06_cicli_annidati_ordinamento/esercizi.py</h1>
+<a class="download-link" href="esercizi.py" download>Scarica file .py</a>
+<pre><code><span class="cm"># L06 — Cicli annidati e ordinamento</span>
+<span class="cm"># Soluzioni degli esercizi del laboratorio 06</span>
+<span class="cm"># (riscaldamento, quattro esercizi, challenge a scelta ed esercizi extra)</span>
+<span class="cm">#</span>
+<span class="cm"># Ogni esercizio corrisponde a un file della traccia (nome tra parentesi).</span>
+<span class="cm"># Per provarne uno solo, copiatelo in un file a parte.</span>
+<span class="cm"># Tutti i programmi stampano risultati fissi: non serve input().</span>
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-riscaldamento"># RISCALDAMENTO: quindici passi su cicli annidati, tabelle e scambi — riscaldamento.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Riscaldamento ---&quot;</span>)
+
+<span class="cm"># Passo 1 — Tutte le coppie di due liste</span>
+studenti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>]
+turni: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;mattina&quot;</span>, <span class="st">&quot;pomeriggio&quot;</span>]
+<span class="kw">for</span> studente <span class="kw">in</span> studenti:          <span class="cm"># ciclo esterno</span>
+    <span class="kw">for</span> turno <span class="kw">in</span> turni:            <span class="cm"># ciclo interno</span>
+        <span class="nb">print</span>(<span class="st">f&quot;{studente} - {turno}&quot;</span>)
+
+<span class="cm"># Passo 2 — Quante volte gira il corpo</span>
+studenti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>]
+turni: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;mattina&quot;</span>, <span class="st">&quot;pomeriggio&quot;</span>]
+volte: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> studente <span class="kw">in</span> studenti:
+    <span class="kw">for</span> turno <span class="kw">in</span> turni:
+        volte <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>                 <span class="cm"># il corpo gira una volta per ogni coppia</span>
+<span class="nb">print</span>(<span class="st">f&quot;Il corpo gira {volte} volte&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;{len(studenti)} * {len(turni)} = {len(studenti) * len(turni)}&quot;</span>)
+
+<span class="cm"># Passo 3 — Una lista con sé stessa</span>
+tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">12.5</span>, <span class="mi">30.0</span>, <span class="mi">14.0</span>]
+<span class="kw">for</span> a <span class="kw">in</span> tempi:
+    <span class="kw">for</span> b <span class="kw">in</span> tempi:
+        <span class="nb">print</span>(<span class="st">f&quot;{a} e {b}: differenza {abs(a - b):.2f}&quot;</span>)
+
+<span class="cm"># Passo 4 — Coppie senza ripetizioni</span>
+tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">12.5</span>, <span class="mi">30.0</span>, <span class="mi">14.0</span>]
+n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(tempi)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):      <span class="cm"># j parte da i + 1</span>
+        <span class="nb">print</span>(<span class="st">f&quot;{tempi[i]} e {tempi[j]}: differenza {abs(tempi[i] - tempi[j]):.2f}&quot;</span>)
+
+<span class="cm"># Passo 5 — Contare le coppie</span>
+n: <span class="nb">int</span> <span class="op">=</span> <span class="mi">6</span>
+coppie: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+        coppie <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+<span class="nb">print</span>(<span class="st">f&quot;{coppie} coppie, formula {n * (n - 1) // 2}&quot;</span>)
+
+<span class="cm"># Passo 6 — La coppia più vicina</span>
+tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">35.0</span>, <span class="mi">12.0</span>, <span class="mi">50.0</span>, <span class="mi">20.0</span>, <span class="mi">41.0</span>]
+migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(tempi[<span class="mi">0</span>] <span class="op">-</span> tempi[<span class="mi">1</span>])   <span class="cm"># prima coppia</span>
+coppia: <span class="nb">tuple</span>[<span class="nb">float</span>, <span class="nb">float</span>] <span class="op">=</span> (tempi[<span class="mi">0</span>], tempi[<span class="mi">1</span>])
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tempi)):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(tempi)):
+        differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(tempi[i] <span class="op">-</span> tempi[j])
+        <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:    <span class="cm"># trovata una coppia più vicina</span>
+            migliore <span class="op">=</span> differenza
+            coppia <span class="op">=</span> (tempi[i], tempi[j])
+<span class="nb">print</span>(<span class="st">f&quot;Coppia più vicina: {coppia}, differenza {migliore:.2f}&quot;</span>)
+
+<span class="cm"># Passo 7 — Una tabella è una lista di liste</span>
+voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>],
+                         [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>],
+                         [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="nb">print</span>(voti[<span class="mi">1</span>])                      <span class="cm"># una riga intera</span>
+<span class="nb">print</span>(voti[<span class="mi">1</span>][<span class="mi">2</span>])                   <span class="cm"># riga 1, colonna 2</span>
+<span class="nb">print</span>(<span class="st">f&quot;{len(voti)} righe, {len(voti[0])} colonne&quot;</span>)
+<span class="kw">for</span> riga <span class="kw">in</span> voti:
+    <span class="nb">print</span>(riga)
+
+<span class="cm"># Passo 8 — Somma e media per riga</span>
+voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="kw">for</span> riga <span class="kw">in</span> voti:
+    somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>                 <span class="cm"># si azzera a ogni riga</span>
+    <span class="kw">for</span> v <span class="kw">in</span> riga:
+        somma <span class="op">+</span><span class="op">=</span> v
+    <span class="nb">print</span>(<span class="st">f&quot;Somma {somma}, media {somma / len(riga):.2f}&quot;</span>)
+
+<span class="cm"># Passo 9 — Somma e media per colonna</span>
+voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti[<span class="mi">0</span>])):       <span class="cm"># c = indice di colonna</span>
+    somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> riga <span class="kw">in</span> voti:
+        somma <span class="op">+</span><span class="op">=</span> riga[c]            <span class="cm"># l&#x27;elemento di colonna c</span>
+    <span class="nb">print</span>(<span class="st">f&quot;Colonna {c}: media {somma / len(voti):.2f}&quot;</span>)
+
+<span class="cm"># Passo 10 — Il massimo di una tabella</span>
+voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+massimo: <span class="nb">int</span> <span class="op">=</span> voti[<span class="mi">0</span>][<span class="mi">0</span>]
+riga_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+col_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> r <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti)):
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti[r])):
+        <span class="kw">if</span> voti[r][c] <span class="op">&gt;</span> massimo:
+            massimo <span class="op">=</span> voti[r][c]
+            riga_max <span class="op">=</span> r
+            col_max <span class="op">=</span> c
+<span class="nb">print</span>(<span class="st">f&quot;Massimo {massimo} in riga {riga_max}, colonna {col_max}&quot;</span>)
+
+<span class="cm"># Passo 11 — Duplicati con due cicli</span>
+codici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">4012</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4105</span>]
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(codici)):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(codici)):
+        <span class="kw">if</span> codici[i] <span class="op">=</span><span class="op">=</span> codici[j]:   <span class="cm"># stesso valore in due posizioni</span>
+            <span class="nb">print</span>(<span class="st">f&quot;{codici[i]} compare in posizione {i} e {j}&quot;</span>)
+
+<span class="cm"># Passo 12 — Scambiare due elementi</span>
+valori: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">25</span>]
+valori[<span class="mi">0</span>], valori[<span class="mi">1</span>] <span class="op">=</span> valori[<span class="mi">1</span>], valori[<span class="mi">0</span>]   <span class="cm"># scambio</span>
+<span class="nb">print</span>(valori)
+
+sbagliata: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">25</span>]
+sbagliata[<span class="mi">0</span>] <span class="op">=</span> sbagliata[<span class="mi">1</span>]        <span class="cm"># il 30 è perso</span>
+sbagliata[<span class="mi">1</span>] <span class="op">=</span> sbagliata[<span class="mi">0</span>]
+<span class="nb">print</span>(sbagliata)
+
+<span class="cm"># Passo 13 — Il minimo da un punto in poi</span>
+<span class="kw">def</span> <span class="fn">indice_minimo</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>], inizio: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Restituisce la posizione del minimo da inizio in poi.&quot;&quot;&quot;</span>
+    pos: <span class="nb">int</span> <span class="op">=</span> inizio                    <span class="cm"># il minimo visto finora</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(inizio <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(valori)):
+        <span class="kw">if</span> valori[k] <span class="op">&lt;</span> valori[pos]:
+            pos <span class="op">=</span> k
+    <span class="kw">return</span> pos
+
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">27</span>, <span class="mi">19</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+<span class="nb">print</span>(<span class="st">f&quot;Minimo da 0: posizione {indice_minimo(valori, 0)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Minimo da 2: posizione {indice_minimo(valori, 2)}&quot;</span>)
+p: <span class="nb">int</span> <span class="op">=</span> indice_minimo(valori, <span class="mi">0</span>)
+valori[<span class="mi">0</span>], valori[p] <span class="op">=</span> valori[p], valori[<span class="mi">0</span>]
+<span class="nb">print</span>(valori)
+
+<span class="cm"># Passo 14 — Un passaggio tra vicini</span>
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">27</span>, <span class="mi">19</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori) <span class="op">-</span> <span class="mi">1</span>):          <span class="cm"># k da 0 a n - 2</span>
+    <span class="kw">if</span> valori[k] <span class="op">&gt;</span> valori[k <span class="op">+</span> <span class="mi">1</span>]:         <span class="cm"># vicini nell&#x27;ordine sbagliato</span>
+        valori[k], valori[k <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[k <span class="op">+</span> <span class="mi">1</span>], valori[k]
+<span class="nb">print</span>(valori)
+
+<span class="cm"># Passo 15 — Inserire nel posto giusto</span>
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">19</span>, <span class="mi">27</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+k: <span class="nb">int</span> <span class="op">=</span> <span class="mi">3</span>                         <span class="cm"># i primi k elementi sono ordinati</span>
+x: <span class="nb">float</span> <span class="op">=</span> valori[k]               <span class="cm"># l&#x27;elemento da inserire</span>
+j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+<span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span> <span class="kw">and</span> valori[j] <span class="op">&gt;</span> x:    <span class="cm"># finché c&#x27;è un maggiore a sinistra</span>
+    valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[j]      <span class="cm"># lo sposto a destra</span>
+    j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> x                  <span class="cm"># il posto libero è j + 1</span>
+<span class="nb">print</span>(valori)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-coppie_vicine"># ESERCIZIO 1: I due studenti più vicini — coppie_vicine.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 1: I due studenti più vicini ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">coppia_piu_vicina</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due studenti con i voti più vicini e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> studenti[<span class="mi">0</span>][<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> studenti[<span class="mi">1</span>][<span class="mi">0</span>]
+    migliore: <span class="nb">int</span> <span class="op">=</span> <span class="nb">abs</span>(studenti[<span class="mi">0</span>][<span class="mi">1</span>] <span class="op">-</span> studenti[<span class="mi">1</span>][<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(studenti)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(studenti)):
+            differenza: <span class="nb">int</span> <span class="op">=</span> <span class="nb">abs</span>(studenti[i][<span class="mi">1</span>] <span class="op">-</span> studenti[j][<span class="mi">1</span>])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> studenti[i][<span class="mi">0</span>]
+                nome_b <span class="op">=</span> studenti[j][<span class="mi">0</span>]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">int</span>]] <span class="op">=</span> [(<span class="st">&quot;Anna&quot;</span>, <span class="mi">27</span>), (<span class="st">&quot;Marco&quot;</span>, <span class="mi">22</span>),
+                                   (<span class="st">&quot;Giulia&quot;</span>, <span class="mi">30</span>), (<span class="st">&quot;Luca&quot;</span>, <span class="mi">25</span>),
+                                   (<span class="st">&quot;Sara&quot;</span>, <span class="mi">28</span>)]
+coppie: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(studenti)):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(studenti)):
+        coppie <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+        differenza: <span class="nb">int</span> <span class="op">=</span> <span class="nb">abs</span>(studenti[i][<span class="mi">1</span>] <span class="op">-</span> studenti[j][<span class="mi">1</span>])
+        <span class="kw">if</span> differenza <span class="op">&lt;</span><span class="op">=</span> <span class="mi">2</span>:
+            <span class="nb">print</span>(<span class="st">f&quot;{studenti[i][0]} e {studenti[j][0]}: differenza {differenza}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Coppie confrontate: {coppie}&quot;</span>)
+a, b, d <span class="op">=</span> coppia_piu_vicina(studenti)
+<span class="nb">print</span>(<span class="st">f&quot;Più vicini: {a} e {b} (differenza {d})&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-tabella_voti"># ESERCIZIO 2: La tabella dei voti — tabella_voti.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 2: La tabella dei voti ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> voto <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> voto
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">posizione_massimo</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce riga e colonna del valore più alto.&quot;&quot;&quot;</span>
+    riga_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    col_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> r <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella)):
+        <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[r])):
+            <span class="kw">if</span> tabella[r][c] <span class="op">&gt;</span> tabella[riga_max][col_max]:
+                riga_max <span class="op">=</span> r
+                col_max <span class="op">=</span> c
+    <span class="kw">return</span> riga_max, col_max
+
+
+esami: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Analisi&quot;</span>, <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;Informatica&quot;</span>]
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>, <span class="st">&quot;Luca&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">23</span>, <span class="mi">27</span>, <span class="mi">25</span>],
+                            [<span class="mi">29</span>, <span class="mi">30</span>, <span class="mi">28</span>],
+                            [<span class="mi">21</span>, <span class="mi">24</span>, <span class="mi">26</span>],
+                            [<span class="mi">27</span>, <span class="mi">26</span>, <span class="mi">29</span>]]
+
+per_studente: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: {per_studente[k]:.2f}&quot;</span>)
+per_esame: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(esami)):
+    <span class="nb">print</span>(<span class="st">f&quot;{esami[k]}: {per_esame[k]:.2f}&quot;</span>)
+r, c <span class="op">=</span> posizione_massimo(tabella)
+<span class="nb">print</span>(<span class="st">f&quot;Voto massimo: {tabella[r][c]}, {nomi[r]} in {esami[c]}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Esame più difficile: {esami[per_esame.index(min(per_esame))]}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-tre_ordinamenti"># ESERCIZIO 3: Tre modi di ordinare — tre_ordinamenti.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 3: Tre modi di ordinare ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">selection_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: a ogni giro porta il minimo in posizione i.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i                       <span class="cm"># posizione del minimo da i in poi</span>
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> valori[j] <span class="op">&lt;</span> valori[pos]:
+                pos <span class="op">=</span> j
+        valori[i], valori[pos] <span class="op">=</span> valori[pos], valori[i]
+
+
+<span class="kw">def</span> <span class="fn">bubble_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: scambia i vicini fuori ordine, finché serve.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> passaggio <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        scambiato: <span class="nb">bool</span> <span class="op">=</span> <span class="kw">False</span>
+        <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span> <span class="op">-</span> passaggio):
+            <span class="kw">if</span> valori[k] <span class="op">&gt;</span> valori[k <span class="op">+</span> <span class="mi">1</span>]:
+                valori[k], valori[k <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[k <span class="op">+</span> <span class="mi">1</span>], valori[k]
+                scambiato <span class="op">=</span> <span class="kw">True</span>
+        <span class="kw">if</span> <span class="kw">not</span> scambiato:                  <span class="cm"># nessuno scambio: già ordinata</span>
+            <span class="kw">break</span>
+
+
+<span class="kw">def</span> <span class="fn">insertion_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: inserisce ogni elemento tra quelli già ordinati.&quot;&quot;&quot;</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="mi">1</span>, <span class="nb">len</span>(valori)):
+        x: <span class="nb">float</span> <span class="op">=</span> valori[k]
+        j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+        <span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span> <span class="kw">and</span> valori[j] <span class="op">&gt;</span> x:
+            valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[j]
+            j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+        valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> x
+
+
+tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">35.0</span>, <span class="mi">12.5</span>, <span class="mi">50.0</span>, <span class="mi">20.0</span>, <span class="mi">18.5</span>, <span class="mi">41.0</span>]
+copia: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> tempi.copy()
+selection_sort(copia)
+<span class="nb">print</span>(<span class="st">f&quot;selection_sort: {copia} {copia == sorted(tempi)}&quot;</span>)
+copia <span class="op">=</span> tempi.copy()
+bubble_sort(copia)
+<span class="nb">print</span>(<span class="st">f&quot;bubble_sort: {copia} {copia == sorted(tempi)}&quot;</span>)
+copia <span class="op">=</span> tempi.copy()
+insertion_sort(copia)
+<span class="nb">print</span>(<span class="st">f&quot;insertion_sort: {copia} {copia == sorted(tempi)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Originale: {tempi}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-classifica"># ESERCIZIO 4: Classifica del corso — classifica.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Esercizio 4: Classifica del corso ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto dal più grande al più piccolo.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i                       <span class="cm"># posizione del massimo da i in poi</span>
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> valori[j] <span class="op">&gt;</span> valori[pos]:    <span class="cm"># cambia solo il confronto</span>
+                pos <span class="op">=</span> j
+        valori[i], valori[pos] <span class="op">=</span> valori[pos], valori[i]
+
+
+<span class="kw">def</span> <span class="fn">ordina_per_media</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto: media decrescente.&quot;&quot;&quot;</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="mi">1</span>, <span class="nb">len</span>(studenti)):
+        s: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>] <span class="op">=</span> studenti[k]
+        j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+        <span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span> <span class="kw">and</span> studenti[j][<span class="mi">1</span>] <span class="op">&lt;</span> s[<span class="mi">1</span>]:
+            studenti[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> studenti[j]
+            j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+        studenti[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> s
+
+
+<span class="kw">def</span> <span class="fn">ordina_per_nome</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto: nome in ordine alfabetico.&quot;&quot;&quot;</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="mi">1</span>, <span class="nb">len</span>(studenti)):
+        s: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>] <span class="op">=</span> studenti[k]
+        j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+        <span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span> <span class="kw">and</span> studenti[j][<span class="mi">0</span>] <span class="op">&gt;</span> s[<span class="mi">0</span>]:
+            studenti[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> studenti[j]
+            j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+        studenti[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> s
+
+
+voti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">24</span>, <span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">27</span>, <span class="mi">22</span>]
+ordina_decrescente(voti)
+<span class="nb">print</span>(<span class="st">f&quot;Voti decrescenti: {voti}&quot;</span>)
+
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> [(<span class="st">&quot;Marco&quot;</span>, <span class="mi">26.4</span>), (<span class="st">&quot;Anna&quot;</span>, <span class="mi">28.1</span>),
+                                     (<span class="st">&quot;Sara&quot;</span>, <span class="mi">27.2</span>), (<span class="st">&quot;Luca&quot;</span>, <span class="mi">24.9</span>),
+                                     (<span class="st">&quot;Giulia&quot;</span>, <span class="mi">29.3</span>)]
+ordina_per_media(studenti)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(studenti)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {studenti[k][0]}: {studenti[k][1]:.2f}&quot;</span>)
+ordina_per_nome(studenti)
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [s[<span class="mi">0</span>] <span class="kw">for</span> s <span class="kw">in</span> studenti]
+<span class="nb">print</span>(<span class="st">f&quot;Per nome: {&#x27;, &#x27;.join(nomi)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-ch_mercati"># CHALLENGE MERCATI E FINANZA: titoli a confronto — ch_mercati.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Challenge Mercati e finanza: Titoli a confronto ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">coppia_vicina</span>(<span class="fn">nomi</span>: <span class="nb">list</span>[<span class="nb">str</span>], medie: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due nomi con le medie più vicine e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">1</span>]
+    migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[<span class="mi">0</span>] <span class="op">-</span> medie[<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(nomi)):
+            differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[i] <span class="op">-</span> medie[j])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> nomi[i]
+                nome_b <span class="op">=</span> nomi[j]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">coppie</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto: media (secondo campo) decrescente.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(coppie)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> coppie[j][<span class="mi">1</span>] <span class="op">&gt;</span> coppie[pos][<span class="mi">1</span>]:
+                pos <span class="op">=</span> j
+        coppie[i], coppie[pos] <span class="op">=</span> coppie[pos], coppie[i]
+
+
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;ENRG&quot;</span>, <span class="st">&quot;BANK&quot;</span>, <span class="st">&quot;TECH&quot;</span>, <span class="st">&quot;MIB&quot;</span>]
+colonne: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;01/12&quot;</span>, <span class="st">&quot;02/12&quot;</span>, <span class="st">&quot;03/12&quot;</span>, <span class="st">&quot;04/12&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> [[<span class="mi">2.1</span>, <span class="mi">0.6</span>, <span class="op">-</span><span class="mi">1.4</span>, <span class="mi">1.3</span>],
+                                [<span class="op">-</span><span class="mi">1.6</span>, <span class="mi">1.4</span>, <span class="mi">0.8</span>, <span class="op">-</span><span class="mi">0.2</span>],
+                                [<span class="mi">2.4</span>, <span class="mi">1.2</span>, <span class="op">-</span><span class="mi">0.8</span>, <span class="mi">1.4</span>],
+                                [<span class="mi">0.9</span>, <span class="op">-</span><span class="mi">0.5</span>, <span class="mi">1.1</span>, <span class="mi">0.3</span>]]
+
+per_riga: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: rendimento medio {per_riga[k]:.2f}%&quot;</span>)
+per_colonna: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(colonne)):
+    <span class="nb">print</span>(<span class="st">f&quot;{colonne[k]}: media del mercato {per_colonna[k]:.2f}%&quot;</span>)
+a, b, d <span class="op">=</span> coppia_vicina(nomi, per_riga)
+<span class="nb">print</span>(<span class="st">f&quot;Titoli più simili: {a} e {b} (differenza {d:.2f})&quot;</span>)
+classifica: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    classifica.append((nomi[k], per_riga[k]))
+ordina_decrescente(classifica)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(classifica)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {classifica[k][0]}: {classifica[k][1]:.2f}&quot;</span>)
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [c[<span class="mi">1</span>] <span class="kw">for</span> c <span class="kw">in</span> classifica]
+<span class="nb">print</span>(<span class="st">f&quot;Uguale a sorted: {valori == sorted(per_riga, reverse=True)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-ch_sport"># CHALLENGE SPORT: il campionato a punti — ch_sport.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Challenge Sport: Il campionato a punti ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">coppia_vicina</span>(<span class="fn">nomi</span>: <span class="nb">list</span>[<span class="nb">str</span>], medie: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due nomi con le medie più vicine e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">1</span>]
+    migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[<span class="mi">0</span>] <span class="op">-</span> medie[<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(nomi)):
+            differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[i] <span class="op">-</span> medie[j])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> nomi[i]
+                nome_b <span class="op">=</span> nomi[j]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">coppie</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto: media (secondo campo) decrescente.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(coppie)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> coppie[j][<span class="mi">1</span>] <span class="op">&gt;</span> coppie[pos][<span class="mi">1</span>]:
+                pos <span class="op">=</span> j
+        coppie[i], coppie[pos] <span class="op">=</span> coppie[pos], coppie[i]
+
+
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Ferri&quot;</span>, <span class="st">&quot;Lanza&quot;</span>, <span class="st">&quot;Moro&quot;</span>, <span class="st">&quot;Neri&quot;</span>]
+colonne: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Gara 1&quot;</span>, <span class="st">&quot;Gara 2&quot;</span>, <span class="st">&quot;Gara 3&quot;</span>, <span class="st">&quot;Gara 4&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> [[<span class="mi">25</span>, <span class="mi">18</span>, <span class="mi">15</span>, <span class="mi">25</span>],
+                                [<span class="mi">18</span>, <span class="mi">25</span>, <span class="mi">12</span>, <span class="mi">16</span>],
+                                [<span class="mi">15</span>, <span class="mi">12</span>, <span class="mi">25</span>, <span class="mi">18</span>],
+                                [<span class="mi">12</span>, <span class="mi">15</span>, <span class="mi">18</span>, <span class="mi">10</span>]]
+
+per_riga: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: {per_riga[k]:.2f} punti a gara&quot;</span>)
+per_colonna: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(colonne)):
+    <span class="nb">print</span>(<span class="st">f&quot;{colonne[k]}: {per_colonna[k]:.2f} punti in media&quot;</span>)
+a, b, d <span class="op">=</span> coppia_vicina(nomi, per_riga)
+<span class="nb">print</span>(<span class="st">f&quot;Piloti più vicini: {a} e {b} (differenza {d:.2f})&quot;</span>)
+classifica: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    classifica.append((nomi[k], per_riga[k]))
+ordina_decrescente(classifica)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(classifica)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {classifica[k][0]}: {classifica[k][1]:.2f}&quot;</span>)
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [c[<span class="mi">1</span>] <span class="kw">for</span> c <span class="kw">in</span> classifica]
+<span class="nb">print</span>(<span class="st">f&quot;Uguale a sorted: {valori == sorted(per_riga, reverse=True)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-ch_negozio"># CHALLENGE IMPRESE E MARKETING: le vendite a settimane — ch_negozio.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Challenge Imprese e marketing: Le vendite a settimane ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">coppia_vicina</span>(<span class="fn">nomi</span>: <span class="nb">list</span>[<span class="nb">str</span>], medie: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due nomi con le medie più vicine e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">1</span>]
+    migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[<span class="mi">0</span>] <span class="op">-</span> medie[<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(nomi)):
+            differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[i] <span class="op">-</span> medie[j])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> nomi[i]
+                nome_b <span class="op">=</span> nomi[j]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">coppie</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto: media (secondo campo) decrescente.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(coppie)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> coppie[j][<span class="mi">1</span>] <span class="op">&gt;</span> coppie[pos][<span class="mi">1</span>]:
+                pos <span class="op">=</span> j
+        coppie[i], coppie[pos] <span class="op">=</span> coppie[pos], coppie[i]
+
+
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;zaino&quot;</span>, <span class="st">&quot;borraccia&quot;</span>, <span class="st">&quot;quaderno&quot;</span>, <span class="st">&quot;cuffie&quot;</span>]
+colonne: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Sett. 1&quot;</span>, <span class="st">&quot;Sett. 2&quot;</span>, <span class="st">&quot;Sett. 3&quot;</span>, <span class="st">&quot;Sett. 4&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> [[<span class="mi">3</span>, <span class="mi">5</span>, <span class="mi">4</span>, <span class="mi">6</span>],
+                                [<span class="mi">10</span>, <span class="mi">8</span>, <span class="mi">12</span>, <span class="mi">9</span>],
+                                [<span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">30</span>, <span class="mi">27</span>],
+                                [<span class="mi">2</span>, <span class="mi">4</span>, <span class="mi">2</span>, <span class="mi">5</span>]]
+
+per_riga: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: {per_riga[k]:.2f} pezzi a settimana&quot;</span>)
+per_colonna: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(colonne)):
+    <span class="nb">print</span>(<span class="st">f&quot;{colonne[k]}: {per_colonna[k]:.2f} pezzi per prodotto&quot;</span>)
+a, b, d <span class="op">=</span> coppia_vicina(nomi, per_riga)
+<span class="nb">print</span>(<span class="st">f&quot;Prodotti più vicini: {a} e {b} (differenza {d:.2f})&quot;</span>)
+classifica: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    classifica.append((nomi[k], per_riga[k]))
+ordina_decrescente(classifica)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(classifica)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {classifica[k][0]}: {classifica[k][1]:.2f}&quot;</span>)
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [c[<span class="mi">1</span>] <span class="kw">for</span> c <span class="kw">in</span> classifica]
+<span class="nb">print</span>(<span class="st">f&quot;Uguale a sorted: {valori == sorted(per_riga, reverse=True)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-ch_salute"># CHALLENGE SALUTE E SCIENZA: le visite dello studio — ch_salute.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Challenge Salute e scienza: Le visite dello studio ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">coppia_vicina</span>(<span class="fn">nomi</span>: <span class="nb">list</span>[<span class="nb">str</span>], medie: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due nomi con le medie più vicine e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">1</span>]
+    migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[<span class="mi">0</span>] <span class="op">-</span> medie[<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(nomi)):
+            differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[i] <span class="op">-</span> medie[j])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> nomi[i]
+                nome_b <span class="op">=</span> nomi[j]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">coppie</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto: media (secondo campo) decrescente.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(coppie)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> coppie[j][<span class="mi">1</span>] <span class="op">&gt;</span> coppie[pos][<span class="mi">1</span>]:
+                pos <span class="op">=</span> j
+        coppie[i], coppie[pos] <span class="op">=</span> coppie[pos], coppie[i]
+
+
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;P01&quot;</span>, <span class="st">&quot;P02&quot;</span>, <span class="st">&quot;P03&quot;</span>, <span class="st">&quot;P04&quot;</span>]
+colonne: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Visita 1&quot;</span>, <span class="st">&quot;Visita 2&quot;</span>, <span class="st">&quot;Visita 3&quot;</span>, <span class="st">&quot;Visita 4&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> [[<span class="mi">152</span>, <span class="mi">146</span>, <span class="mi">138</span>, <span class="mi">135</span>],
+                                [<span class="mi">148</span>, <span class="mi">147</span>, <span class="mi">145</span>, <span class="mi">146</span>],
+                                [<span class="mi">160</span>, <span class="mi">151</span>, <span class="mi">149</span>, <span class="mi">144</span>],
+                                [<span class="mi">155</span>, <span class="mi">150</span>, <span class="mi">144</span>, <span class="mi">142</span>]]
+
+per_riga: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: pressione media {per_riga[k]:.2f} mmHg&quot;</span>)
+per_colonna: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(colonne)):
+    <span class="nb">print</span>(<span class="st">f&quot;{colonne[k]}: {per_colonna[k]:.2f} mmHg in media&quot;</span>)
+a, b, d <span class="op">=</span> coppia_vicina(nomi, per_riga)
+<span class="nb">print</span>(<span class="st">f&quot;Pazienti più simili: {a} e {b} (differenza {d:.2f})&quot;</span>)
+classifica: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    classifica.append((nomi[k], per_riga[k]))
+ordina_decrescente(classifica)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(classifica)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {classifica[k][0]}: {classifica[k][1]:.2f}&quot;</span>)
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [c[<span class="mi">1</span>] <span class="kw">for</span> c <span class="kw">in</span> classifica]
+<span class="nb">print</span>(<span class="st">f&quot;Uguale a sorted: {valori == sorted(per_riga, reverse=True)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-ch_probabilita"># CHALLENGE CASO E PROBABILITÀ: il torneo dei dadi — ch_probabilita.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Challenge Caso e probabilità: Il torneo dei dadi ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(riga))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    medie: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        medie.append(somma <span class="op">/</span> <span class="nb">len</span>(tabella))
+    <span class="kw">return</span> medie
+
+
+<span class="kw">def</span> <span class="fn">coppia_vicina</span>(<span class="fn">nomi</span>: <span class="nb">list</span>[<span class="nb">str</span>], medie: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due nomi con le medie più vicine e la differenza.&quot;&quot;&quot;</span>
+    nome_a: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">0</span>]
+    nome_b: <span class="nb">str</span> <span class="op">=</span> nomi[<span class="mi">1</span>]
+    migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[<span class="mi">0</span>] <span class="op">-</span> medie[<span class="mi">1</span>])
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(nomi)):
+            differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(medie[i] <span class="op">-</span> medie[j])
+            <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:
+                migliore <span class="op">=</span> differenza
+                nome_a <span class="op">=</span> nomi[i]
+                nome_b <span class="op">=</span> nomi[j]
+    <span class="kw">return</span> nome_a, nome_b, migliore
+
+
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">coppie</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto: media (secondo campo) decrescente.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(coppie)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> coppie[j][<span class="mi">1</span>] <span class="op">&gt;</span> coppie[pos][<span class="mi">1</span>]:
+                pos <span class="op">=</span> j
+        coppie[i], coppie[pos] <span class="op">=</span> coppie[pos], coppie[i]
+
+
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Ada&quot;</span>, <span class="st">&quot;Bea&quot;</span>, <span class="st">&quot;Ciro&quot;</span>, <span class="st">&quot;Dino&quot;</span>]
+colonne: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Round 1&quot;</span>, <span class="st">&quot;Round 2&quot;</span>, <span class="st">&quot;Round 3&quot;</span>, <span class="st">&quot;Round 4&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">float</span>]] <span class="op">=</span> [[<span class="mi">7</span>, <span class="mi">3</span>, <span class="mi">11</span>, <span class="mi">8</span>],
+                                [<span class="mi">12</span>, <span class="mi">7</span>, <span class="mi">4</span>, <span class="mi">7</span>],
+                                [<span class="mi">5</span>, <span class="mi">9</span>, <span class="mi">6</span>, <span class="mi">12</span>],
+                                [<span class="mi">8</span>, <span class="mi">2</span>, <span class="mi">9</span>, <span class="mi">5</span>]]
+
+per_riga: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_righe(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    <span class="nb">print</span>(<span class="st">f&quot;{nomi[k]}: somma media {per_riga[k]:.2f}&quot;</span>)
+per_colonna: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> medie_colonne(tabella)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(colonne)):
+    <span class="nb">print</span>(<span class="st">f&quot;{colonne[k]}: somma media {per_colonna[k]:.2f}&quot;</span>)
+a, b, d <span class="op">=</span> coppia_vicina(nomi, per_riga)
+<span class="nb">print</span>(<span class="st">f&quot;Giocatori più vicini: {a} e {b} (differenza {d:.2f})&quot;</span>)
+classifica: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(nomi)):
+    classifica.append((nomi[k], per_riga[k]))
+ordina_decrescente(classifica)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(classifica)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {classifica[k][0]}: {classifica[k][1]:.2f}&quot;</span>)
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [c[<span class="mi">1</span>] <span class="kw">for</span> c <span class="kw">in</span> classifica]
+<span class="nb">print</span>(<span class="st">f&quot;Uguale a sorted: {valori == sorted(per_riga, reverse=True)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-duplicati"># EXTRA 1: badge duplicati — duplicati.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 1: Badge duplicati ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">duplicati</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i valori che compaiono più volte, ognuno una volta.&quot;&quot;&quot;</span>
+    trovati: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(valori)):
+            <span class="kw">if</span> valori[i] <span class="op">=</span><span class="op">=</span> valori[j] <span class="kw">and</span> valori[i] <span class="kw">not</span> <span class="kw">in</span> trovati:
+                trovati.append(valori[i])
+    <span class="kw">return</span> trovati
+
+
+<span class="kw">def</span> <span class="fn">posizioni</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>], v: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce le posizioni in cui compare v.&quot;&quot;&quot;</span>
+    <span class="kw">return</span> [k <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori)) <span class="kw">if</span> valori[k] <span class="op">=</span><span class="op">=</span> v]
+
+
+<span class="kw">def</span> <span class="fn">senza_duplicati</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Tiene la prima occorrenza di ogni valore.&quot;&quot;&quot;</span>
+    risultato: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> v <span class="kw">in</span> valori:
+        <span class="kw">if</span> v <span class="kw">not</span> <span class="kw">in</span> risultato:
+            risultato.append(v)
+    <span class="kw">return</span> risultato
+
+
+codici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">4012</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4105</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4200</span>]
+<span class="kw">for</span> v <span class="kw">in</span> duplicati(codici):
+    <span class="nb">print</span>(<span class="st">f&quot;{v}: posizioni {posizioni(codici, v)}&quot;</span>)
+puliti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> senza_duplicati(codici)
+<span class="nb">print</span>(<span class="st">f&quot;Codici da togliere: {len(codici) - len(puliti)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Senza duplicati: {puliti}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-confronti"># EXTRA 2: quanti confronti — confronti.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 2: Quanti confronti ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">selection_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[j] <span class="op">&lt;</span> valori[pos]:
+                pos <span class="op">=</span> j
+        valori[i], valori[pos] <span class="op">=</span> valori[pos], valori[i]
+    <span class="kw">return</span> confronti
+
+
+<span class="kw">def</span> <span class="fn">bubble_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Bubble sort con uscita anticipata; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> passaggio <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        scambiato: <span class="nb">bool</span> <span class="op">=</span> <span class="kw">False</span>
+        <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span> <span class="op">-</span> passaggio):
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[k] <span class="op">&gt;</span> valori[k <span class="op">+</span> <span class="mi">1</span>]:
+                valori[k], valori[k <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[k <span class="op">+</span> <span class="mi">1</span>], valori[k]
+                scambiato <span class="op">=</span> <span class="kw">True</span>
+        <span class="kw">if</span> <span class="kw">not</span> scambiato:
+            <span class="kw">break</span>
+    <span class="kw">return</span> confronti
+
+
+<span class="kw">def</span> <span class="fn">insertion_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="mi">1</span>, <span class="nb">len</span>(valori)):
+        x: <span class="nb">int</span> <span class="op">=</span> valori[k]
+        j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+        <span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span>:
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[j] <span class="op">&gt;</span> x:
+                valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[j]
+                j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">else</span>:
+                <span class="kw">break</span>
+        valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> x
+    <span class="kw">return</span> confronti
+
+
+casuale: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">35</span>, <span class="mi">12</span>, <span class="mi">50</span>, <span class="mi">20</span>, <span class="mi">18</span>, <span class="mi">41</span>, <span class="mi">27</span>, <span class="mi">9</span>]
+ordinata: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> <span class="nb">sorted</span>(casuale)
+inversa: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> ordinata[::<span class="op">-</span><span class="mi">1</span>]
+<span class="nb">print</span>(<span class="st">f&quot;selection: {selection_sort_conta(casuale.copy())} {selection_sort_conta(ordinata.copy())} {selection_sort_conta(inversa.copy())}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;bubble: {bubble_sort_conta(casuale.copy())} {bubble_sort_conta(ordinata.copy())} {bubble_sort_conta(inversa.copy())}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;insertion: {insertion_sort_conta(casuale.copy())} {insertion_sort_conta(ordinata.copy())} {insertion_sort_conta(inversa.copy())}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-contingenza"># EXTRA 3: una tabella di contingenza — contingenza.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 3: Una tabella di contingenza ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">totali_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Somma di ogni riga.&quot;&quot;&quot;</span>
+    totali: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        totali.append(somma)
+    <span class="kw">return</span> totali
+
+
+<span class="kw">def</span> <span class="fn">totali_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Somma di ogni colonna.&quot;&quot;&quot;</span>
+    totali: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        totali.append(somma)
+    <span class="kw">return</span> totali
+
+
+righe: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;frequentanti&quot;</span>, <span class="st">&quot;non frequentanti&quot;</span>]
+esiti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;non superato&quot;</span>, <span class="st">&quot;18-24&quot;</span>, <span class="st">&quot;25-30&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">4</span>, <span class="mi">12</span>, <span class="mi">14</span>],
+                            [<span class="mi">9</span>, <span class="mi">8</span>, <span class="mi">3</span>]]
+per_riga: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> totali_righe(tabella)
+<span class="kw">for</span> r <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella)):
+    parti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(esiti)):
+        parti.append(<span class="st">f&quot;{esiti[c]} {tabella[r][c] / per_riga[r]:.1%}&quot;</span>)
+    <span class="nb">print</span>(<span class="st">f&quot;{righe[r]}: totale {per_riga[r]}, &quot;</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span>.join(parti))
+<span class="nb">print</span>(<span class="st">f&quot;Totali per esito: {totali_colonne(tabella)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Totale generale: {sum(per_riga)}&quot;</span>)
+<span class="nb">print</span>()
+
+
+<span class="cm"># ============================================================================</span>
+<span class="cm" id="sol-pari_merito"># EXTRA 4: pari merito in classifica — pari_merito.py</span>
+<span class="cm"># ============================================================================</span>
+<span class="nb">print</span>(<span class="st">&quot;--- Extra 4: Pari merito in classifica ---&quot;</span>)
+<span class="kw">def</span> <span class="fn">viene_prima</span>(<span class="fn">a</span>: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>], b: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+    <span class="st">&quot;&quot;&quot;Vero se a va prima di b: media più alta, poi nome alfabetico.&quot;&quot;&quot;</span>
+    <span class="kw">if</span> a[<span class="mi">1</span>] <span class="op">!</span><span class="op">=</span> b[<span class="mi">1</span>]:
+        <span class="kw">return</span> a[<span class="mi">1</span>] <span class="op">&gt;</span> b[<span class="mi">1</span>]
+    <span class="kw">return</span> a[<span class="mi">0</span>] <span class="op">&lt;</span> b[<span class="mi">0</span>]
+
+
+<span class="kw">def</span> <span class="fn">ordina</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto, con il criterio viene_prima.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(studenti)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> viene_prima(studenti[j], studenti[pos]):
+                pos <span class="op">=</span> j
+        studenti[i], studenti[pos] <span class="op">=</span> studenti[pos], studenti[i]
+
+
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> [(<span class="st">&quot;Marco&quot;</span>, <span class="mi">26.4</span>), (<span class="st">&quot;Anna&quot;</span>, <span class="mi">28.1</span>),
+                                     (<span class="st">&quot;Sara&quot;</span>, <span class="mi">26.4</span>), (<span class="st">&quot;Luca&quot;</span>, <span class="mi">24.9</span>),
+                                     (<span class="st">&quot;Giulia&quot;</span>, <span class="mi">28.1</span>)]
+ordina(studenti)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(studenti)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {studenti[k][0]}: {studenti[k][1]:.2f}&quot;</span>)
+<span class="nb">print</span>()
+</code></pre>
+<nav class="bottom-nav"><span></span><span><a href="../../index.html">Home</a></span><span></span></nav>
+</body>
+</html>

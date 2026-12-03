@@ -29,12 +29,15 @@ LEZIONI_FRONTALI: list[tuple[str, str]] = [
     ("T09", "Cicli"),
     ("T10", "Stringhe"),
     ("T11", "Liste e tuple"),
-    ("T12", "Dizionari, set e mutabilità"),
-    ("T13", "Funzioni: fondamenti"),
-    ("T14", "Funzioni avanzate e moduli"),
-    ("T15", "File, dati e gestione errori"),
-    ("T16", "Programmazione a oggetti"),
-    ("T17", "NumPy, Pandas e visualizzazione"),
+    ("T12", "Funzioni: fondamenti"),
+    ("T13", "Programmazione a oggetti"),
+    ("T14", "Esercitazione: facsimile d'esame"),
+    ("T15", "Cicli annidati e ordinamento"),
+    ("T16", "Correzione della simulazione d'esame"),
+    ("T17", "Dizionari, set e mutabilità"),
+    ("T18", "File, dati e gestione errori"),
+    ("T19", "Funzioni avanzate e ambienti"),
+    ("T20", "NumPy, Pandas e visualizzazione"),
 ]
 
 LEZIONI_LAB: list[tuple[str, str]] = [
@@ -42,10 +45,13 @@ LEZIONI_LAB: list[tuple[str, str]] = [
     ("L02", "Cicli e stringhe"),
     ("L03", "Strutture dati"),
     ("L04", "Funzioni e modularità"),
-    ("L05", "File e gestione dati"),
-    ("L06", "Classi e oggetti"),
-    ("L07", "NumPy e Pandas"),
-    ("L08", "Visualizzazione e progetto"),
+    ("L05", "Classi e oggetti"),
+    ("L06", "Cicli annidati e ordinamento"),
+    ("L07", "Simulazione d'esame"),
+    ("L08", "Ripasso d'esame"),
+    ("L09", "File e gestione dati"),
+    ("L10", "NumPy e Pandas"),
+    ("L11", "Visualizzazione e progetto"),
 ]
 
 ALL_LEZIONI: list[tuple[str, str]] = LEZIONI_FRONTALI + LEZIONI_LAB
@@ -91,6 +97,16 @@ if codice_dir.exists():
         if d.is_dir():
             code = d.name.split("_")[0]
             CODE_DIRS[code] = d.name
+
+
+def pagina_codice(cartella: str) -> str:
+    """Pagina principale del codice di una lezione: esercizi.html se c'è,
+    altrimenti il primo file .py della cartella (es. esercizio1.html)."""
+    d: Path = BASE / "codice" / cartella
+    if (d / "esercizi.py").exists():
+        return "esercizi.html"
+    py: list[Path] = sorted(d.glob("*.py"))
+    return py[0].with_suffix(".html").name if py else "esercizi.html"
 
 
 # ─── CSS condiviso ───
@@ -662,7 +678,7 @@ def get_nav_links(code: str, kind: str, base_path: str = "../../") -> dict[str, 
             elif kind == "codice":
                 prev_dir: str = CODE_DIRS.get(prev_code, "")
                 if prev_dir:
-                    nav[f"← {prev_code}"] = f"{base_path}codice/{prev_dir}/esercizi.html"
+                    nav[f"← {prev_code}"] = f"{base_path}codice/{prev_dir}/{pagina_codice(prev_dir)}"
 
         if idx < len(all_codes) - 1:
             next_code: str = all_codes[idx + 1]
@@ -675,7 +691,7 @@ def get_nav_links(code: str, kind: str, base_path: str = "../../") -> dict[str, 
             elif kind == "codice":
                 next_dir: str = CODE_DIRS.get(next_code, "")
                 if next_dir:
-                    nav[f"{next_code} →"] = f"{base_path}codice/{next_dir}/esercizi.html"
+                    nav[f"{next_code} →"] = f"{base_path}codice/{next_dir}/{pagina_codice(next_dir)}"
 
     return nav
 
@@ -960,7 +976,7 @@ def add_nav_to_presentations() -> None:
 
         # Link a codice
         if code in CODE_DIRS:
-            nav_items.append(f'<a href="../codice/{CODE_DIRS[code]}/esercizi.html" style="color: #d97706;">&#128187; Codice</a>')
+            nav_items.append(f'<a href="../codice/{CODE_DIRS[code]}/{pagina_codice(CODE_DIRS[code])}" style="color: #d97706;">&#128187; Codice</a>')
 
         nav_slide: str = f"""
             <!-- Slide di navigazione -->

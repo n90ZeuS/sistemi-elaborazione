@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Errori comuni — T13: Funzioni: fondamenti — Sistemi di Elaborazione</title>
+    <title>Errori comuni — T13: Programmazione a oggetti — Sistemi di Elaborazione</title>
     <style>
 :root {
     --accent: #2563eb;
@@ -204,152 +204,192 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T13_funzioni_fondamenti.html">Dispensa</a> &bull; <a href="../autovalutazione/T13_autovalutazione.html">Autovalutazione</a></nav>
-<h1>Errori comuni — T13: Funzioni: fondamenti</h1>
+<nav class="top-nav"><a href="../index.html">Home</a> &bull; <a href="../dispense/frontali/T13_programmazione_oggetti.html">Dispensa</a> &bull; <a href="../autovalutazione/T13_autovalutazione.html">Autovalutazione</a></nav>
+<h1>Errori comuni — T13: Programmazione a oggetti</h1>
 
-<h1>Errori comuni — T13: Funzioni: fondamenti</h1>
+<h1>Errori comuni — T13: Programmazione a oggetti</h1>
 <p>Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T13.</p>
 <p>Ogni errore include il codice sbagliato, la spiegazione e la correzione.</p>
 <hr>
-<h3>Errore 1: Argomento default mutabile <code>def f(x=[])</code></h3>
+<h3>Errore 1: Dimenticare <code>self</code> nei metodi della classe</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">elemento</span>, lista<span class="op">=</span>[]):
-    lista.append(elemento)
-    <span class="kw">return</span> lista
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">nome</span>, cognome, matricola):
+        nome <span class="op">=</span> nome
+        cognome <span class="op">=</span> cognome
+        matricola <span class="op">=</span> matricola
 
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))</code></pre>
+    <span class="kw">def</span> <span class="fn">presentati</span>():
+        <span class="kw">return</span> <span class="st">f&quot;Sono {nome} {cognome}&quot;</span>
+
+s <span class="op">=</span> Studente(<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Rossi&quot;</span>, <span class="st">&quot;MAT001&quot;</span>)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>[<span class="mi">1</span>]
-[<span class="mi">1</span>, <span class="mi">2</span>]
-[<span class="mi">1</span>, <span class="mi">2</span>, <span class="mi">3</span>]</code></pre>
-<p>Lo studente si aspettava tre liste separate <code>[1]</code>, <code>[2]</code>, <code>[3]</code>.</p>
-<p><strong>Perché è sbagliato:</strong> La lista <code>[]</code> usata come valore default viene creata una sola volta, al momento della definizione della funzione. Ogni chiamata successiva lavora sulla stessa lista, che accumula tutti gli elementi. Questo è uno dei tranelli più insidiosi di Python.</p>
+<pre><code><span class="nb">TypeError</span>: Studente.__init__() takes <span class="mi">3</span> positional arguments but <span class="mi">4</span> were given</code></pre>
+<p><strong>Perché è sbagliato:</strong> Ogni metodo di una classe riceve automaticamente l'istanza come primo argomento, che per convenzione si chiama <code>self</code>. Senza <code>self</code>, Python non sa dove salvare gli attributi dell'oggetto. Inoltre, <code>nome = nome</code> senza <code>self.</code> assegna il parametro a se stesso (una variabile locale), senza salvare nulla nell'istanza.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">aggiungi_elemento</span>(<span class="fn">elemento</span>, lista<span class="op">=</span><span class="kw">None</span>):
-    <span class="kw">if</span> lista <span class="kw">is</span> <span class="kw">None</span>:
-        lista <span class="op">=</span> []
-    lista.append(elemento)
-    <span class="kw">return</span> lista
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, cognome, matricola):
+        self.nome <span class="op">=</span> nome
+        self.cognome <span class="op">=</span> cognome
+        self.matricola <span class="op">=</span> matricola
 
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">1</span>))  <span class="cm"># [1]</span>
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">2</span>))  <span class="cm"># [2]</span>
-<span class="nb">print</span>(aggiungi_elemento(<span class="mi">3</span>))  <span class="cm"># [3]</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Non usare mai oggetti mutabili (<code>[]</code>, <code>{}</code>, <code>set()</code>) come valori default dei parametri: usa <code>None</code> e crea l'oggetto dentro la funzione.</p>
+    <span class="kw">def</span> <span class="fn">presentati</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;Sono {self.nome} {self.cognome}&quot;</span>
+
+s <span class="op">=</span> Studente(<span class="st">&quot;Luca&quot;</span>, <span class="st">&quot;Rossi&quot;</span>, <span class="st">&quot;MAT001&quot;</span>)
+<span class="nb">print</span>(s.presentati())  <span class="cm"># Sono Luca Rossi</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Ogni metodo di una classe deve avere <code>self</code> come primo parametro, e gli attributi dell'oggetto vanno assegnati con <code>self.attributo</code>.</p>
 <hr>
-<h3>Errore 2: Variabile locale che nasconde (shadow) una variabile globale</h3>
+<h3>Errore 2: <code>__init__</code> che restituisce un valore</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code>contatore <span class="op">=</span> <span class="mi">10</span>
+<pre><code><span class="kw">class</span> <span class="fn">Rettangolo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, base, altezza):
+        self.base <span class="op">=</span> base
+        self.altezza <span class="op">=</span> altezza
+        <span class="kw">return</span> base <span class="op">*</span> altezza  <span class="cm"># lo studente vuole calcolare l&#x27;area</span>
 
-<span class="kw">def</span> <span class="fn">incrementa</span>():
-    contatore <span class="op">=</span> contatore <span class="op">+</span> <span class="mi">1</span>  <span class="cm"># sembra che usi la variabile globale</span>
-    <span class="kw">return</span> contatore
-
-<span class="nb">print</span>(incrementa())</code></pre>
+r <span class="op">=</span> Rettangolo(<span class="mi">5</span>, <span class="mi">3</span>)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>UnboundLocalError: cannot access local variable <span class="st">&#x27;contatore&#x27;</span> where it <span class="kw">is</span> <span class="kw">not</span> associated <span class="kw">with</span> a value</code></pre>
-<p><strong>Perché è sbagliato:</strong> Quando Python vede un assegnamento a <code>contatore</code> dentro la funzione, tratta <code>contatore</code> come variabile locale. Ma a destra di <code>=</code> si cerca di leggere <code>contatore</code> prima che le sia stato assegnato un valore locale, causando l'errore. La variabile globale è "nascosta" da quella locale.</p>
+<pre><code><span class="nb">TypeError</span>: __init__() should <span class="kw">return</span> <span class="kw">None</span>, <span class="kw">not</span> <span class="st">&#x27;int&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> Il metodo <code>__init__</code> serve solo a inizializzare l'oggetto, impostando i suoi attributi. Non può restituire valori con <code>return</code>. Python crea l'oggetto internamente e <code>__init__</code> lo configura: il risultato di <code>Rettangolo(5, 3)</code> è sempre l'oggetto creato, non un valore di ritorno.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code>contatore <span class="op">=</span> <span class="mi">10</span>
+<pre><code><span class="kw">class</span> <span class="fn">Rettangolo</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, base, altezza):
+        self.base <span class="op">=</span> base
+        self.altezza <span class="op">=</span> altezza
 
-<span class="kw">def</span> <span class="fn">incrementa</span>(<span class="fn">valore</span>):
-    <span class="kw">return</span> valore <span class="op">+</span> <span class="mi">1</span>
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> self.base <span class="op">*</span> self.altezza
 
-contatore <span class="op">=</span> incrementa(contatore)
-<span class="nb">print</span>(contatore)  <span class="cm"># 11</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Non modificare variabili globali dentro le funzioni: passa il valore come argomento e restituisci il risultato.</p>
+r <span class="op">=</span> Rettangolo(<span class="mi">5</span>, <span class="mi">3</span>)
+<span class="nb">print</span>(r.area())  <span class="cm"># 15</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Il metodo <code>__init__</code> non deve mai contenere <code>return valore</code>: serve solo a impostare gli attributi con <code>self.</code>, non a restituire risultati.</p>
 <hr>
-<h3>Errore 3: Dimenticare l'istruzione <code>return</code></h3>
+<h3>Errore 3: Confondere metodo e attributo (parentesi mancanti o in eccesso)</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">calcola_media</span>(<span class="fn">voti</span>):
-    media <span class="op">=</span> <span class="nb">sum</span>(voti) <span class="op">/</span> <span class="nb">len</span>(voti)
-    <span class="cm"># manca il return!</span>
+<pre><code><span class="kw">class</span> <span class="fn">Cerchio</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, raggio):
+        self.raggio <span class="op">=</span> raggio
 
-risultato <span class="op">=</span> calcola_media([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])
-<span class="nb">print</span>(<span class="st">f&quot;La media è: {risultato}&quot;</span>)</code></pre>
+    <span class="kw">def</span> <span class="fn">area</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="mi">3.14159</span> <span class="op">*</span> self.raggio <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>
+
+c <span class="op">=</span> Cerchio(<span class="mi">5</span>)
+<span class="nb">print</span>(c.area)       <span class="cm"># dimentica le parentesi</span>
+<span class="nb">print</span>(c.raggio())   <span class="cm"># aggiunge parentesi a un attributo</span></code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>La media è: <span class="kw">None</span></code></pre>
-<p>Nessun errore, ma il risultato è <code>None</code> invece del valore calcolato.</p>
-<p><strong>Perché è sbagliato:</strong> Se una funzione non contiene un'istruzione <code>return</code>, Python restituisce automaticamente <code>None</code>. Il calcolo viene eseguito correttamente, ma il risultato viene perso perché non viene restituito al chiamante.</p>
+<pre><code><span class="op">&lt;</span>bound method Cerchio.area of <span class="op">&lt;</span>__main__.Cerchio <span class="nb">object</span> at <span class="mi">0x...</span><span class="op">&gt;</span><span class="op">&gt;</span>
+<span class="nb">TypeError</span>: <span class="st">&#x27;int&#x27;</span> <span class="nb">object</span> <span class="kw">is</span> <span class="kw">not</span> <span class="nb">callable</span></code></pre>
+<p><code>c.area</code> senza parentesi restituisce il riferimento al metodo, non il risultato. <code>c.raggio()</code> con le parentesi cerca di "chiamare" un intero.</p>
+<p><strong>Perché è sbagliato:</strong> I metodi sono funzioni e vanno chiamati con le parentesi <code>()</code>. Gli attributi sono valori e non vanno chiamati. Confondere i due porta a risultati inattesi o errori. <code>c.area</code> senza <code>()</code> restituisce l'oggetto metodo, non il suo risultato. <code>c.raggio()</code> tenta di invocare il numero come funzione.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">calcola_media</span>(<span class="fn">voti</span>):
-    media <span class="op">=</span> <span class="nb">sum</span>(voti) <span class="op">/</span> <span class="nb">len</span>(voti)
-    <span class="kw">return</span> media
-
-risultato <span class="op">=</span> calcola_media([<span class="mi">28</span>, <span class="mi">30</span>, <span class="mi">25</span>, <span class="mi">27</span>])
-<span class="nb">print</span>(<span class="st">f&quot;La media è: {risultato}&quot;</span>)  <span class="cm"># La media è: 27.5</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Se la funzione deve produrre un risultato, aggiungi sempre <code>return valore</code> alla fine: senza <code>return</code>, la funzione restituisce <code>None</code>.</p>
+<pre><code>c <span class="op">=</span> Cerchio(<span class="mi">5</span>)
+<span class="nb">print</span>(c.area())   <span class="cm"># 78.53975 — chiama il metodo con ()</span>
+<span class="nb">print</span>(c.raggio)   <span class="cm"># 5 — accede all&#x27;attributo senza ()</span></code></pre>
+<p><strong>Regola da ricordare:</strong> I metodi si chiamano con le parentesi <code>oggetto.metodo()</code>, gli attributi si accedono senza: <code>oggetto.attributo</code>.</p>
 <hr>
-<h3>Errore 4: Credere che i type hints impongano il tipo</h3>
+<h3>Errore 4: Creare un'istanza senza le parentesi</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">somma</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
-    <span class="kw">return</span> a <span class="op">+</span> b
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
 
-<span class="cm"># Lo studente pensa che questo dia errore</span>
-risultato <span class="op">=</span> somma(<span class="st">&quot;ciao&quot;</span>, <span class="st">&quot;mondo&quot;</span>)
-<span class="nb">print</span>(risultato)</code></pre>
+    <span class="kw">def</span> <span class="fn">saluta</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;Ciao, sono {self.nome}&quot;</span>
+
+s <span class="op">=</span> Studente  <span class="cm"># mancano le parentesi e l&#x27;argomento!</span>
+<span class="nb">print</span>(s.saluta())</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code>ciaomondo</code></pre>
-<p>Nessun errore: Python esegue la concatenazione di stringhe senza protestare.</p>
-<p><strong>Perché è sbagliato:</strong> I type hints in Python sono solo annotazioni informative: servono come documentazione e per strumenti di analisi statica (come <code>mypy</code>), ma Python non li controlla a runtime. Si possono passare argomenti di qualsiasi tipo e Python non genererà errori basandosi sui type hints.</p>
+<pre><code><span class="nb">TypeError</span>: Studente.saluta() missing <span class="mi">1</span> required positional argument: <span class="st">&#x27;self&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> Senza parentesi, <code>s = Studente</code> assegna a <code>s</code> la classe stessa, non un'istanza della classe. <code>s</code> diventa un alias per la classe <code>Studente</code>. Quando si chiama <code>s.saluta()</code>, Python lo interpreta come una chiamata al metodo sulla classe (non su un'istanza), e non sa quale <code>self</code> usare.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">somma</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
-    <span class="st">&quot;&quot;&quot;Somma due numeri interi.&quot;&quot;&quot;</span>
-    <span class="kw">return</span> a <span class="op">+</span> b
+<pre><code><span class="kw">class</span> <span class="fn">Studente</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
 
-<span class="cm"># I type hints documentano l&#x27;uso previsto, ma tocca a noi rispettarli</span>
-risultato <span class="op">=</span> somma(<span class="mi">3</span>, <span class="mi">5</span>)
-<span class="nb">print</span>(risultato)  <span class="cm"># 8</span>
+    <span class="kw">def</span> <span class="fn">saluta</span>(<span class="fn">self</span>):
+        <span class="kw">return</span> <span class="st">f&quot;Ciao, sono {self.nome}&quot;</span>
 
-<span class="cm"># Per un controllo esplicito:</span>
-<span class="kw">def</span> <span class="fn">somma_sicura</span>(<span class="fn">a</span>: <span class="nb">int</span>, b: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
-    <span class="kw">if</span> <span class="kw">not</span> <span class="nb">isinstance</span>(a, (<span class="nb">int</span>, <span class="nb">float</span>)) <span class="kw">or</span> <span class="kw">not</span> <span class="nb">isinstance</span>(b, (<span class="nb">int</span>, <span class="nb">float</span>)):
-        <span class="kw">raise</span> <span class="nb">TypeError</span>(<span class="st">&quot;I parametri devono essere numerici&quot;</span>)
-    <span class="kw">return</span> a <span class="op">+</span> b</code></pre>
-<p><strong>Regola da ricordare:</strong> I type hints sono solo suggerimenti per il programmatore e gli strumenti di analisi: Python non li verifica durante l'esecuzione.</p>
+s <span class="op">=</span> Studente(<span class="st">&quot;Luca&quot;</span>)  <span class="cm"># crea un&#x27;istanza con le parentesi</span>
+<span class="nb">print</span>(s.saluta())     <span class="cm"># Ciao, sono Luca</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Per creare un oggetto scrivi <code>variabile = NomeClasse(argomenti)</code> con le parentesi: senza parentesi, ottieni la classe, non un'istanza.</p>
 <hr>
-<h3>Errore 5: Numero di argomenti sbagliato nella chiamata</h3>
+<h2>Fuori programma</h2>
+<blockquote>
+<p>Queste voci non fanno parte del programma d'esame.</p>
+</blockquote>
+<h3>Errore 5: Attributo di classe mutabile condiviso tra istanze</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">calcola_bmi</span>(<span class="fn">peso</span>, altezza):
-    <span class="kw">return</span> peso <span class="op">/</span> (altezza <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)
+<pre><code><span class="kw">class</span> <span class="fn">Corso</span>:
+    iscritti <span class="op">=</span> []  <span class="cm"># attributo di classe (condiviso!)</span>
 
-<span class="cm"># Chiamata con un solo argomento</span>
-risultato <span class="op">=</span> calcola_bmi(<span class="mi">75</span>)</code></pre>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+
+    <span class="kw">def</span> <span class="fn">iscrivi</span>(<span class="fn">self</span>, studente):
+        self.iscritti.append(studente)
+
+statistica <span class="op">=</span> Corso(<span class="st">&quot;Statistica&quot;</span>)
+informatica <span class="op">=</span> Corso(<span class="st">&quot;Informatica&quot;</span>)
+
+statistica.iscrivi(<span class="st">&quot;Luca&quot;</span>)
+informatica.iscrivi(<span class="st">&quot;Anna&quot;</span>)
+
+<span class="nb">print</span>(<span class="st">f&quot;Iscritti a Informatica: {informatica.iscritti}&quot;</span>)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="nb">TypeError</span>: calcola_bmi() missing <span class="mi">1</span> required positional argument: <span class="st">&#x27;altezza&#x27;</span></code></pre>
-<p><strong>Perché è sbagliato:</strong> La funzione <code>calcola_bmi</code> richiede esattamente due argomenti posizionali (<code>peso</code> e <code>altezza</code>). Passarne uno solo o tre causa un <code>TypeError</code>. Python è rigoroso: il numero di argomenti nella chiamata deve corrispondere alla definizione.</p>
+<pre><code>Iscritti a Informatica: [<span class="st">&#x27;Luca&#x27;</span>, <span class="st">&#x27;Anna&#x27;</span>]</code></pre>
+<p>Luca compare anche tra gli iscritti a Informatica, anche se è stato iscritto solo a Statistica.</p>
+<p><strong>Perché è sbagliato:</strong> <code>iscritti = []</code> è un attributo di classe, condiviso tra tutte le istanze. Tutte le istanze di <code>Corso</code> puntano alla stessa lista. Quando si modifica la lista tramite un'istanza, la modifica è visibile da tutte le altre. Gli attributi mutabili (liste, dizionari, set) devono essere creati nel <code>__init__</code>.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">calcola_bmi</span>(<span class="fn">peso</span>, altezza):
-    <span class="kw">return</span> peso <span class="op">/</span> (altezza <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)
+<pre><code><span class="kw">class</span> <span class="fn">Corso</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome):
+        self.nome <span class="op">=</span> nome
+        self.iscritti <span class="op">=</span> []  <span class="cm"># attributo di istanza (separato per ogni oggetto)</span>
 
-risultato <span class="op">=</span> calcola_bmi(<span class="mi">75</span>, <span class="mi">1.80</span>)
-<span class="nb">print</span>(<span class="st">f&quot;BMI: {risultato:.1f}&quot;</span>)  <span class="cm"># BMI: 23.1</span></code></pre>
-<p><strong>Regola da ricordare:</strong> Controlla sempre la definizione della funzione per passare esattamente il numero e il tipo di argomenti richiesti.</p>
+    <span class="kw">def</span> <span class="fn">iscrivi</span>(<span class="fn">self</span>, studente):
+        self.iscritti.append(studente)
+
+statistica <span class="op">=</span> Corso(<span class="st">&quot;Statistica&quot;</span>)
+informatica <span class="op">=</span> Corso(<span class="st">&quot;Informatica&quot;</span>)
+
+statistica.iscrivi(<span class="st">&quot;Luca&quot;</span>)
+informatica.iscrivi(<span class="st">&quot;Anna&quot;</span>)
+
+<span class="nb">print</span>(<span class="st">f&quot;Iscritti a Informatica: {informatica.iscritti}&quot;</span>)  <span class="cm"># [&#x27;Anna&#x27;]</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Non usare mai liste, dizionari o altri oggetti mutabili come attributi di classe: creali dentro <code>__init__</code> con <code>self.</code> per avere una copia separata per ogni istanza.</p>
 <hr>
-<h3>Errore 6: Confondere <code>print()</code> e <code>return</code></h3>
+<h3>Errore 6: Dimenticare <code>super().__init__()</code> nelle sottoclassi</h3>
 <p><strong>Codice errato:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">quadrato</span>(<span class="fn">n</span>):
-    <span class="nb">print</span>(n <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>)  <span class="cm"># stampa il risultato, ma non lo restituisce</span>
+<pre><code><span class="kw">class</span> <span class="fn">Persona</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, età):
+        self.nome <span class="op">=</span> nome
+        self.età <span class="op">=</span> età
 
-<span class="cm"># Lo studente prova a usare il risultato</span>
-risultato <span class="op">=</span> quadrato(<span class="mi">5</span>)
-doppio <span class="op">=</span> risultato <span class="op">*</span> <span class="mi">2</span></code></pre>
+<span class="kw">class</span> <span class="fn">Studente</span>(<span class="fn">Persona</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, età, matricola):
+        <span class="cm"># manca super().__init__(nome, età)</span>
+        self.matricola <span class="op">=</span> matricola
+
+s <span class="op">=</span> Studente(<span class="st">&quot;Luca&quot;</span>, <span class="mi">21</span>, <span class="st">&quot;MAT001&quot;</span>)
+<span class="nb">print</span>(s.nome)</code></pre>
 <p><strong>Cosa succede:</strong></p>
-<pre><code><span class="mi">25</span>
-<span class="nb">TypeError</span>: unsupported operand <span class="nb">type</span>(s) <span class="kw">for</span> <span class="op">*</span>: <span class="st">&#x27;NoneType&#x27;</span> <span class="kw">and</span> <span class="st">&#x27;int&#x27;</span></code></pre>
-<p>Il <code>25</code> viene stampato, ma <code>risultato</code> è <code>None</code> e non si può moltiplicare.</p>
-<p><strong>Perché è sbagliato:</strong> <code>print()</code> mostra un valore sullo schermo ma non lo restituisce alla funzione chiamante. La funzione <code>quadrato</code> stampa <code>25</code> ma restituisce <code>None</code> (perché non ha <code>return</code>). Quando si prova a fare <code>None * 2</code>, Python solleva un errore.</p>
+<pre><code><span class="nb">AttributeError</span>: <span class="st">&#x27;Studente&#x27;</span> <span class="nb">object</span> has no attribute <span class="st">&#x27;nome&#x27;</span></code></pre>
+<p><strong>Perché è sbagliato:</strong> Quando una sottoclasse definisce il proprio <code>__init__</code>, sovrascrive quello della classe genitore. Se non si chiama <code>super().__init__(...)</code>, gli attributi definiti nel <code>__init__</code> del genitore (<code>nome</code>, <code>età</code>) non vengono mai creati. L'oggetto <code>Studente</code> avrà solo l'attributo <code>matricola</code>.</p>
 <p><strong>Codice corretto:</strong></p>
-<pre><code><span class="kw">def</span> <span class="fn">quadrato</span>(<span class="fn">n</span>):
-    <span class="kw">return</span> n <span class="op">*</span><span class="op">*</span> <span class="mi">2</span>  <span class="cm"># restituisce il risultato</span>
+<pre><code><span class="kw">class</span> <span class="fn">Persona</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, età):
+        self.nome <span class="op">=</span> nome
+        self.età <span class="op">=</span> età
 
-risultato <span class="op">=</span> quadrato(<span class="mi">5</span>)
-<span class="nb">print</span>(risultato)    <span class="cm"># 25</span>
-doppio <span class="op">=</span> risultato <span class="op">*</span> <span class="mi">2</span>
-<span class="nb">print</span>(doppio)       <span class="cm"># 50</span></code></pre>
-<p><strong>Regola da ricordare:</strong> <code>print()</code> mostra un valore a schermo, <code>return</code> lo restituisce al chiamante: per riutilizzare il risultato di una funzione serve <code>return</code>.</p>
-<hr>
+<span class="kw">class</span> <span class="fn">Studente</span>(<span class="fn">Persona</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, nome, età, matricola):
+        <span class="nb">super</span>().__init__(nome, età)  <span class="cm"># inizializza gli attributi del genitore</span>
+        self.matricola <span class="op">=</span> matricola
+
+s <span class="op">=</span> Studente(<span class="st">&quot;Luca&quot;</span>, <span class="mi">21</span>, <span class="st">&quot;MAT001&quot;</span>)
+<span class="nb">print</span>(s.nome)       <span class="cm"># Luca</span>
+<span class="nb">print</span>(s.matricola)  <span class="cm"># MAT001</span></code></pre>
+<p><strong>Regola da ricordare:</strong> Quando una sottoclasse ha il proprio <code>__init__</code>, chiama sempre <code>super().__init__(...)</code> per inizializzare gli attributi ereditati dalla classe genitore.</p>
 <nav class="bottom-nav"><span></span><span><a href="../index.html">Home</a></span><span></span></nav>
 </body>
 </html>

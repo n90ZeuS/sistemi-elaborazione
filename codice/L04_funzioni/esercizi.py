@@ -6,7 +6,7 @@
 
 
 # ============================================================================
-# RISCALDAMENTO: sedici passi sulle funzioni — riscaldamento.py
+# RISCALDAMENTO: quindici passi sulle funzioni — riscaldamento.py
 # ============================================================================
 print("--- Riscaldamento ---")
 # Passo 1 — La prima funzione
@@ -167,26 +167,7 @@ print(f"Media delle ore: {media(ore):.2f}")   # ore del passo 9
 print(f"Sopra la media: {sopra_media(ore)}")
 help(media)                               # firma e docstring
 
-# Passo 13 — Un dizionario come parametro
-def esame_migliore(libretto: dict[str, int]) -> str:
-    """Restituisce il nome dell'esame con il voto più alto."""
-    migliore: str = ""            # il migliore visto finora
-    voto_max: int = -1            # più basso di qualsiasi voto
-    for esame, voto in libretto.items():
-        if voto > voto_max:       # trovato un voto più alto
-            migliore = esame      # si aggiornano insieme
-            voto_max = voto
-    return migliore
-
-def media_libretto(libretto: dict[str, int]) -> float:
-    """Restituisce la media dei voti del libretto."""
-    return media(list(libretto.values()))   # i voti in una lista
-
-libretto: dict[str, int] = {"Analisi": 26, "Statistica": 30, "Informatica": 28}
-print(f"Esame migliore: {esame_migliore(libretto)}")
-print(f"Media del libretto: {media_libretto(libretto):.2f}")
-
-# Passo 14 — Scope: cosa vede la funzione
+# Passo 13 — Scope: cosa vede la funzione
 def aumenta(n: int) -> int:
     """Restituisce n + 1."""
     n = n + 1                     # cambia solo la n locale
@@ -205,7 +186,7 @@ aggiungi_voto(miei, 30)           # voti e miei sono la stessa lista
 print(f"miei dopo aggiungi_voto: {miei}")
 # print(n)                        # NameError: n esiste solo in aumenta
 
-# Passo 15 — Separare dati validi e non validi
+# Passo 14 — Separare dati validi e non validi
 def valido(voto: int) -> bool:
     """Restituisce True se il voto è tra 0 e 30."""
     return 0 <= voto <= 30        # come 0 <= voto and voto <= 30
@@ -228,7 +209,7 @@ print(f"Scartati: {scartati}")
 m_validi: float = media(validi)   # media() e solo_promossi() già scritte
 print(f"Media dei validi: {m_validi:.2f}, promossi: {solo_promossi(validi)}")
 
-# Passo 16 — Mettere tutto insieme
+# Passo 15 — Mettere tutto insieme
 def riepilogo(nome: str, voti: list[int]) -> str:
     """Restituisce una riga di riepilogo per lo studente."""
     validi, scartati = separa(voti)   # 1. separa (usa valido)
@@ -236,12 +217,12 @@ def riepilogo(nome: str, voti: list[int]) -> str:
     # 3. fascia della media e numero di scartati
     return f"{nome}: media {m:.2f}, {fascia(m)}, voti scartati: {len(scartati)}"
 
-classe: dict[str, list[int]] = {
-    "Anna": [28, 30, 27],
-    "Marco": [18, 35, 21],
-    "Sara": [16, 19, 17, -1],
-}
-for nome, voti in classe.items():     # il programma principale
+classe: list[tuple[str, list[int]]] = [
+    ("Anna", [28, 30, 27]),
+    ("Marco", [18, 35, 21]),
+    ("Sara", [16, 19, 17, -1]),
+]
+for nome, voti in classe:             # il programma principale
     print(riepilogo(nome, voti))
 
 
@@ -278,9 +259,6 @@ print()
 # ESERCIZIO 2: media e varianza a mano — descrittive.py
 # ============================================================================
 print("--- Esercizio 2: Media e varianza a mano ---")
-import statistics
-
-
 def media(valori: list[float]) -> float:
     """Media aritmetica."""
     return sum(valori) / len(valori)
@@ -303,13 +281,10 @@ altezze: list[float] = [172.0, 165.5, 180.2, 158.0,
 m: float = media(altezze)
 s2: float = varianza(altezze)
 p2: float = varianza(altezze, campionaria=False)
-print(f"Media: {m:.2f} (statistics: {statistics.mean(altezze):.2f})")
-print(f"Varianza campionaria: {s2:.2f} "
-      f"(statistics: {statistics.variance(altezze):.2f})")
-print(f"Varianza di popolazione: {p2:.2f} "
-      f"(statistics: {statistics.pvariance(altezze):.2f})")
-print(f"Deviazione standard: {s2 ** 0.5:.2f} "
-      f"(statistics: {statistics.stdev(altezze):.2f})")
+print(f"Media: {m:.2f}")
+print(f"Varianza campionaria: {s2:.2f}")
+print(f"Varianza di popolazione: {p2:.2f}")
+print(f"Deviazione standard: {s2 ** 0.5:.2f}")
 print()
 
 
@@ -346,11 +321,21 @@ print()
 # ESERCIZIO 4: classifica del corso — classifica.py
 # ============================================================================
 print("--- Esercizio 4: Classifica del corso ---")
+def ordine(s: tuple[str, float, int]) -> tuple[float, str]:
+    """Chiave di ordinamento: media decrescente, poi nome."""
+    return -s[1], s[0]
+
+
+def crediti(s: tuple[str, float, int]) -> int:
+    """Crediti di uno studente."""
+    return s[2]
+
+
 def classifica(
     studenti: list[tuple[str, float, int]],
 ) -> list[tuple[str, float, int]]:
     """Ordina per media decrescente; a parità di media, per nome."""
-    return sorted(studenti, key=lambda s: (-s[1], s[0]))
+    return sorted(studenti, key=ordine)
 
 
 def in_regola(studenti: list[tuple[str, float, int]],
@@ -370,10 +355,74 @@ studenti: list[tuple[str, float, int]] = [
 for posto, (nome, media, cfu) in enumerate(classifica(studenti), 1):
     print(f"{posto}. {nome}: {media:.1f} ({cfu} CFU)")
 
-piu_cfu: tuple[str, float, int] = max(studenti, key=lambda s: s[2])
+piu_cfu: tuple[str, float, int] = max(studenti, key=crediti)
 print(f"Più crediti: {piu_cfu[0]} con {piu_cfu[2]}")
 print(f"In regola con 60 CFU: {in_regola(studenti)}")
 print(f"In regola con 70 CFU: {in_regola(studenti, cfu_minimi=70)}")
+print()
+
+
+# ============================================================================
+print("=" * 60)
+print("Fine degli esercizi del laboratorio 04")
+print("=" * 60)
+
+# ============================================================================
+# EXTRA 1: media ponderata — media_ponderata.py
+# ============================================================================
+print("--- Extra 1: Media ponderata ---")
+def media_ponderata(voti: list[int], cfu: list[int]) -> float:
+    """Media pesata con i crediti; 0.0 se i dati non vanno bene."""
+    if len(voti) == 0 or len(voti) != len(cfu):
+        return 0.0
+    somma: int = 0
+    for voto, crediti in zip(voti, cfu):
+        somma += voto * crediti
+    return somma / sum(cfu)
+
+
+def base_laurea(media: float) -> float:
+    """Converte una media in trentesimi in centodecimi."""
+    return media * 110 / 30
+
+
+voti: list[int] = [28, 30, 25, 27, 30, 24]
+cfu: list[int] = [9, 6, 12, 6, 9, 6]
+
+ponderata: float = media_ponderata(voti, cfu)
+print(f"Media aritmetica: {sum(voti) / len(voti):.2f}")
+print(f"Media ponderata: {ponderata:.2f}")
+print(f"Base di laurea: {base_laurea(ponderata):.1f}/110")
+print()
+
+
+# =====================================================================
+# FUORI PROGRAMMA — non fa parte del programma d'esame
+# =====================================================================
+print("--- Fuori programma: passo 13 del riscaldamento ---")
+def media(valori: list[float]) -> float:
+    """Media aritmetica (come nel passo 12)."""
+    return sum(valori) / len(valori)
+
+
+# Passo 13 — Un dizionario come parametro
+def esame_migliore(libretto: dict[str, int]) -> str:
+    """Restituisce il nome dell'esame con il voto più alto."""
+    migliore: str = ""            # il migliore visto finora
+    voto_max: int = -1            # più basso di qualsiasi voto
+    for esame, voto in libretto.items():
+        if voto > voto_max:       # trovato un voto più alto
+            migliore = esame      # si aggiornano insieme
+            voto_max = voto
+    return migliore
+
+def media_libretto(libretto: dict[str, int]) -> float:
+    """Restituisce la media dei voti del libretto."""
+    return media(list(libretto.values()))   # i voti in una lista
+
+libretto: dict[str, int] = {"Analisi": 26, "Statistica": 30, "Informatica": 28}
+print(f"Esame migliore: {esame_migliore(libretto)}")
+print(f"Media del libretto: {media_libretto(libretto):.2f}")
 print()
 
 
@@ -623,40 +672,6 @@ print()
 
 
 # ============================================================================
-print("=" * 60)
-print("Fine degli esercizi del laboratorio 04")
-print("=" * 60)
-
-# ============================================================================
-# EXTRA 1: media ponderata — media_ponderata.py
-# ============================================================================
-print("--- Extra 1: Media ponderata ---")
-def media_ponderata(voti: list[int], cfu: list[int]) -> float:
-    """Media pesata con i crediti; 0.0 se i dati non vanno bene."""
-    if len(voti) == 0 or len(voti) != len(cfu):
-        return 0.0
-    somma: int = 0
-    for voto, crediti in zip(voti, cfu):
-        somma += voto * crediti
-    return somma / sum(cfu)
-
-
-def base_laurea(media: float) -> float:
-    """Converte una media in trentesimi in centodecimi."""
-    return media * 110 / 30
-
-
-voti: list[int] = [28, 30, 25, 27, 30, 24]
-cfu: list[int] = [9, 6, 12, 6, 9, 6]
-
-ponderata: float = media_ponderata(voti, cfu)
-print(f"Media aritmetica: {sum(voti) / len(voti):.2f}")
-print(f"Media ponderata: {ponderata:.2f}")
-print(f"Base di laurea: {base_laurea(ponderata):.1f}/110")
-print()
-
-
-# ============================================================================
 # EXTRA 2: quanto manca all'esame — esami_date.py
 # ============================================================================
 print("--- Extra 2: Quanto manca all'esame ---")
@@ -772,4 +787,3 @@ for nome, funzione in misure.items():
     f, nf, diff = confronta(frequentanti, non_frequentanti, funzione)
     print(f"{nome}: {f:.2f} contro {nf:.2f} (differenza {diff:.2f})")
 print()
-

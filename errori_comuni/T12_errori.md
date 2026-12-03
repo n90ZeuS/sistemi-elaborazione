@@ -1,192 +1,223 @@
-# Errori comuni — T12: Dizionari, set e mutabilità
+# Errori comuni — T12: Funzioni: fondamenti
 
 Gli errori più frequenti commessi dagli studenti sugli argomenti della lezione T12.
 Ogni errore include il codice sbagliato, la spiegazione e la correzione.
 
 ---
 
-### Errore 1: Accesso a una chiave inesistente senza `.get()`
+### Errore 1: Argomento default mutabile `def f(x=[])`
 
 **Codice errato:**
 ```python
-studente = {"nome": "Luca", "età": 21}
-voto = studente["voto"]
+def aggiungi_elemento(elemento, lista=[]):
+    lista.append(elemento)
+    return lista
+
+print(aggiungi_elemento(1))
+print(aggiungi_elemento(2))
+print(aggiungi_elemento(3))
 ```
 
 **Cosa succede:**
 ```
-KeyError: 'voto'
+[1]
+[1, 2]
+[1, 2, 3]
 ```
+Lo studente si aspettava tre liste separate `[1]`, `[2]`, `[3]`.
 
-**Perché è sbagliato:** Quando si accede a una chiave che non esiste nel dizionario con la sintassi `dizionario[chiave]`, Python solleva un `KeyError`. Questo è particolarmente problematico quando si lavora con dati reali dove non tutte le chiavi sono garantite.
+**Perché è sbagliato:** La lista `[]` usata come valore default viene creata una sola volta, al momento della definizione della funzione. Ogni chiamata successiva lavora sulla stessa lista, che accumula tutti gli elementi. Questo è uno dei tranelli più insidiosi di Python.
 
 **Codice corretto:**
 ```python
-studente = {"nome": "Luca", "età": 21}
-voto = studente.get("voto", None)  # restituisce None se la chiave non esiste
-# oppure con un valore di default:
-voto = studente.get("voto", 0)
+def aggiungi_elemento(elemento, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(elemento)
+    return lista
+
+print(aggiungi_elemento(1))  # [1]
+print(aggiungi_elemento(2))  # [2]
+print(aggiungi_elemento(3))  # [3]
 ```
 
-**Regola da ricordare:** Usa `dizionario.get(chiave, default)` quando non sei sicuro che la chiave esista, per evitare `KeyError`.
+**Regola da ricordare:** Non usare mai oggetti mutabili (ad esempio `[]`) come valori default dei parametri: usa `None` e crea l'oggetto dentro la funzione.
 
 ---
 
-### Errore 2: Usare una lista come elemento di un set
+### Errore 2: Variabile locale che nasconde (shadow) una variabile globale
 
 **Codice errato:**
 ```python
-insieme = {[1, 2, 3], [4, 5, 6]}
+contatore = 10
+
+def incrementa():
+    contatore = contatore + 1  # sembra che usi la variabile globale
+    return contatore
+
+print(incrementa())
 ```
 
 **Cosa succede:**
 ```
-TypeError: unhashable type: 'list'
+UnboundLocalError: cannot access local variable 'contatore' where it is not associated with a value
 ```
 
-**Perché è sbagliato:** I set in Python possono contenere solo oggetti *hashable*, cioè immutabili. Le liste sono mutabili, quindi non possono essere usate come elementi di un set né come chiavi di un dizionario. Python non saprebbe come calcolare un valore hash stabile per un oggetto che può cambiare.
+**Perché è sbagliato:** Quando Python vede un assegnamento a `contatore` dentro la funzione, tratta `contatore` come variabile locale. Ma a destra di `=` si cerca di leggere `contatore` prima che le sia stato assegnato un valore locale, causando l'errore. La variabile globale è "nascosta" da quella locale.
 
 **Codice corretto:**
 ```python
-# Converti le liste in tuple (immutabili)
-insieme = {(1, 2, 3), (4, 5, 6)}
+contatore = 10
+
+def incrementa(valore):
+    return valore + 1
+
+contatore = incrementa(contatore)
+print(contatore)  # 11
 ```
 
-**Regola da ricordare:** Solo gli oggetti immutabili (numeri, stringhe, tuple) possono essere inseriti in un set o usati come chiavi di un dizionario.
+**Regola da ricordare:** Non modificare variabili globali dentro le funzioni: passa il valore come argomento e restituisci il risultato.
 
 ---
 
-### Errore 3: Assumere che un dizionario sia ordinato in senso tradizionale
+### Errore 3: Dimenticare l'istruzione `return`
 
 **Codice errato:**
 ```python
-voti = {"Luca": 28, "Anna": 30, "Marco": 25}
-# Lo studente pensa di poter accedere al "primo" elemento con un indice
-primo_voto = voti[0]
+def calcola_media(voti):
+    media = sum(voti) / len(voti)
+    # manca il return!
+
+risultato = calcola_media([28, 30, 25, 27])
+print(f"La media è: {risultato}")
 ```
 
 **Cosa succede:**
 ```
-KeyError: 0
+La media è: None
 ```
+Nessun errore, ma il risultato è `None` invece del valore calcolato.
 
-**Perché è sbagliato:** I dizionari non sono sequenze: non si accede agli elementi tramite un indice numerico, ma tramite la chiave. Da Python 3.7 i dizionari mantengono l'ordine di inserimento, ma questo non li rende indicizzabili come le liste. `voti[0]` cerca la chiave `0`, che non esiste.
+**Perché è sbagliato:** Se una funzione non contiene un'istruzione `return`, Python restituisce automaticamente `None`. Il calcolo viene eseguito correttamente, ma il risultato viene perso perché non viene restituito al chiamante.
 
 **Codice corretto:**
 ```python
-voti = {"Luca": 28, "Anna": 30, "Marco": 25}
-# Accesso per chiave
-voto_luca = voti["Luca"]
+def calcola_media(voti):
+    media = sum(voti) / len(voti)
+    return media
 
-# Se serve il "primo" elemento inserito
-prima_chiave = list(voti.keys())[0]
-primo_valore = list(voti.values())[0]
+risultato = calcola_media([28, 30, 25, 27])
+print(f"La media è: {risultato}")  # La media è: 27.5
 ```
 
-**Regola da ricordare:** I dizionari si accedono per chiave, non per posizione numerica: usa `dizionario[chiave]`, non `dizionario[indice]`.
+**Regola da ricordare:** Se la funzione deve produrre un risultato, aggiungi sempre `return valore` alla fine: senza `return`, la funzione restituisce `None`.
 
 ---
 
-### Errore 4: Argomento default mutabile in una funzione che usa un dizionario
+### Errore 4: Credere che i type hints impongano il tipo
 
 **Codice errato:**
 ```python
-def aggiungi_voto(nome, voto, registro={}):
-    registro[nome] = voto
-    return registro
+def somma(a: int, b: int) -> int:
+    return a + b
 
-r1 = aggiungi_voto("Luca", 28)
-r2 = aggiungi_voto("Anna", 30)
-print(r2)
+# Lo studente pensa che questo dia errore
+risultato = somma("ciao", "mondo")
+print(risultato)
 ```
 
 **Cosa succede:**
 ```
-{'Luca': 28, 'Anna': 30}
+ciaomondo
 ```
-Lo studente si aspettava `{'Anna': 30}`, perché pensava che `registro` fosse un dizionario vuoto ad ogni chiamata. Invece il dizionario è condiviso tra tutte le chiamate.
+Nessun errore: Python esegue la concatenazione di stringhe senza protestare.
 
-**Perché è sbagliato:** In Python, gli argomenti default mutabili (come `{}` o `[]`) vengono creati una sola volta quando la funzione è definita, non ad ogni chiamata. Tutte le chiamate successive condividono lo stesso oggetto.
+**Perché è sbagliato:** I type hints in Python sono solo annotazioni informative: servono come documentazione e per strumenti di analisi statica (come `mypy`), ma Python non li controlla a runtime. Si possono passare argomenti di qualsiasi tipo e Python non genererà errori basandosi sui type hints.
 
 **Codice corretto:**
 ```python
-def aggiungi_voto(nome, voto, registro=None):
-    if registro is None:
-        registro = {}
-    registro[nome] = voto
-    return registro
+def somma(a: int, b: int) -> int:
+    """Somma due numeri interi."""
+    return a + b
 
-r1 = aggiungi_voto("Luca", 28)
-r2 = aggiungi_voto("Anna", 30)
-print(r2)  # {'Anna': 30}
+# I type hints documentano l'uso previsto, ma tocca a noi rispettarli
+risultato = somma(3, 5)
+print(risultato)  # 8
+
+# Per un controllo esplicito:
+def somma_sicura(a: int, b: int) -> int:
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("I parametri devono essere numerici")
+    return a + b
 ```
 
-**Regola da ricordare:** Non usare mai `{}` o `[]` come valore default di un parametro: usa `None` e crea l'oggetto mutabile dentro la funzione.
+**Regola da ricordare:** I type hints sono solo suggerimenti per il programmatore e gli strumenti di analisi: Python non li verifica durante l'esecuzione.
 
 ---
 
-### Errore 5: Aliasing involontario con i dizionari
+### Errore 5: Numero di argomenti sbagliato nella chiamata
 
 **Codice errato:**
 ```python
-originale = {"corso": "Statistica", "crediti": 6}
-copia = originale  # sembra una copia, ma non lo è
+def calcola_bmi(peso, altezza):
+    return peso / (altezza ** 2)
 
-copia["crediti"] = 9
-print(originale["crediti"])
+# Chiamata con un solo argomento
+risultato = calcola_bmi(75)
 ```
 
 **Cosa succede:**
 ```
-9
+TypeError: calcola_bmi() missing 1 required positional argument: 'altezza'
 ```
-Lo studente si aspettava `6`, ma anche l'originale è stato modificato.
 
-**Perché è sbagliato:** L'assegnamento `copia = originale` non crea un nuovo dizionario: crea un *alias*, cioè un secondo nome che punta allo stesso oggetto in memoria. Qualsiasi modifica attraverso `copia` si riflette anche su `originale`, perché sono lo stesso dizionario.
+**Perché è sbagliato:** La funzione `calcola_bmi` richiede esattamente due argomenti posizionali (`peso` e `altezza`). Passarne uno solo o tre causa un `TypeError`. Python è rigoroso: il numero di argomenti nella chiamata deve corrispondere alla definizione.
 
 **Codice corretto:**
 ```python
-originale = {"corso": "Statistica", "crediti": 6}
-copia = originale.copy()  # crea una copia superficiale
+def calcola_bmi(peso, altezza):
+    return peso / (altezza ** 2)
 
-copia["crediti"] = 9
-print(originale["crediti"])  # 6 — l'originale non è toccato
+risultato = calcola_bmi(75, 1.80)
+print(f"BMI: {risultato:.1f}")  # BMI: 23.1
 ```
 
-**Regola da ricordare:** Per duplicare un dizionario usa `.copy()`; l'assegnamento `b = a` crea solo un alias, non una copia.
+**Regola da ricordare:** Controlla sempre la definizione della funzione per passare esattamente il numero e il tipo di argomenti richiesti.
 
 ---
 
-### Errore 6: Confondere `.keys()`, `.values()` e `.items()`
+### Errore 6: Confondere `print()` e `return`
 
 **Codice errato:**
 ```python
-voti = {"Luca": 28, "Anna": 30, "Marco": 25}
+def quadrato(n):
+    print(n ** 2)  # stampa il risultato, ma non lo restituisce
 
-# Lo studente vuole scorrere nomi e voti insieme
-for elemento in voti.keys():
-    print(f"{elemento[0]} ha preso {elemento[1]}")
+# Lo studente prova a usare il risultato
+risultato = quadrato(5)
+doppio = risultato * 2
 ```
 
 **Cosa succede:**
 ```
-L ha preso u
-A ha preso n
-M ha preso a
+25
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'
 ```
-Python non dà errore, ma i risultati sono completamente sbagliati: `elemento` è una stringa (la chiave), e `elemento[0]` e `elemento[1]` sono i primi due caratteri della stringa.
+Il `25` viene stampato, ma `risultato` è `None` e non si può moltiplicare.
 
-**Perché è sbagliato:** `.keys()` restituisce solo le chiavi, `.values()` solo i valori. Per ottenere coppie (chiave, valore) bisogna usare `.items()`, che restituisce tuple `(chiave, valore)`.
+**Perché è sbagliato:** `print()` mostra un valore sullo schermo ma non lo restituisce alla funzione chiamante. La funzione `quadrato` stampa `25` ma restituisce `None` (perché non ha `return`). Quando si prova a fare `None * 2`, Python solleva un errore.
 
 **Codice corretto:**
 ```python
-voti = {"Luca": 28, "Anna": 30, "Marco": 25}
+def quadrato(n):
+    return n ** 2  # restituisce il risultato
 
-# .items() restituisce coppie (chiave, valore)
-for nome, voto in voti.items():
-    print(f"{nome} ha preso {voto}")
+risultato = quadrato(5)
+print(risultato)    # 25
+doppio = risultato * 2
+print(doppio)       # 50
 ```
 
-**Regola da ricordare:** Usa `.items()` per iterare su coppie chiave-valore, `.keys()` per le sole chiavi e `.values()` per i soli valori.
+**Regola da ricordare:** `print()` mostra un valore a schermo, `return` lo restituisce al chiamante: per riutilizzare il risultato di una funzione serve `return`.
 
 ---

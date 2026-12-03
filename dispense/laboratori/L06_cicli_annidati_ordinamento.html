@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L06 — Cicli annidati e ordinamento — Sistemi di Elaborazione</title>
+    <style>
+:root {
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-dark: #1e40af;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+    --code-text: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+nav.top-nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.top-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.top-nav a:hover { text-decoration: underline; }
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 0.2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+}
+
+h4 { font-size: 1.05rem; font-weight: 600; margin-top: 1.2rem; margin-bottom: 0.3rem; }
+
+p { margin-bottom: 0.8rem; }
+
+ul, ol { margin-left: 1.5rem; margin-bottom: 0.8rem; }
+li { margin-bottom: 0.3rem; }
+
+code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace;
+    font-size: 0.88em;
+    background: var(--bg-alt);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+}
+
+/* Syntax highlighting (monokai-inspired) */
+.kw { color: #f92672; }       /* keywords */
+.fn { color: #a6e22e; }       /* function names */
+.st { color: #e6db74; }       /* strings */
+.cm { color: #75715e; }       /* comments */
+.nb { color: #66d9ef; }       /* builtins */
+.mi { color: #ae81ff; }       /* numbers */
+.op { color: #f8f8f2; }       /* operators */
+.dc { color: #a6e22e; }       /* decorators */
+
+blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 0.5rem 1rem;
+    margin: 1rem 0;
+    background: var(--accent-light);
+    border-radius: 0 4px 4px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+th {
+    background: var(--accent-dark);
+    color: white;
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover { background: var(--bg-alt); }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+hr {
+    border: none;
+    border-top: 2px solid var(--border);
+    margin: 2rem 0;
+}
+
+a { color: var(--accent); }
+a.link-soluzione { display: inline-block; font-size: 0.85em; font-weight: 600; padding: 0.15em 0.8em; border: 1.5px solid var(--accent); border-radius: 999px; text-decoration: none; }
+a.link-soluzione:hover { background: var(--accent); color: #fff; }
+[id^="sol-"] { scroll-margin-top: 1.5em; }
+[id^="sol-"]:target { background: #fef3c7; font-weight: 700; }
+
+.download-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--accent);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.download-link:hover { background: var(--accent-dark); }
+
+nav.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav.bottom-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav.bottom-nav a:hover { text-decoration: underline; }
+
+@media print {
+    nav.top-nav, nav.bottom-nav, .download-link { display: none; }
+    body { max-width: none; padding: 0; }
+    pre, table, blockquote { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<nav class="top-nav"><a href="../../index.html">Home</a> &bull; <a href="../frontali/T05_rappresentazione_dati.html">← T05</a> &bull; <a href="../../presentazioni/L06_cicli_annidati_ordinamento.html">Presentazione</a></nav>
+<h1>L06 — Cicli annidati e ordinamento</h1>
+<a class="download-link" href="L06_cicli_annidati_ordinamento.pdf" download>Scarica PDF</a>
+<h1>Laboratorio 6 — Cicli annidati e ordinamento</h1>
+<p><strong>Prerequisiti:</strong> lezione T15 (Cicli annidati e ordinamento).</p>
+<p>Oggi ci sono solo esercizi, in ordine di difficoltà, su cicli annidati, tabelle e ordinamento. Per ogni esercizio create un file <code>.py</code> con il nome indicato: dentro scrivete le funzioni richieste, con type hints e docstring, e poi chiamatele sui dati della consegna stampando i risultati. Non serve <code>input()</code>: i dati sono già scritti nella consegna. Tutto il codice di un esercizio sta in un solo file. Si comincia con un riscaldamento di 15 passi brevi, tutti nello stesso file. Alla fine c'è una challenge a scelta tra 5 temi: sceglietene uno.</p>
+<p>Ogni esercizio ha la consegna, «Da dove partire» (lo scheletro del file: commenti e nomi, il resto lo scrivete voi), un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna.</p>
+<p><strong>Soluzioni.</strong> Dopo questo laboratorio non c'è una lezione di teoria in cui vederle. Le soluzioni di riscaldamento, esercizi e challenge sono nel file <code>esercizi.py</code>, pubblicato online: il link «Soluzione →» di ogni esercizio porta al suo codice, apritelo dopo averci provato. Le soluzioni degli extra stanno sotto la consegna, in questa dispensa.</p>
+<table>
+<thead><tr>
+<th>#</th>
+<th>File</th>
+<th>Esercizio</th>
+</tr></thead><tbody>
+<tr>
+<td>Passi 1-15</td>
+<td><code>riscaldamento.py</code></td>
+<td>Riscaldamento: coppie, tabelle e scambi</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>coppie_vicine.py</code></td>
+<td>I due studenti più vicini</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>tabella_voti.py</code></td>
+<td>La tabella dei voti</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>tre_ordinamenti.py</code></td>
+<td>Tre modi di ordinare</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>classifica.py</code></td>
+<td>Classifica del corso</td>
+</tr>
+<tr>
+<td>Challenge</td>
+<td>a scelta</td>
+<td>Mercati e finanza · Sport · Imprese e marketing · Salute e scienza · Caso e probabilità</td>
+</tr>
+<tr>
+<td>Extra 1</td>
+<td><code>duplicati.py</code></td>
+<td>Badge duplicati (a casa)</td>
+</tr>
+<tr>
+<td>Extra 2</td>
+<td><code>confronti.py</code></td>
+<td>Quanti confronti (a casa)</td>
+</tr>
+<tr>
+<td>Extra 3</td>
+<td><code>contingenza.py</code></td>
+<td>Una tabella di contingenza (a casa)</td>
+</tr>
+<tr>
+<td>Extra 4</td>
+<td><code>pari_merito.py</code></td>
+<td>Pari merito in classifica (a casa)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Promemoria</h2>
+<p>Gli strumenti che servono oggi. I cicli annidati si leggono contando: se l'esterno gira <code>n</code> volte e l'interno <code>m</code> volte per ogni giro, il corpo gira <code>n * m</code> volte. Le funzioni di ordinamento lavorano sul posto: modificano la lista che ricevono e non restituiscono niente. Si possono usare <code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>abs()</code> e <code>sorted()</code>.</p>
+<pre><code><span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n):                  <span class="cm"># coppie senza ripetizioni</span>
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+        <span class="nb">print</span>(lista[i], lista[j])
+
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>], [<span class="mi">24</span>, <span class="mi">30</span>]]   <span class="cm"># righe e colonne</span>
+tabella[<span class="mi">1</span>][<span class="mi">0</span>]                       <span class="cm"># riga 1, colonna 0 -&gt; 24</span>
+<span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):    <span class="cm"># scorrere le colonne</span>
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        <span class="nb">print</span>(riga[c])
+
+valori[i], valori[j] <span class="op">=</span> valori[j], valori[i]       <span class="cm"># scambio sul posto</span>
+
+copia: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> originale.copy()             <span class="cm"># per non toccare l&#x27;originale</span>
+<span class="nb">print</span>(copia <span class="op">=</span><span class="op">=</span> <span class="nb">sorted</span>(originale))                 <span class="cm"># controllo con sorted</span></code></pre>
+<hr>
+<h2>Riscaldamento (<code>riscaldamento.py</code>)</h2>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-riscaldamento" class="link-soluzione">Soluzione →</a></p>
+<p>Quindici passi brevi, tutti nello stesso file <code>riscaldamento.py</code>: si parte da due cicli che stampano tutte le coppie e si arriva ai gesti che servono agli ordinamenti (scambiare, cercare il minimo, spostare a destra). Le funzioni dei primi passi servono di nuovo più avanti: non cancellatele. Prima di eseguire, provate a prevedere l'output; poi confrontatelo con quello atteso. Dopo ogni passo c'è «Come si fa», che spiega il codice del passo riga per riga: leggetelo dopo averci provato.</p>
+<h3>Passo 1 — Tutte le coppie di due liste</h3>
+<ul>
+<li>Create <code>studenti</code> con "Anna", "Marco", "Giulia" e <code>turni</code> con "mattina", "pomeriggio".</li>
+<li>Con due cicli <code>for</code>, uno dentro l'altro, stampate ogni studente insieme a ogni turno, nel formato <code>Anna - mattina</code>. Prima di eseguire, prevedete quante righe escono.</li>
+</ul>
+<pre><code>Anna <span class="op">-</span> mattina
+Anna <span class="op">-</span> pomeriggio
+Marco <span class="op">-</span> mattina
+Marco <span class="op">-</span> pomeriggio
+Giulia <span class="op">-</span> mattina
+Giulia <span class="op">-</span> pomeriggio</code></pre>
+<h4>Come si fa — passo 1</h4>
+<pre><code>studenti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>]
+turni: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;mattina&quot;</span>, <span class="st">&quot;pomeriggio&quot;</span>]
+<span class="kw">for</span> studente <span class="kw">in</span> studenti:          <span class="cm"># ciclo esterno</span>
+    <span class="kw">for</span> turno <span class="kw">in</span> turni:            <span class="cm"># ciclo interno</span>
+        <span class="nb">print</span>(<span class="st">f&quot;{studente} - {turno}&quot;</span>)</code></pre>
+<ul>
+<li>Il ciclo esterno prende uno studente per volta. Per ognuno, il ciclo interno scorre tutti i turni.</li>
+<li>Il corpo del ciclo interno (la <code>print</code>) è indentato due volte: sta dentro tutti e due i cicli.</li>
+<li>Anna esce con mattina e pomeriggio, poi si passa a Marco: l'interno ricomincia da capo a ogni giro dell'esterno.</li>
+<li>Righe stampate: 3 studenti per 2 turni, cioè 6.</li>
+</ul>
+<h3>Passo 2 — Quante volte gira il corpo</h3>
+<ul>
+<li>Con gli stessi due cicli, al posto della <code>print</code> aumentate di 1 un contatore <code>volte</code>.</li>
+<li>Stampate <code>volte</code> e, accanto, il prodotto <code>len(studenti) * len(turni)</code>: sono lo stesso numero.</li>
+</ul>
+<pre><code>Il corpo gira <span class="mi">6</span> volte
+<span class="mi">3</span> <span class="op">*</span> <span class="mi">2</span> <span class="op">=</span> <span class="mi">6</span></code></pre>
+<h4>Come si fa — passo 2</h4>
+<pre><code>studenti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>]
+turni: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;mattina&quot;</span>, <span class="st">&quot;pomeriggio&quot;</span>]
+volte: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> studente <span class="kw">in</span> studenti:
+    <span class="kw">for</span> turno <span class="kw">in</span> turni:
+        volte <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>                 <span class="cm"># il corpo gira una volta per ogni coppia</span>
+<span class="nb">print</span>(<span class="st">f&quot;Il corpo gira {volte} volte&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;{len(studenti)} * {len(turni)} = {len(studenti) * len(turni)}&quot;</span>)</code></pre>
+<ul>
+<li><code>volte</code> parte da 0 e sta fuori dai cicli: così non si azzera a ogni giro.</li>
+<li>Il corpo del ciclo interno gira una volta per ogni coppia (studente, turno).</li>
+<li>Se l'esterno gira <code>n</code> volte e l'interno <code>m</code> volte per ogni giro dell'esterno, il corpo gira <code>n * m</code> volte.</li>
+<li>Per leggere un ciclo annidato basta contare: quanto gira l'esterno, quanto l'interno.</li>
+</ul>
+<h3>Passo 3 — Una lista con sé stessa</h3>
+<ul>
+<li>Create <code>tempi = [12.5, 30.0, 14.0]</code>: i minuti che tre studenti impiegano per arrivare in università.</li>
+<li>Con due cicli sulla stessa lista stampate ogni coppia <code>a</code> e <code>b</code> con la differenza assoluta (<code>abs(a - b)</code>) con due decimali.</li>
+<li>Contate le righe: quante sono? Guardate le coppie con due valori uguali e quelle che compaiono due volte.</li>
+</ul>
+<pre><code><span class="mi">12.5</span> e <span class="mi">12.5</span>: differenza <span class="mi">0.00</span>
+<span class="mi">12.5</span> e <span class="mi">30.0</span>: differenza <span class="mi">17.50</span>
+<span class="mi">12.5</span> e <span class="mi">14.0</span>: differenza <span class="mi">1.50</span>
+<span class="mi">30.0</span> e <span class="mi">12.5</span>: differenza <span class="mi">17.50</span>
+<span class="mi">30.0</span> e <span class="mi">30.0</span>: differenza <span class="mi">0.00</span>
+<span class="mi">30.0</span> e <span class="mi">14.0</span>: differenza <span class="mi">16.00</span>
+<span class="mi">14.0</span> e <span class="mi">12.5</span>: differenza <span class="mi">1.50</span>
+<span class="mi">14.0</span> e <span class="mi">30.0</span>: differenza <span class="mi">16.00</span>
+<span class="mi">14.0</span> e <span class="mi">14.0</span>: differenza <span class="mi">0.00</span></code></pre>
+<h4>Come si fa — passo 3</h4>
+<pre><code>tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">12.5</span>, <span class="mi">30.0</span>, <span class="mi">14.0</span>]
+<span class="kw">for</span> a <span class="kw">in</span> tempi:
+    <span class="kw">for</span> b <span class="kw">in</span> tempi:
+        <span class="nb">print</span>(<span class="st">f&quot;{a} e {b}: differenza {abs(a - b):.2f}&quot;</span>)</code></pre>
+<ul>
+<li>I due cicli scorrono la stessa lista: le coppie sono 3 per 3, cioè 9.</li>
+<li>Ci sono le coppie di un valore con sé stesso (12.5 e 12.5), con differenza 0.</li>
+<li>Ogni coppia compare due volte, in un ordine e nell'altro: 12.5 e 30.0, poi 30.0 e 12.5.</li>
+<li>Per confrontare gli studenti a due a due di solito non servono né le coppie con sé stessi né i doppioni: il passo dopo li toglie.</li>
+</ul>
+<h3>Passo 4 — Coppie senza ripetizioni</h3>
+<ul>
+<li>Con la stessa lista <code>tempi</code>, scrivete due cicli sugli indici: <code>i</code> con <code>range(n)</code> e <code>j</code> con <code>range(i + 1, n)</code>, dove <code>n = len(tempi)</code>.</li>
+<li>Stampate ogni coppia <code>tempi[i]</code> e <code>tempi[j]</code> con la differenza, come prima. Quante righe escono adesso?</li>
+</ul>
+<pre><code><span class="mi">12.5</span> e <span class="mi">30.0</span>: differenza <span class="mi">17.50</span>
+<span class="mi">12.5</span> e <span class="mi">14.0</span>: differenza <span class="mi">1.50</span>
+<span class="mi">30.0</span> e <span class="mi">14.0</span>: differenza <span class="mi">16.00</span></code></pre>
+<h4>Come si fa — passo 4</h4>
+<pre><code>tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">12.5</span>, <span class="mi">30.0</span>, <span class="mi">14.0</span>]
+n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(tempi)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):      <span class="cm"># j parte da i + 1</span>
+        <span class="nb">print</span>(<span class="st">f&quot;{tempi[i]} e {tempi[j]}: differenza {abs(tempi[i] - tempi[j]):.2f}&quot;</span>)</code></pre>
+<ul>
+<li>Ora i cicli scorrono gli indici, perché serve sapere dove si è nella lista.</li>
+<li><code>j</code> parte da <code>i + 1</code>: quando <code>i</code> vale 0, <code>j</code> vale 1 e 2; quando <code>i</code> vale 1, <code>j</code> vale solo 2; quando <code>i</code> vale 2, <code>range(3, 3)</code> è vuoto.</li>
+<li>Così ogni coppia compare una volta sola e nessun valore è confrontato con sé stesso.</li>
+<li>Le righe sono 3 invece di 9. Nella figura le coppie scelte sono le celle azzurre sopra la diagonale.</li>
+</ul>
+<h3>Passo 5 — Contare le coppie</h3>
+<ul>
+<li>Con <code>n = 6</code> e gli stessi due cicli sugli indici (senza stampare le coppie) contate in <code>coppie</code> quante volte gira il corpo.</li>
+<li>Stampate <code>coppie</code> e la formula <code>n * (n - 1) // 2</code>: devono coincidere.</li>
+</ul>
+<pre><code><span class="mi">15</span> coppie, formula <span class="mi">15</span></code></pre>
+<h4>Come si fa — passo 5</h4>
+<pre><code>n: <span class="nb">int</span> <span class="op">=</span> <span class="mi">6</span>
+coppie: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+        coppie <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+<span class="nb">print</span>(<span class="st">f&quot;{coppie} coppie, formula {n * (n - 1) // 2}&quot;</span>)</code></pre>
+<ul>
+<li>Per <code>i = 0</code> il ciclo interno gira 5 volte, per <code>i = 1</code> 4 volte, e così via fino a 0 volte: 5 + 4 + 3 + 2 + 1 + 0 = 15.</li>
+<li>In generale le coppie senza ripetizioni di <code>n</code> elementi sono <code>n * (n - 1) / 2</code>.</li>
+<li>Si usa <code>//</code> perché il risultato è un intero: <code>n * (n - 1)</code> è sempre pari.</li>
+<li>Con 6 studenti ci sono 15 confronti, con 60 studenti 1770: cresce in fretta.</li>
+</ul>
+<h3>Passo 6 — La coppia più vicina</h3>
+<ul>
+<li>Con <code>tempi = [35.0, 12.0, 50.0, 20.0, 41.0]</code> cercate la coppia di valori con la differenza assoluta più piccola.</li>
+<li>Partite dalla coppia di posizioni 0 e 1; nei cicli annidati (con <code>j</code> da <code>i + 1</code>) aggiornate <code>migliore</code> e <code>coppia</code> quando trovate una differenza minore.</li>
+<li>Stampate la coppia e la differenza con due decimali.</li>
+</ul>
+<pre><code>Coppia più vicina: (<span class="mi">35.0</span>, <span class="mi">41.0</span>), differenza <span class="mi">6.00</span></code></pre>
+<h4>Come si fa — passo 6</h4>
+<pre><code>tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">35.0</span>, <span class="mi">12.0</span>, <span class="mi">50.0</span>, <span class="mi">20.0</span>, <span class="mi">41.0</span>]
+migliore: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(tempi[<span class="mi">0</span>] <span class="op">-</span> tempi[<span class="mi">1</span>])   <span class="cm"># prima coppia</span>
+coppia: <span class="nb">tuple</span>[<span class="nb">float</span>, <span class="nb">float</span>] <span class="op">=</span> (tempi[<span class="mi">0</span>], tempi[<span class="mi">1</span>])
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tempi)):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(tempi)):
+        differenza: <span class="nb">float</span> <span class="op">=</span> <span class="nb">abs</span>(tempi[i] <span class="op">-</span> tempi[j])
+        <span class="kw">if</span> differenza <span class="op">&lt;</span> migliore:    <span class="cm"># trovata una coppia più vicina</span>
+            migliore <span class="op">=</span> differenza
+            coppia <span class="op">=</span> (tempi[i], tempi[j])
+<span class="nb">print</span>(<span class="st">f&quot;Coppia più vicina: {coppia}, differenza {migliore:.2f}&quot;</span>)</code></pre>
+<ul>
+<li>È lo stesso schema del minimo di una lista: si parte da un valore valido e lo si aggiorna quando se ne trova uno migliore.</li>
+<li>Qui il valore da minimizzare è la differenza, e insieme ad essa si tiene da parte la coppia.</li>
+<li>La prima coppia, 35.0 e 12.0, ha differenza 23: le altre la battono se sono più piccole. Alla fine vince 35.0 e 41.0.</li>
+<li>Il confronto è <code><</code> e non <code><=</code>: in caso di parità resta la prima coppia trovata.</li>
+</ul>
+<h3>Passo 7 — Una tabella è una lista di liste</h3>
+<ul>
+<li>Create <code>voti = [[26, 28, 30], [24, 25, 27], [30, 29, 28]]</code>: una riga per studente, una colonna per esame.</li>
+<li>Stampate la seconda riga, il valore in riga 1 e colonna 2, e il numero di righe e di colonne.</li>
+<li>Con un ciclo <code>for</code> sulle righe stampate le tre righe una sotto l'altra.</li>
+</ul>
+<pre><code>[<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>]
+<span class="mi">27</span>
+<span class="mi">3</span> righe, <span class="mi">3</span> colonne
+[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>]
+[<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>]
+[<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]</code></pre>
+<h4>Come si fa — passo 7</h4>
+<pre><code>voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>],
+                         [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>],
+                         [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="nb">print</span>(voti[<span class="mi">1</span>])                      <span class="cm"># una riga intera</span>
+<span class="nb">print</span>(voti[<span class="mi">1</span>][<span class="mi">2</span>])                   <span class="cm"># riga 1, colonna 2</span>
+<span class="nb">print</span>(<span class="st">f&quot;{len(voti)} righe, {len(voti[0])} colonne&quot;</span>)
+<span class="kw">for</span> riga <span class="kw">in</span> voti:
+    <span class="nb">print</span>(riga)</code></pre>
+<ul>
+<li>Ogni elemento di <code>voti</code> è a sua volta una lista: una riga della tabella.</li>
+<li><code>voti[1]</code> è la seconda riga; <code>voti[1][2]</code> prende da quella riga l'elemento di indice 2. Prima la riga, poi la colonna.</li>
+<li><code>len(voti)</code> conta le righe, <code>len(voti[0])</code> gli elementi della prima riga, cioè le colonne.</li>
+<li>Il ciclo <code>for riga in voti</code> dà una riga per volta: ogni <code>riga</code> è una lista.</li>
+</ul>
+<h3>Passo 8 — Somma e media per riga</h3>
+<ul>
+<li>Con la tabella <code>voti</code> del passo precedente, per ogni riga calcolate la somma con un ciclo interno.</li>
+<li>Stampate somma e media (due decimali) di ogni riga.</li>
+</ul>
+<pre><code>Somma <span class="mi">84</span>, media <span class="mi">28.00</span>
+Somma <span class="mi">76</span>, media <span class="mi">25.33</span>
+Somma <span class="mi">87</span>, media <span class="mi">29.00</span></code></pre>
+<h4>Come si fa — passo 8</h4>
+<pre><code>voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="kw">for</span> riga <span class="kw">in</span> voti:
+    somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>                 <span class="cm"># si azzera a ogni riga</span>
+    <span class="kw">for</span> v <span class="kw">in</span> riga:
+        somma <span class="op">+</span><span class="op">=</span> v
+    <span class="nb">print</span>(<span class="st">f&quot;Somma {somma}, media {somma / len(riga):.2f}&quot;</span>)</code></pre>
+<ul>
+<li>Il ciclo esterno prende una riga; l'interno ne somma gli elementi.</li>
+<li><code>somma = 0</code> sta dentro il ciclo esterno ma fuori dall'interno: deve ripartire da zero per ogni riga.</li>
+<li>Se si mettesse prima del ciclo esterno, ogni riga si sommerebbe alle precedenti.</li>
+<li>La media si divide per <code>len(riga)</code>, il numero di colonne.</li>
+</ul>
+<h3>Passo 9 — Somma e media per colonna</h3>
+<ul>
+<li>Sempre con <code>voti</code>, per ogni colonna sommate i valori di tutte le righe.</li>
+<li>Il ciclo esterno scorre gli indici di colonna con <code>range(len(voti[0]))</code>. Stampate la media di ogni colonna con due decimali.</li>
+</ul>
+<pre><code>Colonna <span class="mi">0</span>: media <span class="mi">26.67</span>
+Colonna <span class="mi">1</span>: media <span class="mi">27.33</span>
+Colonna <span class="mi">2</span>: media <span class="mi">28.33</span></code></pre>
+<h4>Come si fa — passo 9</h4>
+<pre><code>voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+<span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti[<span class="mi">0</span>])):       <span class="cm"># c = indice di colonna</span>
+    somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> riga <span class="kw">in</span> voti:
+        somma <span class="op">+</span><span class="op">=</span> riga[c]            <span class="cm"># l&#x27;elemento di colonna c</span>
+    <span class="nb">print</span>(<span class="st">f&quot;Colonna {c}: media {somma / len(voti):.2f}&quot;</span>)</code></pre>
+<ul>
+<li>Per le colonne non c'è un ciclo pronto: si scorrono gli indici da 0 a <code>len(voti[0]) - 1</code>.</li>
+<li>Per ogni indice <code>c</code>, il ciclo interno visita tutte le righe e prende l'elemento di posto <code>c</code>.</li>
+<li>La media si divide per <code>len(voti)</code>, il numero di righe.</li>
+<li>Scambiando i due cicli si perde il conto: la somma ripartirebbe da zero a ogni elemento.</li>
+</ul>
+<h3>Passo 10 — Il massimo di una tabella</h3>
+<ul>
+<li>Cercate il voto più alto della tabella <code>voti</code> e la sua posizione (riga e colonna).</li>
+<li>Partite da <code>voti[0][0]</code>; con due cicli sugli indici aggiornate massimo, riga e colonna quando trovate un valore più alto.</li>
+<li>Stampate <code>Massimo 30 in riga 0, colonna 2</code> (con i vostri valori).</li>
+</ul>
+<pre><code>Massimo <span class="mi">30</span> <span class="kw">in</span> riga <span class="mi">0</span>, colonna <span class="mi">2</span></code></pre>
+<h4>Come si fa — passo 10</h4>
+<pre><code>voti: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">26</span>, <span class="mi">28</span>, <span class="mi">30</span>], [<span class="mi">24</span>, <span class="mi">25</span>, <span class="mi">27</span>], [<span class="mi">30</span>, <span class="mi">29</span>, <span class="mi">28</span>]]
+massimo: <span class="nb">int</span> <span class="op">=</span> voti[<span class="mi">0</span>][<span class="mi">0</span>]
+riga_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+col_max: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="kw">for</span> r <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti)):
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(voti[r])):
+        <span class="kw">if</span> voti[r][c] <span class="op">&gt;</span> massimo:
+            massimo <span class="op">=</span> voti[r][c]
+            riga_max <span class="op">=</span> r
+            col_max <span class="op">=</span> c
+<span class="nb">print</span>(<span class="st">f&quot;Massimo {massimo} in riga {riga_max}, colonna {col_max}&quot;</span>)</code></pre>
+<ul>
+<li>Stesso schema del massimo di una lista, con due indici: la posizione di un valore in una tabella è la coppia (riga, colonna).</li>
+<li>Si aggiornano insieme valore e posizione, altrimenti non si saprebbe più dove si trova il massimo.</li>
+<li>Il 30 compare due volte, in riga 0 e in riga 2: con <code>></code> resta la prima volta che lo si trova.</li>
+<li>Con <code>>=</code> si otterrebbe l'ultima posizione: <code>riga 2, colonna 0</code>.</li>
+</ul>
+<h3>Passo 11 — Duplicati con due cicli</h3>
+<ul>
+<li>Create <code>codici = [4012, 3987, 4012, 4105]</code>: i codici di quattro badge.</li>
+<li>Con due cicli sugli indici (<code>j</code> da <code>i + 1</code>) stampate ogni coppia di posizioni in cui compare lo stesso codice, nel formato <code>4012 compare in posizione 0 e 2</code>.</li>
+</ul>
+<pre><code><span class="mi">4012</span> compare <span class="kw">in</span> posizione <span class="mi">0</span> e <span class="mi">2</span></code></pre>
+<h4>Come si fa — passo 11</h4>
+<pre><code>codici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">4012</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4105</span>]
+<span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(codici)):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(codici)):
+        <span class="kw">if</span> codici[i] <span class="op">=</span><span class="op">=</span> codici[j]:   <span class="cm"># stesso valore in due posizioni</span>
+            <span class="nb">print</span>(<span class="st">f&quot;{codici[i]} compare in posizione {i} e {j}&quot;</span>)</code></pre>
+<ul>
+<li>Ogni coppia di posizioni <code>(i, j)</code> è confrontata una volta sola: per questo <code>j</code> parte da <code>i + 1</code>.</li>
+<li>Se i due valori sono uguali, è un duplicato e se ne stampano le posizioni.</li>
+<li>Se un codice comparisse tre volte, in posizioni 0, 2 e 5, uscirebbero tre coppie: (0, 2), (0, 5) e (2, 5).</li>
+<li>Un valore unico, come 3987, non esce mai.</li>
+</ul>
+<h3>Passo 12 — Scambiare due elementi</h3>
+<ul>
+<li>Create <code>valori = [30, 18, 25]</code> e scambiate i primi due elementi con <code>valori[0], valori[1] = valori[1], valori[0]</code>. Stampate la lista.</li>
+<li>Provate poi la versione sbagliata, su una copia della lista: <code>valori[0] = valori[1]</code> seguito da <code>valori[1] = valori[0]</code>.</li>
+</ul>
+<pre><code>[<span class="mi">18</span>, <span class="mi">30</span>, <span class="mi">25</span>]
+[<span class="mi">18</span>, <span class="mi">18</span>, <span class="mi">25</span>]</code></pre>
+<h4>Come si fa — passo 12</h4>
+<pre><code>valori: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">25</span>]
+valori[<span class="mi">0</span>], valori[<span class="mi">1</span>] <span class="op">=</span> valori[<span class="mi">1</span>], valori[<span class="mi">0</span>]   <span class="cm"># scambio</span>
+<span class="nb">print</span>(valori)
+
+sbagliata: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">25</span>]
+sbagliata[<span class="mi">0</span>] <span class="op">=</span> sbagliata[<span class="mi">1</span>]        <span class="cm"># il 30 è perso</span>
+sbagliata[<span class="mi">1</span>] <span class="op">=</span> sbagliata[<span class="mi">0</span>]
+<span class="nb">print</span>(sbagliata)</code></pre>
+<ul>
+<li>A destra dell'uguale Python costruisce la tupla <code>(valori[1], valori[0])</code>, a sinistra la spacchetta nelle due posizioni: lo scambio avviene in un colpo solo.</li>
+<li>Nella versione sbagliata la prima riga copia 18 sopra il 30, che sparisce: la seconda riga copia di nuovo 18.</li>
+<li>Lo scambio è il gesto base di tutti gli ordinamenti di oggi.</li>
+<li>La lista cambia sul posto: non serve <code>return</code>.</li>
+</ul>
+<h3>Passo 13 — Il minimo da un punto in poi</h3>
+<ul>
+<li>Scrivete <code>indice_minimo(valori: list[float], inizio: int) -> int</code>, che restituisce la posizione del valore più piccolo tra <code>inizio</code> e la fine della lista.</li>
+<li>Con <code>valori = [27, 19, 30, 21, 24]</code> stampate <code>indice_minimo(valori, 0)</code> e <code>indice_minimo(valori, 2)</code>, poi scambiate il primo elemento con il minimo trovato e stampate la lista.</li>
+</ul>
+<pre><code>Minimo da <span class="mi">0</span>: posizione <span class="mi">1</span>
+Minimo da <span class="mi">2</span>: posizione <span class="mi">3</span>
+[<span class="mi">19</span>, <span class="mi">27</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]</code></pre>
+<h4>Come si fa — passo 13</h4>
+<pre><code><span class="kw">def</span> <span class="fn">indice_minimo</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>], inizio: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Restituisce la posizione del minimo da inizio in poi.&quot;&quot;&quot;</span>
+    pos: <span class="nb">int</span> <span class="op">=</span> inizio                    <span class="cm"># il minimo visto finora</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(inizio <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(valori)):
+        <span class="kw">if</span> valori[k] <span class="op">&lt;</span> valori[pos]:
+            pos <span class="op">=</span> k
+    <span class="kw">return</span> pos
+
+valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">27</span>, <span class="mi">19</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+<span class="nb">print</span>(<span class="st">f&quot;Minimo da 0: posizione {indice_minimo(valori, 0)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Minimo da 2: posizione {indice_minimo(valori, 2)}&quot;</span>)
+p: <span class="nb">int</span> <span class="op">=</span> indice_minimo(valori, <span class="mi">0</span>)
+valori[<span class="mi">0</span>], valori[p] <span class="op">=</span> valori[p], valori[<span class="mi">0</span>]
+<span class="nb">print</span>(valori)</code></pre>
+<ul>
+<li>Si tiene da parte la posizione del minimo, non il valore: serve per lo scambio.</li>
+<li>Il ciclo parte da <code>inizio + 1</code> perché <code>inizio</code> è già il candidato.</li>
+<li>Da 0 il minimo è 19, in posizione 1; da 2 il minimo è 21, in posizione 3.</li>
+<li>Dopo lo scambio il valore più piccolo è al suo posto, in testa: è il primo passo del selection sort.</li>
+</ul>
+<h3>Passo 14 — Un passaggio tra vicini</h3>
+<ul>
+<li>Con <code>valori = [27, 19, 30, 21, 24]</code> scorrete le coppie di elementi vicini: per <code>k</code> da 0 a <code>len(valori) - 2</code> confrontate <code>valori[k]</code> con <code>valori[k + 1]</code>.</li>
+<li>Se il primo è maggiore del secondo, scambiateli. Alla fine stampate la lista: dove si trova il valore più grande?</li>
+</ul>
+<pre><code>[<span class="mi">19</span>, <span class="mi">27</span>, <span class="mi">21</span>, <span class="mi">24</span>, <span class="mi">30</span>]</code></pre>
+<h4>Come si fa — passo 14</h4>
+<pre><code>valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">27</span>, <span class="mi">19</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori) <span class="op">-</span> <span class="mi">1</span>):          <span class="cm"># k da 0 a n - 2</span>
+    <span class="kw">if</span> valori[k] <span class="op">&gt;</span> valori[k <span class="op">+</span> <span class="mi">1</span>]:         <span class="cm"># vicini nell&#x27;ordine sbagliato</span>
+        valori[k], valori[k <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[k <span class="op">+</span> <span class="mi">1</span>], valori[k]
+<span class="nb">print</span>(valori)</code></pre>
+<ul>
+<li><code>range(len(valori) - 1)</code> si ferma a <code>n - 2</code>, così <code>valori[k + 1]</code> esiste sempre.</li>
+<li>27 e 19 si scambiano; 27 e 30 restano; 30 e 21 si scambiano; 30 e 24 si scambiano.</li>
+<li>Il 30 viene spinto avanti a ogni confronto e finisce in fondo: un solo passaggio basta a mettere a posto il massimo.</li>
+<li>Il resto della lista non è ancora ordinato: il bubble sort ripete il passaggio.</li>
+</ul>
+<h3>Passo 15 — Inserire nel posto giusto</h3>
+<ul>
+<li>Con <code>valori = [19, 27, 30, 21, 24]</code> i primi tre elementi sono già in ordine. Prendete <code>x = valori[3]</code> (il 21).</li>
+<li>Con un ciclo <code>while</code> spostate di un posto a destra gli elementi a sinistra di <code>x</code> che sono maggiori, poi mettete <code>x</code> nel posto lasciato libero. Stampate la lista.</li>
+</ul>
+<pre><code>[<span class="mi">19</span>, <span class="mi">21</span>, <span class="mi">27</span>, <span class="mi">30</span>, <span class="mi">24</span>]</code></pre>
+<h4>Come si fa — passo 15</h4>
+<pre><code>valori: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">19</span>, <span class="mi">27</span>, <span class="mi">30</span>, <span class="mi">21</span>, <span class="mi">24</span>]
+k: <span class="nb">int</span> <span class="op">=</span> <span class="mi">3</span>                         <span class="cm"># i primi k elementi sono ordinati</span>
+x: <span class="nb">float</span> <span class="op">=</span> valori[k]               <span class="cm"># l&#x27;elemento da inserire</span>
+j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+<span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span> <span class="kw">and</span> valori[j] <span class="op">&gt;</span> x:    <span class="cm"># finché c&#x27;è un maggiore a sinistra</span>
+    valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[j]      <span class="cm"># lo sposto a destra</span>
+    j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> x                  <span class="cm"># il posto libero è j + 1</span>
+<span class="nb">print</span>(valori)</code></pre>
+<ul>
+<li><code>x</code> è messo da parte, quindi si può sovrascrivere la sua casella senza perderlo.</li>
+<li>30 e 27 sono maggiori di 21: si spostano a destra, uno alla volta. Con 19 il ciclo si ferma.</li>
+<li>La condizione <code>j >= 0</code> va scritta per prima: a <code>j = -1</code> non si deve leggere <code>valori[j]</code>.</li>
+<li><code>x</code> va in posizione <code>j + 1</code>: è il posto che si è liberato. È il passo dell'insertion sort.</li>
+</ul>
+<hr>
+<h2>Esercizio 1 — I due studenti più vicini (<code>coppie_vicine.py</code>)</h2>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-coppie_vicine" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Create la lista <code>studenti: list[tuple[str, int]] = [("Anna", 27), ("Marco", 22), ("Giulia", 30), ("Luca", 25), ("Sara", 28)]</code> (nome e voto).</li>
+<li>Scrivete <code>coppia_piu_vicina(studenti: list[tuple[str, int]]) -> tuple[str, str, int]</code>, che con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i nomi dei due studenti con i voti più vicini e la differenza.</li>
+<li>Con un altro doppio ciclo stampate le coppie con differenza al massimo 2, contando quante coppie avete confrontato in tutto.</li>
+<li>Stampate il numero di coppie e la coppia più vicina.</li>
+</ol>
+<p><strong>Da dove partire</strong></p>
+<p>I commenti seguono i passi della consegna: ogni commento corrisponde a una o più righe di codice, da scrivere subito sotto. Al posto di <code>...</code> scrivete il vostro codice.</p>
+<pre><code><span class="cm"># 1. dati</span>
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">int</span>]] <span class="op">=</span> [(<span class="st">&quot;Anna&quot;</span>, <span class="mi">27</span>), ...]
+
+<span class="cm"># 2. funzione: i due studenti con i voti più vicini</span>
+<span class="kw">def</span> <span class="fn">coppia_piu_vicina</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">str</span>, <span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i due studenti con i voti più vicini e la differenza.&quot;&quot;&quot;</span>
+    <span class="cm"># parto dalla prima coppia (posizioni 0 e 1)</span>
+    <span class="cm"># due cicli sugli indici: i, poi j da i + 1</span>
+    <span class="cm">#     calcolo la differenza dei voti</span>
+    <span class="cm">#     se è minore della migliore, aggiorno i due nomi e la differenza</span>
+    <span class="cm"># restituisco i due nomi e la differenza</span>
+    ...
+
+<span class="cm"># 3. coppie con differenza al massimo 2, e conteggio delle coppie</span>
+coppie: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+<span class="cm"># due cicli sugli indici, con j da i + 1:</span>
+<span class="cm">#     aumento coppie</span>
+<span class="cm">#     se la differenza è al massimo 2, stampo la coppia</span>
+
+<span class="cm"># 4. stampo il numero di coppie e la coppia più vicina</span></code></pre>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>Anna e Luca: differenza <span class="mi">2</span>
+Anna e Sara: differenza <span class="mi">1</span>
+Giulia e Sara: differenza <span class="mi">2</span>
+Coppie confrontate: <span class="mi">10</span>
+Più vicini: Anna e Sara (differenza <span class="mi">1</span>)</code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>aggiungete <code>("Dino", 26)</code> alla lista → <code>Anna e Dino: differenza 1</code> / <code>Luca e Dino: differenza 1</code> / <code>Sara e Dino: differenza 2</code> / <code>Coppie confrontate: 15</code></li>
+<li>il voto di Luca diventa 28 → <code>Anna e Luca: differenza 1</code> / <code>Giulia e Luca: differenza 2</code> / <code>Luca e Sara: differenza 0</code> / <code>Più vicini: Luca e Sara (differenza 0)</code></li>
+<li>soglia 0 al posto di 2 (<code>differenza <= 0</code>) → non esce nessuna coppia, ma <code>Coppie confrontate: 10</code> e <code>Più vicini: Anna e Sara (differenza 1)</code> restano uguali</li>
+</ul>
+<hr>
+<h2>Esercizio 2 — La tabella dei voti (<code>tabella_voti.py</code>)</h2>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-tabella_voti" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Create <code>esami = ["Analisi", "Statistica", "Informatica"]</code>, <code>nomi = ["Anna", "Marco", "Giulia", "Luca"]</code> e la tabella dei voti <code>tabella: list[list[int]]</code> della tabella qui sotto: una riga per studente, una colonna per esame.</li>
+<li>Scrivete <code>medie_righe(tabella) -> list[float]</code> e <code>medie_colonne(tabella) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>posizione_massimo(tabella) -> tuple[int, int]</code>, che restituisce riga e colonna del voto più alto (con <code>></code> resta il primo).</li>
+<li>Stampate la media di ogni studente e di ogni esame con due decimali, il voto massimo con chi l'ha preso e in quale esame, e l'esame con la media più bassa.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Studente</th>
+<th>Analisi</th>
+<th>Statistica</th>
+<th>Informatica</th>
+</tr></thead><tbody>
+<tr>
+<td>Anna</td>
+<td>23</td>
+<td>27</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Marco</td>
+<td>29</td>
+<td>30</td>
+<td>28</td>
+</tr>
+<tr>
+<td>Giulia</td>
+<td>21</td>
+<td>24</td>
+<td>26</td>
+</tr>
+<tr>
+<td>Luca</td>
+<td>27</td>
+<td>26</td>
+<td>29</td>
+</tr>
+</tbody></table>
+<p><strong>Da dove partire</strong></p>
+<p>I commenti seguono i passi della consegna: ogni commento corrisponde a una o più righe di codice, da scrivere subito sotto. Al posto di <code>...</code> scrivete il vostro codice.</p>
+<pre><code><span class="cm"># 1. dati</span>
+esami: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Analisi&quot;</span>, <span class="st">&quot;Statistica&quot;</span>, <span class="st">&quot;Informatica&quot;</span>]
+nomi: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;Anna&quot;</span>, <span class="st">&quot;Marco&quot;</span>, <span class="st">&quot;Giulia&quot;</span>, <span class="st">&quot;Luca&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">23</span>, <span class="mi">27</span>, <span class="mi">25</span>], ...]
+
+<span class="cm"># 2. funzioni</span>
+<span class="kw">def</span> <span class="fn">medie_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni riga.&quot;&quot;&quot;</span>
+    <span class="cm"># lista medie vuota</span>
+    <span class="cm"># per ogni riga: somma = 0, ciclo interno sugli elementi, aggiungo la media</span>
+    <span class="cm"># restituisco la lista</span>
+    ...
+
+<span class="kw">def</span> <span class="fn">medie_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">float</span>]:
+    <span class="st">&quot;&quot;&quot;Media di ogni colonna.&quot;&quot;&quot;</span>
+    <span class="cm"># per ogni indice di colonna c: somma = 0, ciclo interno sulle righe (riga[c])</span>
+    ...
+
+<span class="kw">def</span> <span class="fn">posizione_massimo</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">tuple</span>[<span class="nb">int</span>, <span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce riga e colonna del valore più alto.&quot;&quot;&quot;</span>
+    <span class="cm"># parto da (0, 0); due cicli sugli indici; aggiorno se trovo un valore più alto</span>
+    ...
+
+<span class="cm"># 3. stampo la media di ogni studente (nome e media)</span>
+<span class="cm"># 4. stampo la media di ogni esame</span>
+<span class="cm"># 5. stampo il voto massimo, chi l&#x27;ha preso e in quale esame</span>
+<span class="cm"># 6. stampo l&#x27;esame con la media più bassa (min e index sulla lista delle medie)</span></code></pre>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>Anna: <span class="mi">25.00</span>
+Marco: <span class="mi">29.00</span>
+Giulia: <span class="mi">23.67</span>
+Luca: <span class="mi">27.33</span>
+Analisi: <span class="mi">25.00</span>
+Statistica: <span class="mi">26.75</span>
+Informatica: <span class="mi">27.00</span>
+Voto massimo: <span class="mi">30</span>, Marco <span class="kw">in</span> Statistica
+Esame più difficile: Analisi</code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>aggiungete la riga <code>[30, 30, 30]</code> per Sara → <code>Sara: 30.00</code> / <code>Analisi: 26.00</code> / <code>Statistica: 27.40</code> / <code>Informatica: 27.60</code></li>
+<li><code>tabella[2][0]</code> diventa 30 → <code>Giulia: 26.67</code> / <code>Analisi: 27.25</code> / <code>Esame più difficile: Statistica</code></li>
+</ul>
+<hr>
+<h2>Esercizio 3 — Tre modi di ordinare (<code>tre_ordinamenti.py</code>)</h2>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-tre_ordinamenti" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Scrivete tre funzioni che ordinano la lista sul posto, dal più piccolo al più grande, e non restituiscono niente: <code>selection_sort(valori: list[float]) -> None</code>, <code>bubble_sort(valori: list[float]) -> None</code> e <code>insertion_sort(valori: list[float]) -> None</code>.</li>
+<li>Selection sort: per ogni posizione <code>i</code> cercate il minimo da <code>i</code> in poi e scambiatelo con l'elemento in <code>i</code>.</li>
+<li>Bubble sort: ripetete il passaggio tra vicini; se in un passaggio non avviene nessuno scambio, la lista è ordinata e il ciclo si ferma subito.</li>
+<li>Insertion sort: per ogni <code>k</code> da 1, prendete <code>valori[k]</code> e inseritelo nel posto giusto tra i primi <code>k</code> elementi, già in ordine.</li>
+<li>Con <code>tempi = [35.0, 12.5, 50.0, 20.0, 18.5, 41.0]</code> provate le tre funzioni, ognuna su una copia (<code>tempi.copy()</code>): stampate il risultato e se è uguale a <code>sorted(tempi)</code>. Alla fine stampate <code>tempi</code>: non è cambiata.</li>
+</ol>
+<p><strong>Da dove partire</strong></p>
+<p>I commenti seguono i passi della consegna: ogni commento corrisponde a una o più righe di codice, da scrivere subito sotto. Al posto di <code>...</code> scrivete il vostro codice.</p>
+<pre><code><span class="kw">def</span> <span class="fn">selection_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: a ogni giro porta il minimo in posizione i.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="cm"># per i da 0 a n - 2:</span>
+    <span class="cm">#     pos = i (posizione del minimo)</span>
+    <span class="cm">#     per j da i + 1 a n - 1: se valori[j] &lt; valori[pos], pos = j</span>
+    <span class="cm">#     scambio valori[i] con valori[pos]</span>
+    ...
+
+<span class="kw">def</span> <span class="fn">bubble_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: scambia i vicini fuori ordine, finché serve.&quot;&quot;&quot;</span>
+    <span class="cm"># ripeto il passaggio al massimo n - 1 volte:</span>
+    <span class="cm">#     scambiato = False</span>
+    <span class="cm">#     per k da 0 a n - 2 (meno i passaggi già fatti):</span>
+    <span class="cm">#         se valori[k] &gt; valori[k + 1]: scambio e scambiato = True</span>
+    <span class="cm">#     se non ho scambiato niente: esco (break)</span>
+    ...
+
+<span class="kw">def</span> <span class="fn">insertion_sort</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto: inserisce ogni elemento tra quelli già ordinati.&quot;&quot;&quot;</span>
+    <span class="cm"># per k da 1 a n - 1:</span>
+    <span class="cm">#     x = valori[k], j = k - 1</span>
+    <span class="cm">#     finché j &gt;= 0 e valori[j] &gt; x: sposto valori[j] a destra, j -= 1</span>
+    <span class="cm">#     metto x in valori[j + 1]</span>
+    ...
+
+<span class="cm"># provo le tre funzioni su copie di tempi</span>
+tempi: <span class="nb">list</span>[<span class="nb">float</span>] <span class="op">=</span> [<span class="mi">35.0</span>, <span class="mi">12.5</span>, <span class="mi">50.0</span>, <span class="mi">20.0</span>, <span class="mi">18.5</span>, <span class="mi">41.0</span>]
+<span class="cm"># per ognuna: copia, ordino, stampo il risultato e il confronto con sorted(tempi)</span>
+<span class="cm"># alla fine stampo tempi</span></code></pre>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>selection_sort: [<span class="mi">12.5</span>, <span class="mi">18.5</span>, <span class="mi">20.0</span>, <span class="mi">35.0</span>, <span class="mi">41.0</span>, <span class="mi">50.0</span>] <span class="kw">True</span>
+bubble_sort: [<span class="mi">12.5</span>, <span class="mi">18.5</span>, <span class="mi">20.0</span>, <span class="mi">35.0</span>, <span class="mi">41.0</span>, <span class="mi">50.0</span>] <span class="kw">True</span>
+insertion_sort: [<span class="mi">12.5</span>, <span class="mi">18.5</span>, <span class="mi">20.0</span>, <span class="mi">35.0</span>, <span class="mi">41.0</span>, <span class="mi">50.0</span>] <span class="kw">True</span>
+Originale: [<span class="mi">35.0</span>, <span class="mi">12.5</span>, <span class="mi">50.0</span>, <span class="mi">20.0</span>, <span class="mi">18.5</span>, <span class="mi">41.0</span>]</code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>lista vuota, <code>tempi = []</code> → <code>selection_sort: [] True</code> / <code>bubble_sort: [] True</code> / <code>insertion_sort: [] True</code> / <code>Originale: []</code></li>
+<li>lista già ordinata <code>[1.0, 2.0, 3.0, 4.0]</code> → <code>selection_sort: [1.0, 2.0, 3.0, 4.0] True</code> / <code>bubble_sort: [1.0, 2.0, 3.0, 4.0] True</code> / <code>insertion_sort: [1.0, 2.0, 3.0, 4.0] True</code> / <code>Originale: [1.0, 2.0, 3.0, 4.0]</code></li>
+<li>valori ripetuti <code>[3.0, 1.0, 3.0, 1.0]</code> → <code>selection_sort: [1.0, 1.0, 3.0, 3.0] True</code> / <code>bubble_sort: [1.0, 1.0, 3.0, 3.0] True</code> / <code>insertion_sort: [1.0, 1.0, 3.0, 3.0] True</code> / <code>Originale: [3.0, 1.0, 3.0, 1.0]</code></li>
+<li><code>copia.sort()</code> al posto della vostra funzione → stesso risultato: in pratica si usa quello di Python</li>
+</ul>
+<hr>
+<h2>Esercizio 4 — Classifica del corso (<code>classifica.py</code>)</h2>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-classifica" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Create <code>voti = [24, 30, 18, 27, 22]</code> e <code>studenti: list[tuple[str, float]] = [("Marco", 26.4), ("Anna", 28.1), ("Sara", 27.2), ("Luca", 24.9), ("Giulia", 29.3)]</code> (nome e media).</li>
+<li>Scrivete <code>ordina_decrescente(valori: list[float]) -> None</code>: un selection sort in cui cercate il massimo invece del minimo, così la lista esce dal più grande al più piccolo.</li>
+<li>Scrivete <code>ordina_per_media(studenti: list[tuple[str, float]]) -> None</code>: un insertion sort sul posto che confronta la media (<code>s[1]</code>) e ordina dalla più alta alla più bassa.</li>
+<li>Scrivete <code>ordina_per_nome(studenti: list[tuple[str, float]]) -> None</code>: lo stesso algoritmo, ma confrontando il nome (<code>s[0]</code>) in ordine alfabetico.</li>
+<li>Stampate i voti ordinati, la classifica numerata con la media a due decimali e i nomi in ordine alfabetico separati da virgole.</li>
+</ol>
+<p><strong>Da dove partire</strong></p>
+<p>I commenti seguono i passi della consegna: ogni commento corrisponde a una o più righe di codice, da scrivere subito sotto. Al posto di <code>...</code> scrivete il vostro codice.</p>
+<pre><code><span class="cm"># 1. dati</span>
+voti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">24</span>, <span class="mi">30</span>, <span class="mi">18</span>, <span class="mi">27</span>, <span class="mi">22</span>]
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> [(<span class="st">&quot;Marco&quot;</span>, <span class="mi">26.4</span>), ...]
+
+<span class="cm"># 2. selection sort decrescente: cerco il massimo invece del minimo</span>
+<span class="kw">def</span> <span class="fn">ordina_decrescente</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Ordina sul posto dal più grande al più piccolo.&quot;&quot;&quot;</span>
+    ...
+
+<span class="cm"># 3. insertion sort sulle tuple, confronto la media s[1], decrescente</span>
+<span class="kw">def</span> <span class="fn">ordina_per_media</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto: media decrescente.&quot;&quot;&quot;</span>
+    ...
+
+<span class="cm"># 4. lo stesso algoritmo, confronto il nome s[0], alfabetico</span>
+<span class="kw">def</span> <span class="fn">ordina_per_nome</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto: nome in ordine alfabetico.&quot;&quot;&quot;</span>
+    ...
+
+<span class="cm"># 5. chiamo le funzioni e stampo:</span>
+<span class="cm">#    i voti decrescenti</span>
+<span class="cm">#    la classifica numerata (posizione, nome, media)</span>
+<span class="cm">#    i nomi in ordine alfabetico, separati da virgole (&quot;, &quot;.join(...))</span></code></pre>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>Voti decrescenti: [<span class="mi">30</span>, <span class="mi">27</span>, <span class="mi">24</span>, <span class="mi">22</span>, <span class="mi">18</span>]
+<span class="mi">1.</span> Giulia: <span class="mi">29.30</span>
+<span class="mi">2.</span> Anna: <span class="mi">28.10</span>
+<span class="mi">3.</span> Sara: <span class="mi">27.20</span>
+<span class="mi">4.</span> Marco: <span class="mi">26.40</span>
+<span class="mi">5.</span> Luca: <span class="mi">24.90</span>
+Per nome: Anna, Giulia, Luca, Marco, Sara</code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>aggiungete <code>("Elena", 27.5)</code> → <code>3. Elena: 27.50</code> / <code>4. Sara: 27.20</code> / <code>5. Marco: 26.40</code> / <code>6. Luca: 24.90</code></li>
+<li>in <code>ordina_decrescente</code> scrivete <code><</code> al posto di <code>></code> → <code>Voti decrescenti: [18, 22, 24, 27, 30]</code></li>
+<li>in <code>ordina_per_media</code> scrivete <code>></code> al posto di <code><</code> (<code>studenti[j][1] > s[1]</code>) → la classifica si rovescia: <code>1. Luca: 24.90</code> in testa e <code>5. Giulia: 29.30</code> in fondo</li>
+</ul>
+<hr>
+<h2>Challenge a scelta</h2>
+<p>Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e usano gli stessi strumenti: cambiano la storia e i dati. Ogni tema continua nei laboratori successivi.</p>
+<table>
+<thead><tr>
+<th>Tema</th>
+<th>Challenge</th>
+<th>File</th>
+</tr></thead><tbody>
+<tr>
+<td>Mercati e finanza</td>
+<td>Titoli a confronto</td>
+<td><code>ch_mercati.py</code></td>
+</tr>
+<tr>
+<td>Sport</td>
+<td>Il campionato a punti</td>
+<td><code>ch_sport.py</code></td>
+</tr>
+<tr>
+<td>Imprese e marketing</td>
+<td>Le vendite a settimane</td>
+<td><code>ch_negozio.py</code></td>
+</tr>
+<tr>
+<td>Salute e scienza</td>
+<td>Le visite dello studio</td>
+<td><code>ch_salute.py</code></td>
+</tr>
+<tr>
+<td>Caso e probabilità</td>
+<td>Il torneo dei dadi</td>
+<td><code>ch_probabilita.py</code></td>
+</tr>
+</tbody></table>
+<p><strong>Tutte le challenge chiedono:</strong></p>
+<ul>
+<li>I dati sono in una tabella (lista di liste) e in due liste di nomi, per le righe e per le colonne. Nessun dato è sbagliato: qui si calcola e si ordina.</li>
+<li>Quattro funzioni, ciascuna con type hints e docstring di una riga; le funzioni non stampano, a stampare ci pensa il programma principale.</li>
+<li>Cicli annidati per medie e coppie, un ordinamento scritto da voi (niente <code>sorted()</code> per ordinare: serve solo per il controllo).</li>
+</ul>
+<hr>
+<h3>Challenge · Mercati e finanza — Titoli a confronto (<code>ch_mercati.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-ch_mercati" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<p>Giulia ha seguito quattro titoli del suo portafoglio per quattro giorni. La tabella riporta il rendimento giornaliero in percentuale: una riga per titolo, una colonna per giorno.</p>
+<ol>
+<li>Create <code>nomi</code>, <code>colonne</code> e <code>tabella: list[list[float]]</code> con i dati della tabella (una riga per titolo, una colonna per giorno).</li>
+<li>Scrivete <code>medie_righe(tabella: list[list[float]]) -> list[float]</code> e <code>medie_colonne(tabella: list[list[float]]) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>coppia_vicina(nomi: list[str], medie: list[float]) -> tuple[str, str, float]</code>: con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i due nomi con le medie più vicine e la differenza.</li>
+<li>Scrivete <code>ordina_decrescente(coppie: list[tuple[str, float]]) -> None</code>: ordina sul posto una lista di coppie (nome, media), dal rendimento medio più alto, confrontando <code>c[1]</code>. Scegliete voi uno dei tre algoritmi.</li>
+<li>Stampate la media di ogni riga e di ogni colonna, la coppia più vicina e la classifica numerata (due decimali). Alla fine stampate se i valori della classifica sono uguali a <code>sorted(medie, reverse=True)</code>.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Titolo</th>
+<th>01/12</th>
+<th>02/12</th>
+<th>03/12</th>
+<th>04/12</th>
+</tr></thead><tbody>
+<tr>
+<td>ENRG</td>
+<td>2.1</td>
+<td>0.6</td>
+<td>-1.4</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>BANK</td>
+<td>-1.6</td>
+<td>1.4</td>
+<td>0.8</td>
+<td>-0.2</td>
+</tr>
+<tr>
+<td>TECH</td>
+<td>2.4</td>
+<td>1.2</td>
+<td>-0.8</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>MIB</td>
+<td>0.9</td>
+<td>-0.5</td>
+<td>1.1</td>
+<td>0.3</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>ENRG: rendimento medio <span class="mi">0.65</span><span class="op">%</span>
+BANK: rendimento medio <span class="mi">0.10</span><span class="op">%</span>
+TECH: rendimento medio <span class="mi">1.05</span><span class="op">%</span>
+MIB: rendimento medio <span class="mi">0.45</span><span class="op">%</span>
+<span class="mi">01</span><span class="op">/</span><span class="mi">12</span>: media <span class="kw">del</span> mercato <span class="mi">0.95</span><span class="op">%</span>
+<span class="mi">02</span><span class="op">/</span><span class="mi">12</span>: media <span class="kw">del</span> mercato <span class="mi">0.68</span><span class="op">%</span>
+<span class="mi">03</span><span class="op">/</span><span class="mi">12</span>: media <span class="kw">del</span> mercato <span class="op">-</span><span class="mi">0.07</span><span class="op">%</span>
+<span class="mi">04</span><span class="op">/</span><span class="mi">12</span>: media <span class="kw">del</span> mercato <span class="mi">0.70</span><span class="op">%</span>
+Titoli più simili: ENRG e MIB (differenza <span class="mi">0.20</span>)
+<span class="mi">1.</span> TECH: <span class="mi">1.05</span>
+<span class="mi">2.</span> ENRG: <span class="mi">0.65</span>
+<span class="mi">3.</span> MIB: <span class="mi">0.45</span>
+<span class="mi">4.</span> BANK: <span class="mi">0.10</span>
+Uguale a <span class="nb">sorted</span>: <span class="kw">True</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>il rendimento di BANK del 03/12 diventa <code>2.8</code> → <code>BANK: rendimento medio 0.60%</code> / <code>03/12: media del mercato 0.42%</code> / <code>Titoli più simili: ENRG e BANK (differenza 0.05)</code> / <code>3. BANK: 0.60</code></li>
+<li>il rendimento di MIB del 01/12 diventa <code>-0.3</code> → <code>MIB: rendimento medio 0.15%</code> / <code>01/12: media del mercato 0.65%</code> / <code>Titoli più simili: BANK e MIB (differenza 0.05)</code> / <code>3. MIB: 0.15</code></li>
+</ul>
+<hr>
+<h3>Challenge · Sport — Il campionato a punti (<code>ch_sport.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-ch_sport" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<p>Quattro piloti, quattro gare. La tabella riporta i punti ottenuti da ogni pilota in ogni gara: una riga per pilota, una colonna per gara.</p>
+<ol>
+<li>Create <code>nomi</code>, <code>colonne</code> e <code>tabella: list[list[float]]</code> con i dati della tabella (una riga per pilota, una colonna per gara).</li>
+<li>Scrivete <code>medie_righe(tabella: list[list[float]]) -> list[float]</code> e <code>medie_colonne(tabella: list[list[float]]) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>coppia_vicina(nomi: list[str], medie: list[float]) -> tuple[str, str, float]</code>: con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i due nomi con le medie più vicine e la differenza.</li>
+<li>Scrivete <code>ordina_decrescente(coppie: list[tuple[str, float]]) -> None</code>: ordina sul posto una lista di coppie (nome, media), dal media di punti più alta, confrontando <code>c[1]</code>. Scegliete voi uno dei tre algoritmi.</li>
+<li>Stampate la media di ogni riga e di ogni colonna, la coppia più vicina e la classifica numerata (due decimali). Alla fine stampate se i valori della classifica sono uguali a <code>sorted(medie, reverse=True)</code>.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Pilota</th>
+<th>Gara 1</th>
+<th>Gara 2</th>
+<th>Gara 3</th>
+<th>Gara 4</th>
+</tr></thead><tbody>
+<tr>
+<td>Ferri</td>
+<td>25</td>
+<td>18</td>
+<td>15</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Lanza</td>
+<td>18</td>
+<td>25</td>
+<td>12</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Moro</td>
+<td>15</td>
+<td>12</td>
+<td>25</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Neri</td>
+<td>12</td>
+<td>15</td>
+<td>18</td>
+<td>10</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>Ferri: <span class="mi">20.75</span> punti a gara
+Lanza: <span class="mi">17.75</span> punti a gara
+Moro: <span class="mi">17.50</span> punti a gara
+Neri: <span class="mi">13.75</span> punti a gara
+Gara <span class="mi">1</span>: <span class="mi">17.50</span> punti <span class="kw">in</span> media
+Gara <span class="mi">2</span>: <span class="mi">17.50</span> punti <span class="kw">in</span> media
+Gara <span class="mi">3</span>: <span class="mi">17.50</span> punti <span class="kw">in</span> media
+Gara <span class="mi">4</span>: <span class="mi">17.25</span> punti <span class="kw">in</span> media
+Piloti più vicini: Lanza e Moro (differenza <span class="mi">0.25</span>)
+<span class="mi">1.</span> Ferri: <span class="mi">20.75</span>
+<span class="mi">2.</span> Lanza: <span class="mi">17.75</span>
+<span class="mi">3.</span> Moro: <span class="mi">17.50</span>
+<span class="mi">4.</span> Neri: <span class="mi">13.75</span>
+Uguale a <span class="nb">sorted</span>: <span class="kw">True</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>Neri prende 20 punti nella gara 4 → <code>Neri: 16.25 punti a gara</code> / <code>Gara 4: 19.75 punti in media</code> / <code>4. Neri: 16.25</code></li>
+<li>Moro prende 18 punti nella gara 3 → <code>Moro: 15.75 punti a gara</code> / <code>Gara 3: 15.75 punti in media</code> / <code>Piloti più vicini: Lanza e Moro (differenza 2.00)</code> / <code>3. Moro: 15.75</code></li>
+</ul>
+<hr>
+<h3>Challenge · Imprese e marketing — Le vendite a settimane (<code>ch_negozio.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-ch_negozio" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<p>Il negozio online ha venduto quattro prodotti per quattro settimane. La tabella riporta i pezzi venduti: una riga per prodotto, una colonna per settimana.</p>
+<ol>
+<li>Create <code>nomi</code>, <code>colonne</code> e <code>tabella: list[list[float]]</code> con i dati della tabella (una riga per prodotto, una colonna per settimana).</li>
+<li>Scrivete <code>medie_righe(tabella: list[list[float]]) -> list[float]</code> e <code>medie_colonne(tabella: list[list[float]]) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>coppia_vicina(nomi: list[str], medie: list[float]) -> tuple[str, str, float]</code>: con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i due nomi con le medie più vicine e la differenza.</li>
+<li>Scrivete <code>ordina_decrescente(coppie: list[tuple[str, float]]) -> None</code>: ordina sul posto una lista di coppie (nome, media), dal media di pezzi più alta, confrontando <code>c[1]</code>. Scegliete voi uno dei tre algoritmi.</li>
+<li>Stampate la media di ogni riga e di ogni colonna, la coppia più vicina e la classifica numerata (due decimali). Alla fine stampate se i valori della classifica sono uguali a <code>sorted(medie, reverse=True)</code>.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Prodotto</th>
+<th>Sett. 1</th>
+<th>Sett. 2</th>
+<th>Sett. 3</th>
+<th>Sett. 4</th>
+</tr></thead><tbody>
+<tr>
+<td>zaino</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>borraccia</td>
+<td>10</td>
+<td>8</td>
+<td>12</td>
+<td>9</td>
+</tr>
+<tr>
+<td>quaderno</td>
+<td>30</td>
+<td>25</td>
+<td>30</td>
+<td>27</td>
+</tr>
+<tr>
+<td>cuffie</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>zaino: <span class="mi">4.50</span> pezzi a settimana
+borraccia: <span class="mi">9.75</span> pezzi a settimana
+quaderno: <span class="mi">28.00</span> pezzi a settimana
+cuffie: <span class="mi">3.25</span> pezzi a settimana
+Sett. <span class="mi">1</span>: <span class="mi">11.25</span> pezzi per prodotto
+Sett. <span class="mi">2</span>: <span class="mi">10.50</span> pezzi per prodotto
+Sett. <span class="mi">3</span>: <span class="mi">12.00</span> pezzi per prodotto
+Sett. <span class="mi">4</span>: <span class="mi">11.75</span> pezzi per prodotto
+Prodotti più vicini: zaino e cuffie (differenza <span class="mi">1.25</span>)
+<span class="mi">1.</span> quaderno: <span class="mi">28.00</span>
+<span class="mi">2.</span> borraccia: <span class="mi">9.75</span>
+<span class="mi">3.</span> zaino: <span class="mi">4.50</span>
+<span class="mi">4.</span> cuffie: <span class="mi">3.25</span>
+Uguale a <span class="nb">sorted</span>: <span class="kw">True</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>le cuffie vendono <code>[2, 4, 6, 12]</code> → <code>cuffie: 6.00 pezzi a settimana</code> / <code>Sett. 3: 13.00 pezzi per prodotto</code> / <code>Sett. 4: 13.50 pezzi per prodotto</code> / <code>Prodotti più vicini: zaino e cuffie (differenza 1.50)</code></li>
+<li>lo zaino vende <code>[3, 5, 4, 20]</code> → <code>zaino: 8.00 pezzi a settimana</code> / <code>Sett. 4: 15.25 pezzi per prodotto</code> / <code>Prodotti più vicini: zaino e borraccia (differenza 1.75)</code> / <code>3. zaino: 8.00</code></li>
+</ul>
+<hr>
+<h3>Challenge · Salute e scienza — Le visite dello studio (<code>ch_salute.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-ch_salute" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<p>Quattro pazienti dello studio vengono visitati quattro volte. La tabella riporta la pressione sistolica in mmHg: una riga per paziente, una colonna per visita.</p>
+<ol>
+<li>Create <code>nomi</code>, <code>colonne</code> e <code>tabella: list[list[float]]</code> con i dati della tabella (una riga per paziente, una colonna per visita).</li>
+<li>Scrivete <code>medie_righe(tabella: list[list[float]]) -> list[float]</code> e <code>medie_colonne(tabella: list[list[float]]) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>coppia_vicina(nomi: list[str], medie: list[float]) -> tuple[str, str, float]</code>: con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i due nomi con le medie più vicine e la differenza.</li>
+<li>Scrivete <code>ordina_decrescente(coppie: list[tuple[str, float]]) -> None</code>: ordina sul posto una lista di coppie (nome, media), dal pressione media più alta, confrontando <code>c[1]</code>. Scegliete voi uno dei tre algoritmi.</li>
+<li>Stampate la media di ogni riga e di ogni colonna, la coppia più vicina e la classifica numerata (due decimali). Alla fine stampate se i valori della classifica sono uguali a <code>sorted(medie, reverse=True)</code>.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Paziente</th>
+<th>Visita 1</th>
+<th>Visita 2</th>
+<th>Visita 3</th>
+<th>Visita 4</th>
+</tr></thead><tbody>
+<tr>
+<td>P01</td>
+<td>152</td>
+<td>146</td>
+<td>138</td>
+<td>135</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>148</td>
+<td>147</td>
+<td>145</td>
+<td>146</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>160</td>
+<td>151</td>
+<td>149</td>
+<td>144</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>155</td>
+<td>150</td>
+<td>144</td>
+<td>142</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>P01: pressione media <span class="mi">142.75</span> mmHg
+P02: pressione media <span class="mi">146.50</span> mmHg
+P03: pressione media <span class="mi">151.00</span> mmHg
+P04: pressione media <span class="mi">147.75</span> mmHg
+Visita <span class="mi">1</span>: <span class="mi">153.75</span> mmHg <span class="kw">in</span> media
+Visita <span class="mi">2</span>: <span class="mi">148.50</span> mmHg <span class="kw">in</span> media
+Visita <span class="mi">3</span>: <span class="mi">144.00</span> mmHg <span class="kw">in</span> media
+Visita <span class="mi">4</span>: <span class="mi">141.75</span> mmHg <span class="kw">in</span> media
+Pazienti più simili: P02 e P04 (differenza <span class="mi">1.25</span>)
+<span class="mi">1.</span> P03: <span class="mi">151.00</span>
+<span class="mi">2.</span> P04: <span class="mi">147.75</span>
+<span class="mi">3.</span> P02: <span class="mi">146.50</span>
+<span class="mi">4.</span> P01: <span class="mi">142.75</span>
+Uguale a <span class="nb">sorted</span>: <span class="kw">True</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>P02 alla visita 4 misura <code>140</code> → <code>P02: pressione media 145.00 mmHg</code> / <code>Visita 4: 140.25 mmHg in media</code> / <code>Pazienti più simili: P01 e P02 (differenza 2.25)</code> / <code>3. P02: 145.00</code></li>
+<li>P01 alla visita 1 misura <code>170</code> → <code>P01: pressione media 147.25 mmHg</code> / <code>Visita 1: 158.25 mmHg in media</code> / <code>Pazienti più simili: P01 e P04 (differenza 0.50)</code> / <code>3. P01: 147.25</code></li>
+</ul>
+<hr>
+<h3>Challenge · Caso e probabilità — Il torneo dei dadi (<code>ch_probabilita.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-ch_probabilita" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<p>Quattro giocatori giocano quattro round con due dadi. La tabella riporta la somma dei due dadi di ogni round: una riga per giocatore, una colonna per round.</p>
+<ol>
+<li>Create <code>nomi</code>, <code>colonne</code> e <code>tabella: list[list[float]]</code> con i dati della tabella (una riga per giocatore, una colonna per round).</li>
+<li>Scrivete <code>medie_righe(tabella: list[list[float]]) -> list[float]</code> e <code>medie_colonne(tabella: list[list[float]]) -> list[float]</code>, con due cicli annidati ciascuna.</li>
+<li>Scrivete <code>coppia_vicina(nomi: list[str], medie: list[float]) -> tuple[str, str, float]</code>: con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i due nomi con le medie più vicine e la differenza.</li>
+<li>Scrivete <code>ordina_decrescente(coppie: list[tuple[str, float]]) -> None</code>: ordina sul posto una lista di coppie (nome, media), dal somma media più alta, confrontando <code>c[1]</code>. Scegliete voi uno dei tre algoritmi.</li>
+<li>Stampate la media di ogni riga e di ogni colonna, la coppia più vicina e la classifica numerata (due decimali). Alla fine stampate se i valori della classifica sono uguali a <code>sorted(medie, reverse=True)</code>.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Giocatore</th>
+<th>Round 1</th>
+<th>Round 2</th>
+<th>Round 3</th>
+<th>Round 4</th>
+</tr></thead><tbody>
+<tr>
+<td>Ada</td>
+<td>7</td>
+<td>3</td>
+<td>11</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Bea</td>
+<td>12</td>
+<td>7</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Ciro</td>
+<td>5</td>
+<td>9</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Dino</td>
+<td>8</td>
+<td>2</td>
+<td>9</td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>Ada: somma media <span class="mi">7.25</span>
+Bea: somma media <span class="mi">7.50</span>
+Ciro: somma media <span class="mi">8.00</span>
+Dino: somma media <span class="mi">6.00</span>
+Round <span class="mi">1</span>: somma media <span class="mi">8.00</span>
+Round <span class="mi">2</span>: somma media <span class="mi">5.25</span>
+Round <span class="mi">3</span>: somma media <span class="mi">7.50</span>
+Round <span class="mi">4</span>: somma media <span class="mi">8.00</span>
+Giocatori più vicini: Ada e Bea (differenza <span class="mi">0.25</span>)
+<span class="mi">1.</span> Ciro: <span class="mi">8.00</span>
+<span class="mi">2.</span> Bea: <span class="mi">7.50</span>
+<span class="mi">3.</span> Ada: <span class="mi">7.25</span>
+<span class="mi">4.</span> Dino: <span class="mi">6.00</span>
+Uguale a <span class="nb">sorted</span>: <span class="kw">True</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>Dino fa <code>[8, 12, 9, 12]</code> → <code>Dino: somma media 10.25</code> / <code>Round 2: somma media 7.75</code> / <code>Round 4: somma media 9.75</code> / <code>1. Dino: 10.25</code></li>
+<li>Ada fa <code>[7, 3, 11, 12]</code> → <code>Ada: somma media 8.25</code> / <code>Round 4: somma media 9.00</code> / <code>Giocatori più vicini: Ada e Ciro (differenza 0.25)</code> / <code>1. Ada: 8.25</code></li>
+</ul>
+<hr>
+<h2>Domande di verifica</h2>
+<ol>
+<li>Due cicli annidati scorrono una lista di 5 elementi e una di 8: quante volte gira il corpo? E se <code>j</code> parte da <code>i + 1</code> su una lista sola di 8 elementi?</li>
+<li>In <code>coppie_vicine.py</code>, perché <code>j</code> parte da <code>i + 1</code> e non da 0? Cosa cambierebbe nel risultato e nel numero di confronti?</li>
+<li>In <code>tabella_voti.py</code>, perché per le colonne serve <code>range(len(tabella[0]))</code> e non basta <code>for riga in tabella</code>? Dove va scritto <code>somma = 0</code>?</li>
+<li>In <code>tre_ordinamenti.py</code>, cosa fa <code>bubble_sort</code> su una lista già ordinata con l'uscita anticipata? E senza? E <code>selection_sort</code>?</li>
+<li>In <code>classifica.py</code>, cosa si cambia nel codice per ordinare dal più grande al più piccolo? Perché con le tuple si confronta <code>s[1]</code>?</li>
+</ol>
+<hr>
+<h2>Esercizi extra</h2>
+<p>Questi esercizi non si fanno in laboratorio: sono materiale in più per allenarsi a casa, nello stesso ordine di difficoltà. Sotto ogni consegna c'è la soluzione: provate prima da soli e guardatela solo alla fine, per confrontarla con la vostra.</p>
+<hr>
+<h3>Extra 1 — Badge duplicati (<code>duplicati.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-duplicati" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Create <code>codici: list[int] = [4012, 3987, 4012, 4105, 3987, 4012, 4200]</code>: i codici letti all'ingresso di un'aula.</li>
+<li>Scrivete <code>duplicati(valori: list[int]) -> list[int]</code>, che con due cicli (<code>j</code> da <code>i + 1</code>) restituisce i valori che compaiono più volte, ognuno una volta sola (controllate con <code>not in</code>).</li>
+<li>Scrivete <code>posizioni(valori: list[int], v: int) -> list[int]</code>, con le posizioni in cui compare <code>v</code>, e <code>senza_duplicati(valori: list[int]) -> list[int]</code>, che tiene la prima occorrenza di ogni valore.</li>
+<li>Stampate per ogni duplicato le sue posizioni, quanti codici si possono togliere e la lista senza duplicati.</li>
+</ol>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code><span class="mi">4012</span>: posizioni [<span class="mi">0</span>, <span class="mi">2</span>, <span class="mi">5</span>]
+<span class="mi">3987</span>: posizioni [<span class="mi">1</span>, <span class="mi">4</span>]
+Codici da togliere: <span class="mi">3</span>
+Senza duplicati: [<span class="mi">4012</span>, <span class="mi">3987</span>, <span class="mi">4105</span>, <span class="mi">4200</span>]</code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>aggiungete <code>4105</code> in fondo alla lista → <code>4105: posizioni [3, 7]</code> / <code>Codici da togliere: 4</code></li>
+<li>lista senza ripetizioni <code>[1, 2, 3]</code> → <code>Codici da togliere: 0</code> / <code>Senza duplicati: [1, 2, 3]</code></li>
+</ul>
+<p><strong>Soluzione</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">duplicati</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce i valori che compaiono più volte, ognuno una volta.&quot;&quot;&quot;</span>
+    trovati: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori)):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, <span class="nb">len</span>(valori)):
+            <span class="kw">if</span> valori[i] <span class="op">=</span><span class="op">=</span> valori[j] <span class="kw">and</span> valori[i] <span class="kw">not</span> <span class="kw">in</span> trovati:
+                trovati.append(valori[i])
+    <span class="kw">return</span> trovati
+
+
+<span class="kw">def</span> <span class="fn">posizioni</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>], v: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Restituisce le posizioni in cui compare v.&quot;&quot;&quot;</span>
+    <span class="kw">return</span> [k <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(valori)) <span class="kw">if</span> valori[k] <span class="op">=</span><span class="op">=</span> v]
+
+
+<span class="kw">def</span> <span class="fn">senza_duplicati</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Tiene la prima occorrenza di ogni valore.&quot;&quot;&quot;</span>
+    risultato: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> v <span class="kw">in</span> valori:
+        <span class="kw">if</span> v <span class="kw">not</span> <span class="kw">in</span> risultato:
+            risultato.append(v)
+    <span class="kw">return</span> risultato
+
+
+codici: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">4012</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4105</span>, <span class="mi">3987</span>, <span class="mi">4012</span>, <span class="mi">4200</span>]
+<span class="kw">for</span> v <span class="kw">in</span> duplicati(codici):
+    <span class="nb">print</span>(<span class="st">f&quot;{v}: posizioni {posizioni(codici, v)}&quot;</span>)
+puliti: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> senza_duplicati(codici)
+<span class="nb">print</span>(<span class="st">f&quot;Codici da togliere: {len(codici) - len(puliti)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Senza duplicati: {puliti}&quot;</span>)</code></pre>
+<hr>
+<h3>Extra 2 — Quanti confronti (<code>confronti.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-confronti" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Riscrivete i tre ordinamenti in modo che restituiscano il numero di confronti tra due elementi della lista: <code>selection_sort_conta</code>, <code>bubble_sort_conta</code> e <code>insertion_sort_conta</code>, tutte con <code>valori: list[int]</code> e tipo di ritorno <code>int</code>. Nell'insertion sort scrivete il ciclo <code>while j >= 0:</code> con il confronto dentro e un <code>break</code>, così da contare ogni confronto.</li>
+<li>Tre liste di 8 elementi: <code>casuale = [35, 12, 50, 20, 18, 41, 27, 9]</code>, <code>ordinata = sorted(casuale)</code> e <code>inversa = ordinata[::-1]</code>.</li>
+<li>Per ogni algoritmo stampate i confronti sulle tre liste (ognuna su una copia). Quali algoritmi cambiano numero di confronti al variare dell'ordine iniziale?</li>
+</ol>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>selection: <span class="mi">28</span> <span class="mi">28</span> <span class="mi">28</span>
+bubble: <span class="mi">28</span> <span class="mi">7</span> <span class="mi">28</span>
+insertion: <span class="mi">22</span> <span class="mi">7</span> <span class="mi">28</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>liste di 4 elementi, <code>casuale = [3, 1, 4, 2]</code> → <code>selection: 6 6 6</code> / <code>bubble: 6 3 6</code> / <code>insertion: 5 3 6</code></li>
+<li><code>casuale</code> con 10 elementi <code>[35, 12, 50, 20, 18, 41, 27, 9, 3, 44]</code> → <code>selection: 45 45 45</code> / <code>bubble: 45 9 45</code> / <code>insertion: 32 9 45</code></li>
+</ul>
+<p><strong>Soluzione</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">selection_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[j] <span class="op">&lt;</span> valori[pos]:
+                pos <span class="op">=</span> j
+        valori[i], valori[pos] <span class="op">=</span> valori[pos], valori[i]
+    <span class="kw">return</span> confronti
+
+
+<span class="kw">def</span> <span class="fn">bubble_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Bubble sort con uscita anticipata; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(valori)
+    <span class="kw">for</span> passaggio <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        scambiato: <span class="nb">bool</span> <span class="op">=</span> <span class="kw">False</span>
+        <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span> <span class="op">-</span> passaggio):
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[k] <span class="op">&gt;</span> valori[k <span class="op">+</span> <span class="mi">1</span>]:
+                valori[k], valori[k <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[k <span class="op">+</span> <span class="mi">1</span>], valori[k]
+                scambiato <span class="op">=</span> <span class="kw">True</span>
+        <span class="kw">if</span> <span class="kw">not</span> scambiato:
+            <span class="kw">break</span>
+    <span class="kw">return</span> confronti
+
+
+<span class="kw">def</span> <span class="fn">insertion_sort_conta</span>(<span class="fn">valori</span>: <span class="nb">list</span>[<span class="nb">int</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+    <span class="st">&quot;&quot;&quot;Insertion sort sul posto; restituisce i confronti fatti.&quot;&quot;&quot;</span>
+    confronti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+    <span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="mi">1</span>, <span class="nb">len</span>(valori)):
+        x: <span class="nb">int</span> <span class="op">=</span> valori[k]
+        j: <span class="nb">int</span> <span class="op">=</span> k <span class="op">-</span> <span class="mi">1</span>
+        <span class="kw">while</span> j <span class="op">&gt;</span><span class="op">=</span> <span class="mi">0</span>:
+            confronti <span class="op">+</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">if</span> valori[j] <span class="op">&gt;</span> x:
+                valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> valori[j]
+                j <span class="op">-</span><span class="op">=</span> <span class="mi">1</span>
+            <span class="kw">else</span>:
+                <span class="kw">break</span>
+        valori[j <span class="op">+</span> <span class="mi">1</span>] <span class="op">=</span> x
+    <span class="kw">return</span> confronti
+
+
+casuale: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> [<span class="mi">35</span>, <span class="mi">12</span>, <span class="mi">50</span>, <span class="mi">20</span>, <span class="mi">18</span>, <span class="mi">41</span>, <span class="mi">27</span>, <span class="mi">9</span>]
+ordinata: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> <span class="nb">sorted</span>(casuale)
+inversa: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> ordinata[::<span class="op">-</span><span class="mi">1</span>]
+<span class="nb">print</span>(<span class="st">f&quot;selection: {selection_sort_conta(casuale.copy())} {selection_sort_conta(ordinata.copy())} {selection_sort_conta(inversa.copy())}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;bubble: {bubble_sort_conta(casuale.copy())} {bubble_sort_conta(ordinata.copy())} {bubble_sort_conta(inversa.copy())}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;insertion: {insertion_sort_conta(casuale.copy())} {insertion_sort_conta(ordinata.copy())} {insertion_sort_conta(inversa.copy())}&quot;</span>)</code></pre>
+<hr>
+<h3>Extra 3 — Una tabella di contingenza (<code>contingenza.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-contingenza" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Il corso ha 50 iscritti. La tabella riporta quanti hanno ottenuto ogni esito all'appello, divisi tra frequentanti e non frequentanti (tabella qui sotto). Create <code>righe</code>, <code>esiti</code> e <code>tabella: list[list[int]]</code>.</li>
+<li>Scrivete <code>totali_righe(tabella: list[list[int]]) -> list[int]</code> e <code>totali_colonne(tabella: list[list[int]]) -> list[int]</code>, con cicli annidati.</li>
+<li>Per ogni riga stampate il totale e la frequenza relativa di ogni esito con <code>.1%</code>.</li>
+<li>Stampate i totali per esito e il totale generale.</li>
+</ol>
+<table>
+<thead><tr>
+<th>Gruppo</th>
+<th>non superato</th>
+<th>18-24</th>
+<th>25-30</th>
+</tr></thead><tbody>
+<tr>
+<td>frequentanti</td>
+<td>4</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr>
+<td>non frequentanti</td>
+<td>9</td>
+<td>8</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code>frequentanti: totale <span class="mi">30</span>, non superato <span class="mi">13.3</span><span class="op">%</span>, <span class="mi">18</span><span class="op">-</span><span class="mi">24</span> <span class="mi">40.0</span><span class="op">%</span>, <span class="mi">25</span><span class="op">-</span><span class="mi">30</span> <span class="mi">46.7</span><span class="op">%</span>
+non frequentanti: totale <span class="mi">20</span>, non superato <span class="mi">45.0</span><span class="op">%</span>, <span class="mi">18</span><span class="op">-</span><span class="mi">24</span> <span class="mi">40.0</span><span class="op">%</span>, <span class="mi">25</span><span class="op">-</span><span class="mi">30</span> <span class="mi">15.0</span><span class="op">%</span>
+Totali per esito: [<span class="mi">13</span>, <span class="mi">20</span>, <span class="mi">17</span>]
+Totale generale: <span class="mi">50</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>i frequentanti passano da 14 a 20 con il voto 25-30 (<code>[4, 12, 20]</code>) → <code>frequentanti: totale 36, non superato 11.1%, 18-24 33.3%, 25-30 55.6%</code> / <code>Totali per esito: [13, 20, 23]</code> / <code>Totale generale: 56</code></li>
+<li>i non frequentanti sono <code>[9, 8, 0]</code> → <code>non frequentanti: totale 17, non superato 52.9%, 18-24 47.1%, 25-30 0.0%</code> / <code>Totali per esito: [13, 20, 14]</code> / <code>Totale generale: 47</code></li>
+</ul>
+<p><strong>Soluzione</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">totali_righe</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Somma di ogni riga.&quot;&quot;&quot;</span>
+    totali: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> x <span class="kw">in</span> riga:
+            somma <span class="op">+</span><span class="op">=</span> x
+        totali.append(somma)
+    <span class="kw">return</span> totali
+
+
+<span class="kw">def</span> <span class="fn">totali_colonne</span>(<span class="fn">tabella</span>: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[<span class="nb">int</span>]:
+    <span class="st">&quot;&quot;&quot;Somma di ogni colonna.&quot;&quot;&quot;</span>
+    totali: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella[<span class="mi">0</span>])):
+        somma: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
+        <span class="kw">for</span> riga <span class="kw">in</span> tabella:
+            somma <span class="op">+</span><span class="op">=</span> riga[c]
+        totali.append(somma)
+    <span class="kw">return</span> totali
+
+
+righe: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;frequentanti&quot;</span>, <span class="st">&quot;non frequentanti&quot;</span>]
+esiti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> [<span class="st">&quot;non superato&quot;</span>, <span class="st">&quot;18-24&quot;</span>, <span class="st">&quot;25-30&quot;</span>]
+tabella: <span class="nb">list</span>[<span class="nb">list</span>[<span class="nb">int</span>]] <span class="op">=</span> [[<span class="mi">4</span>, <span class="mi">12</span>, <span class="mi">14</span>],
+                            [<span class="mi">9</span>, <span class="mi">8</span>, <span class="mi">3</span>]]
+per_riga: <span class="nb">list</span>[<span class="nb">int</span>] <span class="op">=</span> totali_righe(tabella)
+<span class="kw">for</span> r <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(tabella)):
+    parti: <span class="nb">list</span>[<span class="nb">str</span>] <span class="op">=</span> []
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(esiti)):
+        parti.append(<span class="st">f&quot;{esiti[c]} {tabella[r][c] / per_riga[r]:.1%}&quot;</span>)
+    <span class="nb">print</span>(<span class="st">f&quot;{righe[r]}: totale {per_riga[r]}, &quot;</span> <span class="op">+</span> <span class="st">&quot;, &quot;</span>.join(parti))
+<span class="nb">print</span>(<span class="st">f&quot;Totali per esito: {totali_colonne(tabella)}&quot;</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Totale generale: {sum(per_riga)}&quot;</span>)</code></pre>
+<hr>
+<h3>Extra 4 — Pari merito in classifica (<code>pari_merito.py</code>)</h3>
+<p><a href="../../codice/L06_cicli_annidati_ordinamento/esercizi.html#sol-pari_merito" class="link-soluzione">Soluzione →</a></p>
+<p><strong>Consegna</strong></p>
+<ol>
+<li>Create <code>studenti: list[tuple[str, float]] = [("Marco", 26.4), ("Anna", 28.1), ("Sara", 26.4), ("Luca", 24.9), ("Giulia", 28.1)]</code>.</li>
+<li>Scrivete <code>viene_prima(a: tuple[str, float], b: tuple[str, float]) -> bool</code>: vero se <code>a</code> va prima di <code>b</code>, cioè se ha la media più alta e, a parità di media, il nome che viene prima in ordine alfabetico.</li>
+<li>Scrivete <code>ordina(studenti: list[tuple[str, float]]) -> None</code>: un selection sort sul posto che al posto del confronto <code><</code> usa <code>viene_prima</code>.</li>
+<li>Stampate la classifica numerata, con la media a due decimali.</li>
+</ol>
+<p><strong>Esempio di esecuzione</strong></p>
+<pre><code><span class="mi">1.</span> Anna: <span class="mi">28.10</span>
+<span class="mi">2.</span> Giulia: <span class="mi">28.10</span>
+<span class="mi">3.</span> Marco: <span class="mi">26.40</span>
+<span class="mi">4.</span> Sara: <span class="mi">26.40</span>
+<span class="mi">5.</span> Luca: <span class="mi">24.90</span></code></pre>
+<p><strong>Provate anche</strong></p>
+<ul>
+<li>aggiungete <code>("Elena", 28.1)</code> → <code>2. Elena: 28.10</code> / <code>3. Giulia: 28.10</code> / <code>4. Marco: 26.40</code> / <code>5. Sara: 26.40</code></li>
+<li>Luca ha <code>26.4</code> → <code>3. Luca: 26.40</code> / <code>4. Marco: 26.40</code> / <code>5. Sara: 26.40</code></li>
+</ul>
+<p><strong>Soluzione</strong></p>
+<pre><code><span class="kw">def</span> <span class="fn">viene_prima</span>(<span class="fn">a</span>: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>], b: <span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+    <span class="st">&quot;&quot;&quot;Vero se a va prima di b: media più alta, poi nome alfabetico.&quot;&quot;&quot;</span>
+    <span class="kw">if</span> a[<span class="mi">1</span>] <span class="op">!</span><span class="op">=</span> b[<span class="mi">1</span>]:
+        <span class="kw">return</span> a[<span class="mi">1</span>] <span class="op">&gt;</span> b[<span class="mi">1</span>]
+    <span class="kw">return</span> a[<span class="mi">0</span>] <span class="op">&lt;</span> b[<span class="mi">0</span>]
+
+
+<span class="kw">def</span> <span class="fn">ordina</span>(<span class="fn">studenti</span>: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]]) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+    <span class="st">&quot;&quot;&quot;Selection sort sul posto, con il criterio viene_prima.&quot;&quot;&quot;</span>
+    n: <span class="nb">int</span> <span class="op">=</span> <span class="nb">len</span>(studenti)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="nb">range</span>(n <span class="op">-</span> <span class="mi">1</span>):
+        pos: <span class="nb">int</span> <span class="op">=</span> i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="nb">range</span>(i <span class="op">+</span> <span class="mi">1</span>, n):
+            <span class="kw">if</span> viene_prima(studenti[j], studenti[pos]):
+                pos <span class="op">=</span> j
+        studenti[i], studenti[pos] <span class="op">=</span> studenti[pos], studenti[i]
+
+
+studenti: <span class="nb">list</span>[<span class="nb">tuple</span>[<span class="nb">str</span>, <span class="nb">float</span>]] <span class="op">=</span> [(<span class="st">&quot;Marco&quot;</span>, <span class="mi">26.4</span>), (<span class="st">&quot;Anna&quot;</span>, <span class="mi">28.1</span>),
+                                     (<span class="st">&quot;Sara&quot;</span>, <span class="mi">26.4</span>), (<span class="st">&quot;Luca&quot;</span>, <span class="mi">24.9</span>),
+                                     (<span class="st">&quot;Giulia&quot;</span>, <span class="mi">28.1</span>)]
+ordina(studenti)
+<span class="kw">for</span> k <span class="kw">in</span> <span class="nb">range</span>(<span class="nb">len</span>(studenti)):
+    <span class="nb">print</span>(<span class="st">f&quot;{k + 1}. {studenti[k][0]}: {studenti[k][1]:.2f}&quot;</span>)</code></pre>
+<hr>
+<h2>Soluzioni</h2>
+<p>Non c'è una lezione di teoria dopo il 17/12 in cui vedere le soluzioni. Quelle di riscaldamento, esercizi e challenge sono nel file <code>esercizi.py</code>, pubblicato online (link «Soluzione →»). Quelle degli extra sono sotto la consegna, in questa dispensa. Provate sempre prima da soli.</p>
+<nav class="bottom-nav"><span><a href="../frontali/T05_rappresentazione_dati.html">← T05</a></span><span><a href="../../index.html">Home</a></span><span></span></nav>
+</body>
+</html>

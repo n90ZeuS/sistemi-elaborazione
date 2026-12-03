@@ -7,10 +7,9 @@
 
 
 # ============================================================================
-# RISCALDAMENTO: dieci passi sulle strutture dati — riscaldamento.py
+# RISCALDAMENTO: sei passi su liste e tuple — riscaldamento.py
 # ============================================================================
 print("--- Riscaldamento ---")
-from collections import Counter, defaultdict
 
 # Passo 1 — Lista: leggere gli elementi
 corsi: list[str] = ["Analisi", "Statistica", "Informatica", "Inglese"]
@@ -62,6 +61,137 @@ print(f"{nome}: {cfu} CFU, voto {voto}")
 print(f"Elementi: {len(esame)}, primo: {esame[0]}")
 # esame[2] = 30   # TypeError: 'tuple' object does not support item assignment
 
+
+# ============================================================================
+# ESERCIZIO 1: l'appello di statistica — voti_appello.py
+# ============================================================================
+print("--- Esercizio 1: L'appello di Statistica ---")
+SOGLIA: int = 18
+
+testo: str = input("Voti separati da spazi: ")
+voti: list[int] = [int(v) for v in testo.split()]
+promossi: list[int] = [v for v in voti if v >= SOGLIA]
+
+print(f"Voti ordinati: {sorted(voti)}")
+print(f"Presenti: {len(voti)}")
+print(f"Media: {sum(voti) / len(voti):.1f}")
+print(f"Minimo: {min(voti)}  Massimo: {max(voti)}")
+print(f"Promossi: {len(promossi)} ({len(promossi) / len(voti):.1%})")
+if len(promossi) > 0:
+    media_p: float = sum(promossi) / len(promossi)
+    print(f"Media dei promossi: {media_p:.1f}")
+print()
+
+
+# ============================================================================
+print("=" * 60)
+print("Fine degli esercizi del laboratorio 03")
+print("=" * 60)
+
+# ============================================================================
+# EXTRA 1: la coda in mensa — coda_mensa.py
+# ============================================================================
+print("--- Extra 1: La coda in mensa ---")
+coda: list[str] = ["Anna", "Bruno", "Carla"]
+eventi: list[str] = ["arriva Davide", "servito", "arriva Elena",
+                     "esce Bruno", "davanti Franco Elena",
+                     "servito", "esce Zeno"]
+serviti: list[str] = []
+
+for evento in eventi:
+    parti: list[str] = evento.split()
+    azione: str = parti[0]
+    if azione == "arriva":
+        coda.append(parti[1])
+    elif azione == "servito":
+        if len(coda) > 0:
+            serviti.append(coda.pop(0))
+        else:
+            print("Nessuno da servire")
+    elif azione == "esce" and parti[1] in coda:
+        coda.remove(parti[1])
+    elif azione == "davanti" and parti[2] in coda:
+        coda.insert(coda.index(parti[2]), parti[1])
+    else:
+        print(f"Evento non valido: {evento}")
+    print(f"{evento} -> {coda}")
+
+print(f"Serviti: {serviti}")
+print(f"Ancora in coda: {len(coda)}")
+print()
+
+
+# ============================================================================
+# EXTRA 2: il libretto — libretto.py
+# ============================================================================
+print("--- Extra 2: Il libretto ---")
+libretto: list[tuple[str, int, int]] = [
+    ("Analisi 1", 24, 9),
+    ("Statistica 1", 28, 9),
+    ("Informatica", 30, 6),
+    ("Economia politica", 22, 9),
+    ("Algebra lineare", 27, 6),
+]
+
+somma_voti: int = 0
+somma_pesata: int = 0
+cfu_totali: int = 0
+for esame, voto, cfu in libretto:
+    print(f"{esame}: {voto} ({cfu} CFU)")
+    somma_voti += voto
+    somma_pesata += voto * cfu
+    cfu_totali += cfu
+
+media: float = somma_voti / len(libretto)
+ponderata: float = somma_pesata / cfu_totali
+print(f"CFU totali: {cfu_totali}")
+print(f"Media aritmetica: {media:.2f}")
+print(f"Media ponderata: {ponderata:.2f}")
+print(f"Base di laurea: {ponderata * 110 / 30:.1f}")
+print()
+
+
+# ============================================================================
+# EXTRA 3: ore di studio — descrittive.py
+# ============================================================================
+print("--- Extra 3: Ore di studio ---")
+def descrittive(valori: list[float]) -> tuple[float, float, float]:
+    """Restituisce media, mediana e deviazione standard."""
+    n: int = len(valori)
+    media: float = sum(valori) / n
+    ordinati: list[float] = sorted(valori)
+    if n % 2 == 1:
+        mediana: float = ordinati[n // 2]
+    else:
+        mediana = (ordinati[n // 2 - 1] + ordinati[n // 2]) / 2
+    scarti: list[float] = [(x - media) ** 2 for x in valori]
+    dev_std: float = (sum(scarti) / (n - 1)) ** 0.5
+    return media, mediana, dev_std
+
+
+ore_studio: list[tuple[str, list[float]]] = [
+    ("Primo anno", [12, 15, 8, 20, 10, 14, 9]),
+    ("Secondo anno", [18, 22, 15, 25, 30, 16]),
+    ("Terzo anno", [20, 8, 35, 12, 28, 6, 14, 25]),
+]
+
+for anno, ore in ore_studio:
+    media, mediana, dev_std = descrittive(ore)
+    print(f"{anno}: media {media:.1f}, mediana {mediana:.1f}, "
+          f"dev. std {dev_std:.2f}")
+print()
+
+
+# =====================================================================
+# FUORI PROGRAMMA — non fa parte del programma d'esame
+# =====================================================================
+
+# ============================================================================
+# RISCALDAMENTO, passi 7-10: dizionari, set, Counter, defaultdict
+# ============================================================================
+print("--- Riscaldamento, passi 7-10 ---")
+from collections import Counter, defaultdict
+
 # Passo 7 — Dizionario: chiavi e valori
 crediti: dict[str, int] = {"Analisi": 9, "Statistica": 6}
 crediti["Informatica"] = 9
@@ -102,27 +232,6 @@ for chi, v in prove:
     per_nome[chi].append(v)
 for chi, lista in per_nome.items():
     print(f"{chi}: {lista}")
-print()
-
-
-# ============================================================================
-# ESERCIZIO 1: l'appello di statistica — voti_appello.py
-# ============================================================================
-print("--- Esercizio 1: L'appello di Statistica ---")
-SOGLIA: int = 18
-
-testo: str = input("Voti separati da spazi: ")
-voti: list[int] = [int(v) for v in testo.split()]
-promossi: list[int] = [v for v in voti if v >= SOGLIA]
-
-print(f"Voti ordinati: {sorted(voti)}")
-print(f"Presenti: {len(voti)}")
-print(f"Media: {sum(voti) / len(voti):.1f}")
-print(f"Minimo: {min(voti)}  Massimo: {max(voti)}")
-print(f"Promossi: {len(promossi)} ({len(promossi) / len(voti):.1%})")
-if len(promossi) > 0:
-    media_p: float = sum(promossi) / len(promossi)
-    print(f"Media dei promossi: {media_p:.1f}")
 print()
 
 
@@ -386,47 +495,9 @@ print()
 
 
 # ============================================================================
-print("=" * 60)
-print("Fine degli esercizi del laboratorio 03")
-print("=" * 60)
-
+# EXTRA 4: chi segue cosa — tre_corsi.py
 # ============================================================================
-# EXTRA 1: la coda in mensa — coda_mensa.py
-# ============================================================================
-print("--- Extra 1: La coda in mensa ---")
-coda: list[str] = ["Anna", "Bruno", "Carla"]
-eventi: list[str] = ["arriva Davide", "servito", "arriva Elena",
-                     "esce Bruno", "davanti Franco Elena",
-                     "servito", "esce Zeno"]
-serviti: list[str] = []
-
-for evento in eventi:
-    parti: list[str] = evento.split()
-    azione: str = parti[0]
-    if azione == "arriva":
-        coda.append(parti[1])
-    elif azione == "servito":
-        if len(coda) > 0:
-            serviti.append(coda.pop(0))
-        else:
-            print("Nessuno da servire")
-    elif azione == "esce" and parti[1] in coda:
-        coda.remove(parti[1])
-    elif azione == "davanti" and parti[2] in coda:
-        coda.insert(coda.index(parti[2]), parti[1])
-    else:
-        print(f"Evento non valido: {evento}")
-    print(f"{evento} -> {coda}")
-
-print(f"Serviti: {serviti}")
-print(f"Ancora in coda: {len(coda)}")
-print()
-
-
-# ============================================================================
-# EXTRA 2: chi segue cosa — tre_corsi.py
-# ============================================================================
-print("--- Extra 2: Chi segue cosa ---")
+print("--- Extra 4: Chi segue cosa ---")
 from collections import Counter
 
 statistica: set[str] = {"Anna", "Bruno", "Chiara", "Davide",
@@ -454,39 +525,9 @@ print()
 
 
 # ============================================================================
-# EXTRA 3: il libretto — libretto.py
+# EXTRA 5: scuola di provenienza ed esito — contingenza.py
 # ============================================================================
-print("--- Extra 3: Il libretto ---")
-libretto: dict[str, tuple[int, int]] = {
-    "Analisi 1": (24, 9),
-    "Statistica 1": (28, 9),
-    "Informatica": (30, 6),
-    "Economia politica": (22, 9),
-    "Algebra lineare": (27, 6),
-}
-
-somma_voti: int = 0
-somma_pesata: int = 0
-cfu_totali: int = 0
-for esame, (voto, cfu) in libretto.items():
-    print(f"{esame}: {voto} ({cfu} CFU)")
-    somma_voti += voto
-    somma_pesata += voto * cfu
-    cfu_totali += cfu
-
-media: float = somma_voti / len(libretto)
-ponderata: float = somma_pesata / cfu_totali
-print(f"CFU totali: {cfu_totali}")
-print(f"Media aritmetica: {media:.2f}")
-print(f"Media ponderata: {ponderata:.2f}")
-print(f"Base di laurea: {ponderata * 110 / 30:.1f}")
-print()
-
-
-# ============================================================================
-# EXTRA 4: scuola di provenienza ed esito — contingenza.py
-# ============================================================================
-print("--- Extra 4: Scuola di provenienza ed esito ---")
+print("--- Extra 5: Scuola di provenienza ed esito ---")
 from collections import Counter
 
 scuola: list[str] = ["liceo", "tecnico", "liceo", "altro", "liceo",
@@ -507,35 +548,4 @@ for s in sorted(per_scuola):
 totale_si: int = superato.count(True)
 print(f"Totale: {totale_si} su {len(superato)} "
       f"({totale_si / len(superato):.1%})")
-print()
-
-
-# ============================================================================
-# EXTRA 5: ore di studio — descrittive.py
-# ============================================================================
-print("--- Extra 5: Ore di studio ---")
-def descrittive(valori: list[float]) -> tuple[float, float, float]:
-    """Restituisce media, mediana e deviazione standard."""
-    n: int = len(valori)
-    media: float = sum(valori) / n
-    ordinati: list[float] = sorted(valori)
-    if n % 2 == 1:
-        mediana: float = ordinati[n // 2]
-    else:
-        mediana = (ordinati[n // 2 - 1] + ordinati[n // 2]) / 2
-    scarti: list[float] = [(x - media) ** 2 for x in valori]
-    dev_std: float = (sum(scarti) / (n - 1)) ** 0.5
-    return media, mediana, dev_std
-
-
-ore_studio: dict[str, list[float]] = {
-    "Primo anno": [12, 15, 8, 20, 10, 14, 9],
-    "Secondo anno": [18, 22, 15, 25, 30, 16],
-    "Terzo anno": [20, 8, 35, 12, 28, 6, 14, 25],
-}
-
-for anno, ore in ore_studio.items():
-    media, mediana, dev_std = descrittive(ore)
-    print(f"{anno}: media {media:.1f}, mediana {mediana:.1f}, "
-          f"dev. std {dev_std:.2f}")
 print()

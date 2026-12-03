@@ -42,16 +42,19 @@ GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato",
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
         "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
+# Materiale extra, fuori programma: non ha una data e resta sempre pubblicato
+EXTRA = ["T17", "T18", "T19", "T20", "L09", "L10", "L11"]
+
 # Prerequisiti: ogni laboratorio richiede che queste lezioni siano gia' state tenute
 PREREQUISITI = {
     "L01": ["T07", "T08"],
     "L02": ["T09", "T10"],
-    "L03": ["T11", "T12"],
-    "L04": ["T13", "T14"],
-    "L05": ["T15"],
-    "L06": ["T16"],
-    "L07": ["T17"],
-    "L08": ["T17"],
+    "L03": ["T11"],
+    "L04": ["T12"],
+    "L05": ["T13"],
+    "L06": ["T15"],
+    "L07": ["T15"],
+    "L08": ["T16"],
 }
 
 CSS_MARKER = "/* === pianifica.py: stato di pubblicazione === */"
@@ -116,9 +119,9 @@ def data_breve(d: dt.date) -> str:
 
 def controlla(slot: list[dict], codici: dict[str, dict]) -> bool:
     ok = True
-    attesi = [f"T{i:02d}" for i in range(18)] + [f"L{i:02d}" for i in range(1, 9)]
+    attesi = [f"T{i:02d}" for i in range(21)] + [f"L{i:02d}" for i in range(1, 12)]
 
-    mancanti = [c for c in attesi if c not in codici]
+    mancanti = [c for c in attesi if c not in codici and c not in EXTRA]
     if mancanti:
         ok = False
         print(f"  Non assegnate: {', '.join(mancanti)}")
