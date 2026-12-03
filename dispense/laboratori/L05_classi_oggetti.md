@@ -4,7 +4,7 @@
 
 Oggi ci sono solo esercizi, in ordine di difficoltà, su classi e oggetti. Per ogni esercizio create un file `.py` con il nome indicato: dentro definite le classi richieste, con type hints su attributi e metodi, e poi usatele sui dati della consegna stampando i risultati. Non serve `input()`: i dati sono già scritti nella consegna. Tutto il codice di un esercizio sta in un solo file. Alla fine c'è una challenge a scelta tra 5 temi: sceglietene uno.
 
-Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. In fondo ci sono un esercizio e quattro extra fuori programma: non si fanno in laboratorio e non fanno parte del programma d'esame. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni le vediamo all'inizio del laboratorio L10.
+Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. In fondo ci sono un esercizio e quattro extra fuori programma: non si fanno in laboratorio e non fanno parte del programma d'esame. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni sono online, nel file del codice del laboratorio: il link Â«Soluzione âÂ» accanto a ogni esercizio porta al suo codice.
 
 | # | File | Esercizio |
 |---|---|---|

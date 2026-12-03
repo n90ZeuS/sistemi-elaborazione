@@ -4,12 +4,12 @@
 
 In questo progetto costruirai una rubrica contatti completa in Python. Partirai da una versione procedurale (con funzioni) e poi la convertirai in una versione orientata agli oggetti (con classi). Imparerai a:
 
-- Leggere e scrivere file JSON (**T07** - Input/Output su file)
-- Gestire input utente con cicli (**T08** - Input/Output interattivo)
-- Usare dizionari e liste per strutturare i dati (**T09** - Strutture dati)
-- Definire e usare funzioni (**T17** - Funzioni base, **T18** - Funzioni avanzate)
-- Controllare il flusso con menu e condizioni (**T12** - Controllo di flusso)
-- Definire classi e oggetti (**T13** - Programmazione orientata agli oggetti)
+- Leggere e scrivere file JSON (**T18** - File, dati ed errori, fuori programma)
+- Gestire input utente con cicli (**T08** - Operatori, I/O e condizionali, e **T09** - Cicli)
+- Usare dizionari e liste per strutturare i dati (**T11** - Liste e tuple, e **T17** - Dizionari, fuori programma)
+- Definire e usare funzioni (**T12** - Funzioni)
+- Controllare il flusso con menu e condizioni (**T08** - Condizionali)
+- Definire classi e oggetti (**T13** - Programmazione a oggetti)
 
 ---
 

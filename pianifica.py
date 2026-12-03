@@ -57,6 +57,25 @@ PREREQUISITI = {
     "L08": ["T16"],
 }
 
+# Materiale che contiene le soluzioni di un'esercitazione: si pubblica solo
+# dal giorno dopo la lezione (prima resta online solo la traccia).
+DOPO_LEZIONE = {
+    "T14": [
+        "presentazioni/T14_",
+        "dispense/frontali/T14_",
+        "codice/T14_esercitazione_facsimile/soluzione",
+    ],
+}
+
+
+def trattenuto(codice: str, href: str, oggi: dt.date, codici: dict[str, dict]) -> bool:
+    """Vero se href e' materiale con soluzioni ancora da non pubblicare."""
+    slot = codici.get(codice)
+    if slot is None or codice not in DOPO_LEZIONE:
+        return False
+    return oggi <= slot["_data"] and any(href.startswith(p) for p in DOPO_LEZIONE[codice])
+
+
 CSS_MARKER = "/* === pianifica.py: stato di pubblicazione === */"
 CSS_BLOCCO = f"""
         {CSS_MARKER}
@@ -217,6 +236,9 @@ def aggiorna_index(html: str, codici: dict[str, dict], oggi: dt.date,
             if pubblicato(slot, oggi, anticipo):
                 classe = ' class="prossima"' if d == prossima else ""
                 pubbl += 1
+                corpo = RE_LINK.sub(
+                    lambda l: blocca(l.group(0)) if trattenuto(codice, l.group(2), oggi, codici) else l.group(0),
+                    corpo)
             else:
                 corpo = blocca(corpo)
                 classe = ' class="futura prossima"' if d == prossima else ' class="futura"'
@@ -365,6 +387,16 @@ def pota(codici: dict[str, dict], oggi: dt.date, anticipo: int) -> None:
             rimossi += 1
     print(f"  Potatura: {rimossi} file/cartelle rimossi per {len(bloccati)} lezioni non pubblicate.")
 
+    # materiale con soluzioni trattenuto fino al giorno dopo la lezione
+    trattenuti: set[Path] = set()
+    for codice, prefissi in DOPO_LEZIONE.items():
+        for pref in prefissi:
+            for voce in BASE.glob(pref + "*"):
+                if voce.is_file() and trattenuto(codice, voce.relative_to(BASE).as_posix(), oggi, codici):
+                    trattenuti.add(voce.resolve())
+                    voce.unlink()
+    print(f"  Materiale con soluzioni trattenuto fino alla lezione: {len(trattenuti)} file.")
+
     # I link rimasti verso materiale rimosso (es. "T06 →" nella navigazione)
     # diventano testo semplice, cosi' non portano a una pagina 404.
     re_link = re.compile(r'<a ([^>]*?)href="([^"#:]+\.(?:html|pdf|py))"([^>]*)>(.*?)</a>', re.DOTALL)
@@ -375,9 +407,9 @@ def pota(codici: dict[str, dict], oggi: dt.date, anticipo: int) -> None:
         def sost(m: re.Match) -> str:
             nonlocal disattivati
             destinazione = (pagina.parent / m.group(2)).resolve()
-            if destinazione.exists() or not any(
+            if destinazione.exists() or (destinazione not in trattenuti and not any(
                     Path(m.group(2)).name.startswith(f"{c}_") or f"/{c}_" in m.group(2)
-                    for c in bloccati):
+                    for c in bloccati)):
                 return m.group(0)
             disattivati += 1
             return f'<span class="link-non-pubblicato" title="Non ancora pubblicato" ' \

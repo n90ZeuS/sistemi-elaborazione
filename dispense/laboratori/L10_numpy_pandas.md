@@ -6,7 +6,7 @@
 
 Oggi ci sono solo esercizi, in ordine di difficoltà: i primi due con NumPy, gli altri con Pandas. Per ogni esercizio create un file `.py` con il nome indicato e importate `numpy as np` e `pandas as pd` all'inizio. I file CSV sono scritti nella slide dell'esercizio: create il file con l'editor nella stessa cartella e copiate il contenuto, compresa l'intestazione. Quando i dati sono casuali usate il seed indicato e fate le estrazioni nell'ordine della consegna: così i numeri coincidono con l'esempio. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato.
 
-Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi. Le soluzioni le vediamo all'inizio del laboratorio L11.
+Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi. Le soluzioni sono online, nel file del codice del laboratorio: il link Â«Soluzione âÂ» accanto a ogni esercizio porta al suo codice.
 
 | # | File | Esercizio |
 |---|---|---|

@@ -66,7 +66,7 @@ corsi = [
 ]
 ```
 
-**1.1** [2 punti] Scrivere la classe `Corso`. Il costruttore riceve `nome` (str), `posti` (int) e `iscritti` (int, con valore di default 0) e li salva negli attributi con lo stesso nome.
+**1.1** [2 punti] Scrivere la classe `Corso`. Il costruttore riceve `nome` (str), `posti` (int) e `iscritti` (int, con valore di default 0) e li salva negli attributi con lo stesso nome. Il valore di `posti` è sempre maggiore di 0.
 
 ```python
 print(Corso("Yoga", 20, 18).posti)

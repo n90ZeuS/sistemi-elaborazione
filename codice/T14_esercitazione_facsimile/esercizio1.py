@@ -5,6 +5,7 @@
 # ESERCIZIO 1 — Corsi della palestra (10 punti) -> esercizio1.py
 # ============================================================
 # Ogni corso ha un nome, un numero di posti e un numero di iscritti.
+# Il numero di posti è sempre maggiore di 0.
 
 
 class Corso:

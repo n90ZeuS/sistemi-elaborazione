@@ -5,7 +5,7 @@ Questo programma legge i voti degli studenti da un file CSV,
 calcola statistiche descrittive, classifica gli studenti
 e genera un report testuale salvato su file.
 
-Argomenti trattati: T07, T09, T11, T12, T18
+Argomenti trattati: T08, T09, T11, T12, T18 (fuori programma)
 """
 
 import csv

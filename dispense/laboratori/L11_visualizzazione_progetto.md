@@ -6,7 +6,7 @@
 
 Ultimo laboratorio, in due parti. Nella prima ci sono tre esercizi brevi sui grafici con Matplotlib, dal più semplice al più articolato: ognuno salva un'immagine PNG e stampa poche righe di controllo. Nella seconda c'è il progetto finale: scegliete uno dei 5 temi e analizzate un file CSV dal caricamento alla conclusione. Per ogni esercizio create un file `.py` con il nome indicato. Le soluzioni iniziano con `matplotlib.use("Agg")`, che salva i grafici senza aprire finestre: a casa potete toglierlo e aggiungere `plt.show()` dopo `plt.savefig(...)` per vedere il grafico.
 
-Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni vengono pubblicate sul portale dopo il laboratorio.
+Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Gli esercizi extra, in fondo, sono per casa: in laboratorio non si fanno e hanno la soluzione subito sotto la consegna. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni sono online, nel file del codice del laboratorio: il link Â«Soluzione âÂ» accanto a ogni esercizio porta al suo codice.
 
 | # | File | Esercizio |
 |---|---|---|

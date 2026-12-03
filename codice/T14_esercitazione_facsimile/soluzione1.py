@@ -3,6 +3,7 @@
 
 # ============================================================
 # ESERCIZIO 1 — Corsi della palestra (classe)
+# Il numero di posti è sempre maggiore di 0.
 # ============================================================
 
 

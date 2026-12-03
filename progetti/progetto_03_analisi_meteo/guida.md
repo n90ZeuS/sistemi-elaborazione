@@ -4,12 +4,12 @@
 
 In questo progetto analizzerai dati meteorologici di tre citta' italiane (Roma, Milano, Napoli) nel mese di gennaio 2024. Imparerai a gestire dati realistici con valori mancanti, a calcolare statistiche, e a creare visualizzazioni. Il progetto copre:
 
-- Lavorare con strutture dati complesse (**T09** - Strutture dati)
-- Gestire errori e dati mancanti (**T10** - Gestione errori)
-- Usare NumPy per calcoli numerici (**T11** - Librerie scientifiche)
-- Organizzare codice con funzioni (**T17**, **T18** - Funzioni)
-- Controllare il flusso con condizioni e cicli (**T12** - Controllo di flusso)
-- Usare Pandas e Matplotlib (**T20** - Analisi e visualizzazione dati)
+- Lavorare con strutture dati complesse (**T11** - Liste e tuple, e **T17** - Dizionari, fuori programma)
+- Gestire errori e dati mancanti (**T18** - File, dati ed errori, fuori programma)
+- Usare NumPy per calcoli numerici (**T20** - NumPy e Pandas, fuori programma)
+- Organizzare codice con funzioni (**T12** - Funzioni)
+- Controllare il flusso con condizioni e cicli (**T08** - Condizionali e **T09** - Cicli)
+- Usare Pandas e Matplotlib (**T20** - NumPy, Pandas e visualizzazione, fuori programma)
 
 Il file `dati_meteo.csv` contiene 90 righe (30 giorni x 3 citta') con le colonne: data, citta, temperatura_max, temperatura_min, pioggia_mm, umidita_pct. Alcuni valori sono mancanti (celle vuote).
 

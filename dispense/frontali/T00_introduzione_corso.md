@@ -37,7 +37,7 @@ Al termine del corso sarete in grado di:
 
 ## Struttura del corso
 
-Il corso si articola in **17 lezioni frontali** e **8 laboratori di programmazione**, per un totale di **25 incontri** e **6 CFU**. Questa lezione introduttiva (T00) non rientra nel conteggio ufficiale.
+Il corso si articola in **16 lezioni frontali** e **8 laboratori di programmazione**, per un totale di **24 incontri** e **6 CFU**. Questa lezione introduttiva (T00) non rientra nel conteggio ufficiale.
 
 ### Parte 1 — Fondamenti (T01-T06)
 
@@ -54,11 +54,11 @@ Queste sei lezioni costruiscono le basi teoriche dell'informatica:
 
 Qui imparerete come funziona un computer "sotto il cofano": come rappresenta l'informazione, come ragiona (logica booleana), come è fatto fisicamente (CPU, memoria, bus), come il sistema operativo gestisce il tutto, come i dati vengono codificati in binario e come si passa da un problema a una soluzione algoritmica.
 
-L'ordine in cui si svolgono non segue la numerazione: T06 si tiene a ottobre, prima delle lezioni di Python, mentre T04 e T05 si tengono a dicembre, dopo T18. Il calendario aggiornato è sul portale.
+L'ordine in cui si svolgono non segue la numerazione: T06 si tiene a ottobre, prima delle lezioni di Python, mentre T04 e T05 si tengono a dicembre, dopo la lezione sulla programmazione a oggetti (T13). Il calendario aggiornato è sul portale.
 
-### Parte 2 — Python (T07-T20)
+### Parte 2 — Python (T07-T16)
 
-La seconda parte insegna a programmare in Python.
+La seconda parte insegna a programmare in Python. T14 e T16 sono dedicate all'esame: un facsimile da svolgere insieme e la correzione della simulazione.
 
 | Lezione | Argomento |
 |---------|-----------|
@@ -67,16 +67,26 @@ La seconda parte insegna a programmare in Python.
 | T09 | Cicli |
 | T10 | Stringhe |
 | T11 | Liste e tuple |
-| T17 | Dizionari, set e mutabilità |
 | T12 | Funzioni: fondamenti |
-| T19 | Funzioni avanzate e moduli |
-| T18 | File, dati e gestione errori |
 | T13 | Programmazione a oggetti |
+| T14 | Esercitazione: facsimile d'esame |
+| T15 | Cicli annidati e ordinamento |
+| T16 | Correzione della simulazione d'esame |
+
+Si parte dalle basi (variabili, tipi, stampa a schermo) e si arriva alle classi e agli algoritmi di ordinamento, con due lezioni dedicate alla preparazione dell'esame.
+
+#### Lezioni extra (fuori programma, materiale di approfondimento)
+
+Queste lezioni non fanno parte del programma d'esame e non hanno una data in calendario. Sono materiale di approfondimento per chi vuole proseguire da solo.
+
+| Lezione | Argomento |
+|---------|-----------|
+| T17 | Dizionari, set e mutabilità |
+| T18 | File, dati e gestione errori |
+| T19 | Funzioni avanzate e ambienti |
 | T20 | NumPy, Pandas e visualizzazione |
 
-Si parte dalle basi (variabili, tipi, stampa a schermo) e si arriva alle librerie scientifiche che userete nel resto del percorso universitario.
-
-### Laboratori (L01-L11)
+### Laboratori (L01-L08)
 
 Otto sessioni pratiche in cui scrivete ed eseguite programmi al computer:
 
@@ -86,12 +96,14 @@ Otto sessioni pratiche in cui scrivete ed eseguite programmi al computer:
 | L02 | Cicli e stringhe |
 | L03 | Strutture dati |
 | L04 | Funzioni e modularità |
-| L09 | File e gestione dati |
 | L05 | Classi e oggetti |
-| L10 | NumPy e Pandas |
-| L11 | Visualizzazione e progetto |
+| L06 | Cicli annidati e ordinamento |
+| L07 | Simulazione d'esame |
+| L08 | Ripasso d'esame |
 
-I laboratori seguono le lezioni frontali e vi permettono di consolidare ogni argomento con esercizi guidati.
+I laboratori seguono le lezioni frontali e vi permettono di consolidare ogni argomento con esercizi guidati. L07 è una simulazione d'esame e L08 un ripasso finale.
+
+Sul portale trovate anche tre laboratori extra, fuori programma e senza data, di approfondimento: L09 (File e gestione dati), L10 (NumPy e Pandas) e L11 (Visualizzazione e progetto).
 
 Gli argomenti dei laboratori e delle ultime lezioni potrebbero cambiare durante il corso. Il portale riporta sempre la versione aggiornata.
 

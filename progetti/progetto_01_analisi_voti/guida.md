@@ -4,11 +4,11 @@
 
 In questo progetto costruirai un programma Python che analizza i voti di un esame universitario. Partendo da un file CSV con i dati degli studenti, imparerai a:
 
-- Leggere file CSV (**T07** - Input/Output su file)
-- Memorizzare dati strutturati in liste e dizionari (**T09** - Strutture dati)
-- Calcolare statistiche descrittive (**T11** - Librerie scientifiche di base)
-- Filtrare e selezionare dati con condizioni (**T12** - Controllo di flusso)
-- Scrivere funzioni riutilizzabili (**T18** - Funzioni)
+- Leggere file CSV (**T18** - File, dati ed errori, fuori programma)
+- Memorizzare dati strutturati in liste e dizionari (**T11** - Liste e tuple)
+- Calcolare statistiche descrittive (**T09** - Cicli e **T11** - Liste e tuple)
+- Filtrare e selezionare dati con condizioni (**T08** - Condizionali)
+- Scrivere funzioni riutilizzabili (**T12** - Funzioni)
 
 Il file `dati_voti.csv` contiene i dati di 20 studenti con le colonne: matricola, nome, cognome, voto_scritto, voto_orale e voto_finale. Alcuni studenti hanno il valore "assente" e alcuni hanno voti insufficienti (sotto il 18).
 
