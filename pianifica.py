@@ -59,13 +59,7 @@ PREREQUISITI = {
 
 # Materiale che contiene le soluzioni di un'esercitazione: si pubblica solo
 # dal giorno dopo la lezione (prima resta online solo la traccia).
-DOPO_LEZIONE = {
-    "T14": [
-        "presentazioni/T14_",
-        "dispense/frontali/T14_",
-        "codice/T14_esercitazione_facsimile/soluzione",
-    ],
-}
+DOPO_LEZIONE: dict[str, list[str]] = {}
 
 
 def trattenuto(codice: str, href: str, oggi: dt.date, codici: dict[str, dict]) -> bool:
