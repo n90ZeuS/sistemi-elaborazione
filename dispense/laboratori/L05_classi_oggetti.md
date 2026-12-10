@@ -2,9 +2,9 @@
 
 **Prerequisiti:** lezioni T13 (Programmazione a oggetti).
 
-Oggi ci sono solo esercizi, in ordine di difficoltà, su classi e oggetti. Per ogni esercizio create un file `.py` con il nome indicato: dentro definite le classi richieste, con type hints su attributi e metodi, e poi usatele sui dati della consegna stampando i risultati. Non serve `input()`: i dati sono già scritti nella consegna. Tutto il codice di un esercizio sta in un solo file. Si comincia con un riscaldamento di 12 passi brevi, tutti nello stesso file. Alla fine c'è una challenge a scelta tra 5 temi: sceglietene uno.
+Create un file `.py` per esercizio, con il nome indicato. Definite le classi con type hints per attributi e metodi, poi usatele con i dati della consegna e stampate i risultati. I dati sono nella consegna: scriveteli nel file, senza `input()`. Si comincia dal riscaldamento: 12 passi brevi, tutti in `riscaldamento.py`. Proseguite con gli esercizi in ordine di difficoltà e scegliete una challenge tra i 5 temi.
 
-Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. In fondo ci sono un esercizio e quattro extra fuori programma: non si fanno in laboratorio e non fanno parte del programma d'esame. Il link «Soluzione →» di ogni esercizio porta al codice: apritelo dopo averci provato. Le soluzioni sono online, nel file del codice del laboratorio: il link «Soluzione →» accanto a ogni esercizio porta al suo codice.
+Confrontate i risultati del vostro programma con gli esempi di esecuzione e provate anche i casi proposti. Aprite il link «Soluzione →» dopo aver svolto l'esercizio. L'esercizio e i quattro extra in fondo sono fuori programma.
 
 | # | File | Esercizio |
 |---|---|---|
@@ -18,7 +18,7 @@ Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare
 
 ## Promemoria
 
-Gli strumenti che servono oggi. `__init__` riceve i dati e li salva negli attributi con `self.`; ogni metodo ha `self` come primo parametro, ma quando lo chiamate non lo scrivete. `__repr__` decide cosa stampa `print`. `sorted(lista, key=funzione)` ordina in base al valore che la funzione restituisce per ogni elemento. Un metodo che può non riuscire (un pagamento, un inserimento) restituisce `True` o `False`: chi lo chiama controlla il risultato con un `if`.
+`__init__` salva i dati negli attributi con `self.`. Il primo parametro di un metodo è `self`, che Python passa nella chiamata. `__repr__` definisce la stringa usata da `print`. Con `sorted(lista, key=funzione)` l'ordine dipende dal valore che la funzione restituisce per ogni elemento. Per un pagamento o un inserimento, il metodo restituisce `True` o `False`. Controllate il risultato con un `if`.
 
 ```python
 class Studente:
@@ -45,12 +45,17 @@ for s in sorted(gruppo, key=per_media):
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento)
 
-Dodici passi brevi, tutti nello stesso file `riscaldamento.py`: si parte da una classe con due attributi e si arriva a un oggetto che contiene una lista di altri oggetti. Ogni classe e ogni metodo hanno i type hints; i metodi nuovi si aggiungono dentro la classe già scritta, sotto quelli che ci sono. Le classi dei primi passi servono di nuovo più avanti: non cancellatele. Prima di eseguire, provate a prevedere l'output; poi confrontatelo con quello atteso. Dopo ogni passo c'è «Come si fa», che spiega il codice del passo riga per riga: leggetelo dopo averci provato.
+Svolgete i dodici passi in `riscaldamento.py`. Partite da una classe con due attributi e arrivate a uno scaffale con una lista di libri.
 
-### Passo 1 — La prima classe
+- Usate i type hints per attributi e metodi. Aggiungete i metodi in fondo alla classe.
+- Tenete le classi dei primi passi per riusarle più avanti.
+- Prima di eseguire il codice, prevedete l'output. Poi confrontatelo con quello atteso.
+- Dopo avere svolto un passo, leggete «Come si fa» per seguire il codice riga per riga.
 
-- Definite la classe `Libro` con `__init__(self, titolo: str, pagine: int) -> None`, che salva i due valori in due attributi con `self.`.
-- Create `l1 = Libro("Il nome della rosa", 512)` e stampate i due attributi, uno per riga.
+### Passo 1 — Definire una classe
+
+- Definite `Libro` con `__init__(self, titolo: str, pagine: int) -> None`. Salvate i due valori negli attributi con `self.`.
+- Create `l1 = Libro("Il nome della rosa", 512)`. Stampate i due attributi su righe separate.
 
 ```
 Il nome della rosa
@@ -72,17 +77,17 @@ print(l1.titolo)                 # oggetto.attributo
 print(l1.pagine)
 ```
 
-- `class Libro:` descrive com'è fatto un libro: da sola non crea niente.
-- `Libro("Il nome della rosa", 512)` crea un oggetto: Python chiama `__init__` con `self` = il nuovo oggetto, `titolo` e `pagine` = gli argomenti.
-- `self.titolo = titolo` copia il parametro in un attributo: il parametro sparisce alla fine di `__init__`, l'attributo resta nell'oggetto.
-- Fuori dalla classe si legge l'attributo con `l1.titolo`: nome dell'oggetto, punto, nome dell'attributo.
+- `class Libro:` definisce la classe. Gli oggetti vengono creati quando chiamate la classe.
+- Con `Libro("Il nome della rosa", 512)` Python chiama `__init__`. Il nuovo oggetto va in `self`, gli argomenti in `titolo` e `pagine`.
+- `self.titolo = titolo` salva il valore del parametro nell'oggetto. Alla fine di `__init__` il parametro cessa di esistere.
+- Con `l1.titolo` leggete l'attributo scrivendo il nome dell'oggetto, un punto e il nome dell'attributo.
 
-### Passo 2 — Due oggetti indipendenti
+### Passo 2 — Due oggetti
 
-- Create un secondo libro: `l2 = Libro("Se questo è un uomo", 208)`.
-- Correggete il numero di pagine del secondo: `l2.pagine = 210`.
-- Stampate titolo e pagine di tutti e due: `l1` non è cambiato.
-- Provate `print(l1)`: si vede solo l'indirizzo dell'oggetto (al passo 5 lo sistemiamo).
+- Create il secondo libro con `l2 = Libro("Se questo è un uomo", 208)`.
+- Aggiornate le pagine del secondo libro con `l2.pagine = 210`.
+- Stampate titolo e pagine di entrambi i libri. Verificate i dati di `l1`.
+- Provate `print(l1)` per vedere la stampa predefinita. La cambierete al passo 5.
 
 ```
 Il nome della rosa 512
@@ -99,15 +104,15 @@ print(l2.titolo, l2.pagine)
 # print(l1)      # <__main__.Libro object at 0x...>
 ```
 
-- Stessa classe, due oggetti: ognuno ha i suoi attributi.
-- `l2.pagine = 210` sostituisce il valore dell'attributo di `l2`; `l1.pagine` resta 512.
-- Un attributo si legge e si modifica come una variabile, ma va sempre scritto con l'oggetto davanti.
-- `print(l1)` non sa ancora come mostrare un libro: stampa la classe e l'indirizzo in memoria.
+- Ogni oggetto della classe ha i propri attributi.
+- Dopo `l2.pagine = 210`, `l2` ha il nuovo valore e `l1.pagine` vale ancora 512.
+- Per leggere o assegnare un attributo, scrivete prima il nome dell'oggetto e il punto.
+- Per ora `print(l1)` mostra il nome della classe e l'indirizzo in memoria.
 
-### Passo 3 — Il primo metodo
+### Passo 3 — Un metodo senza argomenti
 
-- Aggiungete alla classe `Libro` il metodo `lungo(self) -> bool`, che restituisce `True` se il libro ha più di 300 pagine.
-- Stampate `l1.lungo()` e `l2.lungo()`.
+- In `Libro` aggiungete `lungo(self) -> bool`. Il metodo restituisce `True` se il libro supera le 300 pagine.
+- Chiamate `l1.lungo()` e `l2.lungo()` e stampate i risultati.
 
 ```
 True
@@ -128,15 +133,15 @@ print(l1.lungo())                # self = l1: 512 > 300
 print(l2.lungo())                # self = l2: 210 > 300
 ```
 
-- Un metodo è una funzione scritta dentro la classe: ha sempre `self` come primo parametro.
-- Nella chiamata `l1.lungo()` `self` non si scrive: Python lo riempie con l'oggetto prima del punto.
-- Dentro il metodo `self.pagine` è l'attributo di quell'oggetto: per `l1` vale 512, per `l2` 210.
-- Il metodo va scritto dentro la classe, sotto `__init__`: rieseguendo il file, `l1` e `l2` lo hanno già.
+- Un metodo è una funzione definita nella classe con `self` come primo parametro.
+- Quando scrivete `l1.lungo()`, Python passa a `self` l'oggetto prima del punto.
+- Il valore di `self.pagine` dipende dall'oggetto. Per `l1` vale 512 e per `l2` vale 210.
+- Scrivete il metodo sotto `__init__`, dentro la classe. Rieseguite il file per usarlo con `l1` e `l2`.
 
-### Passo 4 — Un metodo con un parametro
+### Passo 4 — Un metodo con un argomento
 
-- Aggiungete `ore(self, pagine_all_ora: float) -> float`, che restituisce le ore di lettura: pagine diviso pagine lette in un'ora.
-- Stampate le ore dei due libri leggendo 40 pagine all'ora, poi quelle del secondo leggendo 60 pagine all'ora, con un decimale.
+- Aggiungete `ore(self, pagine_all_ora: float) -> float`. Dividete le pagine del libro per quelle lette in un'ora.
+- Stampate le ore con un decimale. Usate 40 pagine all'ora per entrambi i libri e poi 60 per il secondo.
 
 ```
 Il nome della rosa: 12.8 ore
@@ -156,15 +161,15 @@ print(f"{l2.titolo}: {l2.ore(40):.1f} ore")   # 210 / 40
 print(f"{l2.titolo}: {l2.ore(60):.1f} ore")   # 210 / 60
 ```
 
-- Nella definizione i parametri sono due (`self`, `pagine_all_ora`), nella chiamata l'argomento è uno: `self` lo passa Python.
-- Il metodo usa insieme un dato dell'oggetto (`self.pagine`) e uno che arriva da fuori (`pagine_all_ora`).
-- Lo stesso metodo sullo stesso libro dà risultati diversi se cambia l'argomento.
-- `l1.ore()` senza argomento dà `TypeError`: manca `pagine_all_ora`.
+- Il metodo dichiara `self` e `pagine_all_ora`. Passate solo la velocità di lettura perché Python passa `self`.
+- Il calcolo usa l'attributo `self.pagine` e il parametro `pagine_all_ora`.
+- Per lo stesso libro, il risultato cambia al variare della velocità di lettura.
+- La chiamata `l1.ore()` dà `TypeError` perché manca `pagine_all_ora`.
 
-### Passo 5 — Stampare un oggetto con __repr__
+### Passo 5 — Stampare con __repr__
 
-- Aggiungete `__repr__(self) -> str`, che restituisce titolo e pagine come nell'output.
-- Stampate `l1` e `l2` con `print`: ora si legge il contenuto.
+- Definite `__repr__(self) -> str` e fate restituire titolo e pagine nel formato dell'output.
+- Stampate `l1` e `l2` con `print`.
 
 ```
 Il nome della rosa (512 pagine)
@@ -181,16 +186,16 @@ print(l1)        # print chiama l1.__repr__() e stampa la stringa
 print(l2)
 ```
 
-- `__repr__` ha due trattini bassi prima e dopo: è un nome che Python conosce.
-- Non si chiama a mano: ci pensa `print` (e anche la stampa di una lista di oggetti).
-- Deve *restituire* una stringa con `return`, non stamparla.
-- Dopo `__repr__` anche `print(l1)` del passo 2 mostra il titolo al posto dell'indirizzo.
+- Python riconosce il nome `__repr__`, con due trattini bassi per lato.
+- `print` chiama il metodo anche quando stampate una lista di oggetti.
+- La stringa va *restituita* al chiamante con `return`.
+- Con `__repr__`, il `print(l1)` del passo 2 mostra il titolo e le pagine.
 
-### Passo 6 — Un metodo che cambia l'oggetto
+### Passo 6 — Aggiornare il saldo
 
-- Definite la classe `Salvadanaio` con `__init__(self, proprietario: str)`: salva il proprietario e mette l'attributo `saldo` a `0.0`, senza riceverlo come parametro.
-- Aggiungete `versa(self, importo: float) -> None`, che aumenta il saldo, e un `__repr__` come nell'output.
-- Create il salvadanaio di Anna, stampatelo, versate 5 e poi 2.50 EUR e stampatelo di nuovo.
+- Definite `Salvadanaio` con `__init__(self, proprietario: str)`. Salvate il proprietario e inizializzate `saldo` a `0.0`.
+- Scrivete `versa(self, importo: float) -> None` per aumentare il saldo e `__repr__` per ottenere l'output.
+- Stampate il salvadanaio di Anna prima e dopo due versamenti, uno di 5 e uno di 2.50 EUR.
 
 ```
 Salvadanaio di Anna: 0.00 EUR
@@ -221,15 +226,15 @@ s.versa(2.5)                     # saldo 7.5
 print(s)
 ```
 
-- Un attributo può partire da un valore fisso: ogni salvadanaio nuovo ha saldo 0.
-- `versa` non restituisce niente (`-> None`): il suo effetto è cambiare `self.saldo`.
-- Il saldo resta nell'oggetto tra una chiamata e l'altra: per questo il secondo versamento si somma al primo.
-- `s.versa(5.0)` da solo non stampa: per vedere il saldo serve `print(s)`.
+- Ogni salvadanaio parte con lo stesso saldo iniziale, pari a 0.
+- Il metodo `versa` (`-> None`) aggiorna `self.saldo`.
+- Il secondo versamento si aggiunge al saldo che il primo ha lasciato nell'oggetto.
+- Dopo `s.versa(5.0)`, usate `print(s)` per vedere il saldo.
 
-### Passo 7 — Un metodo che dice se ci è riuscito
+### Passo 7 — Controllare un prelievo
 
-- Aggiungete `preleva(self, importo: float) -> bool`: se l'importo è più del saldo restituisce `False` e non cambia niente; altrimenti toglie l'importo e restituisce `True`.
-- Stampate il risultato di un prelievo di 3 EUR e di uno di 10 EUR, poi il salvadanaio.
+- Scrivete `preleva(self, importo: float) -> bool`. Se il saldo non basta, restituisce `False` e lascia il saldo com'è. Altrimenti sottrae l'importo e restituisce `True`.
+- Stampate gli esiti dei prelievi di 3 e 10 EUR, poi stampate il salvadanaio.
 
 ```
 True
@@ -252,15 +257,15 @@ print(s.preleva(10.0))           # 10 > 4.5: non riesce
 print(s)
 ```
 
-- Il metodo fa due cose: modifica l'oggetto e restituisce l'esito.
-- Il primo `return` chiude il metodo: se il saldo non basta la sottrazione non viene mai eseguita.
-- Chi chiama può usare l'esito in un `if`: `if s.preleva(10.0): ... else: ...`.
-- Così il salvadanaio non va mai sotto zero, anche se qualcuno prova a prelevare troppo.
+- Il metodo restituisce l'esito del prelievo e, se riesce, aggiorna il saldo.
+- Se il saldo è insufficiente, il primo `return` termina il metodo prima della sottrazione.
+- Potete usare il risultato direttamente in un `if`, come in `if s.preleva(10.0): ... else: ...`.
+- Il controllo evita che un prelievo porti il saldo sotto zero.
 
-### Passo 8 — Una lista di oggetti
+### Passo 8 — Una lista di libri
 
-- Create la lista `libri` con tre libri: Il nome della rosa (512), Se questo è un uomo (210), Il barone rampante (288).
-- Con un ciclo stampate ogni libro e sommate le pagine; alla fine stampate il totale.
+- Inserite in `libri` Il nome della rosa (512), Se questo è un uomo (210) e Il barone rampante (288).
+- Scorrete la lista, stampate ogni libro e sommate le pagine. Stampate il totale a fine ciclo.
 
 ```
 Il nome della rosa (512 pagine)
@@ -282,15 +287,15 @@ for libro in libri:              # libro è un oggetto Libro
 print(f"Pagine in tutto: {totale}")
 ```
 
-- Una lista può contenere oggetti come contiene numeri: il tipo è `list[Libro]`.
-- A ogni giro la variabile `libro` è uno degli oggetti: si usano i suoi attributi e i suoi metodi.
-- È lo schema dell'accumulatore già visto con le liste di numeri, con `libro.pagine` al posto del numero.
-- Gli oggetti si possono creare direttamente dentro le parentesi quadre, senza dare un nome a ognuno.
+- Il tipo `list[Libro]` indica una lista di oggetti della classe Libro.
+- A ogni giro `libro` indica l'oggetto corrente, di cui potete usare attributi e metodi.
+- Come per una lista di numeri, aggiornate l'accumulatore a ogni giro aggiungendo `libro.pagine`.
+- Potete creare i libri direttamente tra le parentesi quadre della lista.
 
-### Passo 9 — Cercare in una lista di oggetti
+### Passo 9 — Il libro con più pagine
 
-- Trovate il libro con più pagine con un ciclo (partite dal primo e tenete il più lungo visto finora) e stampatelo.
-- Contate i libri *non* lunghi usando il metodo `lungo()`.
+- Partite dal primo libro e tenete quello con più pagine a ogni giro. Alla fine stampatelo.
+- Contate i libri *non* lunghi con `lungo()`.
 
 ```
 Il più lungo: Il nome della rosa (512 pagine)
@@ -313,16 +318,16 @@ for libro in libri:
 print(f"Libri corti: {corti}")
 ```
 
-- Si confrontano gli attributi (`libro.pagine`), ma si salva tutto l'oggetto: così poi si stampano titolo e pagine insieme.
-- `max(libri)` non funziona: Python non sa come confrontare due libri. Il ciclo sì.
-- Un metodo che restituisce `bool` si usa direttamente nell'`if`, anche con `not`.
-- Nessun libro è stato copiato: `piu_lungo` e `libri[0]` sono lo stesso oggetto.
+- Confrontate `libro.pagine` con le pagine del libro scelto finora. Conservate il libro per stamparne anche il titolo.
+- Per trovare il massimo, confrontate le pagine nel ciclo. `max(libri)` richiederebbe un confronto tra libri.
+- Usate il risultato di tipo `bool` direttamente nell'`if`, con `not` se volete negarlo.
+- `piu_lungo` e `libri[0]` indicano lo stesso libro.
 
-### Passo 10 — Un oggetto che contiene oggetti
+### Passo 10 — Libri in uno scaffale
 
-- Definite la classe `Scaffale` con un nome e una lista `libri`, vuota all'inizio.
-- Aggiungete `aggiungi(self, libro: Libro) -> None` e `pagine_totali(self) -> int`.
-- Create lo scaffale `Romanzi`, aggiungete con un ciclo i tre libri del passo 8 e stampate quanti sono e le pagine totali.
+- Definite `Scaffale` con un nome e una lista `libri` inizialmente vuota.
+- Scrivete i metodi `aggiungi(self, libro: Libro) -> None` e `pagine_totali(self) -> int`.
+- Create lo scaffale `Romanzi` e inserite in un ciclo i tre libri del passo 8. Stampate il numero di libri e il totale delle pagine.
 
 ```
 3
@@ -355,15 +360,15 @@ print(len(sc.libri))
 print(sc.pagine_totali())
 ```
 
-- Un attributo può essere una lista di altri oggetti: lo scaffale *ha* dei libri (composizione).
-- La lista si crea vuota in `__init__`: ogni scaffale ha la sua.
-- I metodi lavorano su `self.libri`: il ciclo del passo 8 ora sta dentro un metodo.
-- È lo stesso schema del libretto con gli esami dell'esercizio 3.
+- Lo scaffale *ha* una lista di libri. È un esempio di composizione.
+- In `__init__` create una lista vuota per ogni scaffale.
+- Spostate il ciclo del passo 8 nel metodo e fatelo scorrere su `self.libri`.
+- Nell'esercizio 3 userete lo stesso schema per gli esami del libretto.
 
-### Passo 11 — Cercare: un oggetto oppure None
+### Passo 11 — Cercare per titolo
 
-- Aggiungete a `Scaffale` il metodo `cerca(self, titolo: str) -> Libro | None`, che restituisce il libro con quel titolo, oppure `None` se non c'è.
-- Stampate il risultato della ricerca di `"Il barone rampante"` e di `"Pinocchio"`.
+- In `Scaffale` definite `cerca(self, titolo: str) -> Libro | None`. Restituite il libro richiesto o `None` se manca.
+- Cercate `"Il barone rampante"` e `"Pinocchio"` e stampate i risultati.
 
 ```
 Il barone rampante (288 pagine)
@@ -384,16 +389,16 @@ print(sc.cerca("Il barone rampante"))
 print(sc.cerca("Pinocchio"))
 ```
 
-- `Libro | None` nel type hint dice che il metodo restituisce un libro *oppure* `None`.
-- Il `return` dentro il ciclo esce appena trova il libro: gli altri non vengono guardati.
-- `return None` sta *dopo* il ciclo, non in un `else` dentro: si arriva lì solo se nessun titolo coincide.
-- Su `None` non si possono chiamare metodi: `sc.cerca("Pinocchio").ore(40)` dà `AttributeError`.
+- Il type hint `Libro | None` indica che il risultato può essere un libro *oppure* `None`.
+- Il `return` nel ciclo restituisce il libro trovato e termina la ricerca.
+- Scrivete `return None` *dopo* il ciclo. Un `else` nel ciclo fermerebbe la ricerca al primo titolo diverso.
+- Se la ricerca dà `None`, una chiamata come `sc.cerca("Pinocchio").ore(40)` dà `AttributeError`.
 
-### Passo 12 — Mettere tutto insieme
+### Passo 12 — Selezionare i libri lunghi
 
-- Aggiungete a `Scaffale` il metodo `lunghi(self) -> list[Libro]`, che restituisce una lista nuova con i libri lunghi (usate `lungo()`), e un `__repr__` con nome e numero di libri.
-- Aggiungete I promessi sposi (720 pagine), stampate lo scaffale e i libri lunghi.
-- Cercate I promessi sposi e stampate le ore di lettura a 40 pagine all'ora.
+- In `Scaffale` scrivete `lunghi(self) -> list[Libro]`. Usate `lungo()` per creare una nuova lista di libri lunghi. Definite `__repr__` con nome e numero di libri.
+- Inserite I promessi sposi (720 pagine) e stampate lo scaffale e la lista dei libri lunghi.
+- Cercate I promessi sposi e stampate il tempo di lettura a 40 pagine all'ora.
 
 ```
 Scaffale Romanzi: 4 libri
@@ -422,10 +427,10 @@ promessi: Libro | None = sc.cerca("I promessi sposi")
 print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")
 ```
 
-- Un metodo di `Scaffale` chiama un metodo di `Libro`: ogni classe fa la sua parte.
-- Stampando una lista di libri Python usa il `__repr__` di ogni elemento.
-- `cerca` restituisce un oggetto `Libro`: sul risultato si usano i suoi attributi e i suoi metodi.
-- Ora avete tutti gli strumenti degli esercizi: classe, attributi, metodi, `__repr__`, lista di oggetti dentro un altro oggetto.
+- Il metodo di `Scaffale` chiede a ciascun `Libro` se è lungo.
+- Per stampare la lista, Python usa il `__repr__` di ogni libro.
+- Se `cerca` trova un `Libro`, potete leggerne il titolo e calcolare le ore di lettura.
+- Qui usate `__repr__` sia per lo scaffale sia per i libri che contiene.
 
 ---
 
@@ -434,10 +439,10 @@ print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-esame)
 **Consegna**
 
-1. Definite una classe `Esame` con `__init__(self, nome: str, cfu: int, voto: int)` che salva i tre valori in tre attributi.
-2. Aggiungete un metodo `punti(self) -> int` che restituisce il voto moltiplicato per i crediti.
-3. Create una lista con tre esami: Analisi 1 (12 CFU, 26), Statistica 1 (9 CFU, 29), Informatica (6 CFU, 30).
-4. Con un ciclo stampate ogni esame, usando gli attributi, e sommate crediti e punti. Alla fine stampate i CFU totali e la media ponderata con due decimali.
+1. Definite `Esame`. In `__init__(self, nome: str, cfu: int, voto: int)` salvate i tre valori negli attributi.
+2. Scrivete `punti(self) -> int` e restituite il prodotto del voto per i crediti.
+3. Mettete in una lista Analisi 1 (12 CFU, 26), Statistica 1 (9 CFU, 29) e Informatica (6 CFU, 30).
+4. In un ciclo stampate gli attributi di ogni esame e sommate crediti e punti. Stampate i CFU totali e la media ponderata con due decimali.
 
 **Esempio di esecuzione**
 
@@ -450,9 +455,9 @@ CFU: 27, media ponderata: 27.89
 
 **Provate anche**
 
-- aggiungete `Esame("Algebra lineare", 9, 24)` → `CFU: 36, media ponderata: 26.92`
-- prima del ciclo scrivete `esami[0].voto = 28` → `Analisi 1: 28 (12 CFU)`, `media ponderata: 28.78`
-- `print(esami[0])` → `<__main__.Esame object at 0x...>`: per una stampa leggibile serve `__repr__` (esercizio 2)
+- Inserite `Esame("Algebra lineare", 9, 24)` e verificate `CFU: 36, media ponderata: 26.92`.
+- Prima del ciclo, assegnate `esami[0].voto = 28`. Verificate `Analisi 1: 28 (12 CFU)` e `media ponderata: 28.78`.
+- `print(esami[0])` mostra `<__main__.Esame object at 0x...>`. Nell'esercizio 2 userete `__repr__`.
 
 ---
 
@@ -461,10 +466,10 @@ CFU: 27, media ponderata: 27.89
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-tessera_mensa)
 **Consegna**
 
-1. Definite una classe `Tessera` con titolare e saldo.
-2. Aggiungete `ricarica(self, importo: float) -> bool` e `paga(self, prezzo: float) -> bool`. Se l'importo non è positivo, o se il saldo non basta per pagare, il saldo resta com'è e il metodo restituisce `False`; altrimenti aggiorna il saldo e restituisce `True`.
-3. Aggiungete `__repr__` che restituisce titolare e saldo, come nell'esempio.
-4. Create la tessera di Anna Rossi con 10 EUR e, con un ciclo, provate a pagare tre pasti da 4.50 EUR: se `paga` restituisce `True` stampate il pagamento, altrimenti il saldo con due decimali. Poi ricaricate 20 EUR e stampate la tessera.
+1. Definite `Tessera` con gli attributi per titolare e saldo.
+2. Scrivete `ricarica(self, importo: float) -> bool` e `paga(self, prezzo: float) -> bool`. Per importi non positivi o saldo insufficiente lasciate il saldo com'è e restituite `False`. Altrimenti aggiornate il saldo e restituite `True`.
+3. Scrivete `__repr__` per restituire titolare e saldo nel formato dell'esempio.
+4. Create la tessera di Anna Rossi con 10 EUR. In un ciclo provate tre pasti da 4.50 EUR. Se `paga` dà `True`, stampate il pagamento. Altrimenti stampate il saldo con due decimali. Ricaricate 20 EUR e stampate la tessera.
 
 **Esempio di esecuzione**
 
@@ -478,21 +483,21 @@ Tessera di Anna Rossi: 21.00 EUR
 
 **Provate anche**
 
-- saldo iniziale `15.0` → tre pagamenti riusciti e alla fine `Tessera di Anna Rossi: 21.50 EUR`
-- `print(tessera.paga(21.0))` alla fine → `True` e la tessera resta a `0.00 EUR`
-- `print(tessera.ricarica(0))` → `False`, e il saldo non cambia
+- Partite da `15.0`. Riuscite a pagare tre pasti e ottenete `Tessera di Anna Rossi: 21.50 EUR`.
+- Alla fine provate `print(tessera.paga(21.0))`. Ottenete `True` e il saldo va a `0.00 EUR`.
+- Provate `print(tessera.ricarica(0))`. Ottenete `False` e il saldo resta uguale.
 
 ---
 
-## Esercizio 3 — Il libretto: un oggetto che contiene oggetti (`libretto.py`)
+## Esercizio 3 — Il libretto degli esami (`libretto.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-libretto)
 **Consegna**
 
-1. Riprendete la classe `Esame` dell'esercizio 1 e aggiungete `__repr__` come nell'esempio.
-2. Definite una classe `Libretto` con il nome dello studente e una lista `esami`, vuota all'inizio: il libretto contiene degli esami (composizione).
-3. Aggiungete `cerca(self, nome: str) -> Esame | None`, che restituisce l'esame con quel nome oppure `None`, e `aggiungi(self, esame: Esame) -> bool`, che usa `cerca`: se l'esame è già presente non lo aggiunge e restituisce `False`, altrimenti lo aggiunge e restituisce `True`.
-4. Aggiungete `media(self) -> float` con la media ponderata. Inserite i tre esami dell'esercizio 1, provate a inserire di nuovo Informatica (con 28) e, se `aggiungi` restituisce `False`, stampate il messaggio; cercate Statistica 1 e stampate numero di esami e media.
+1. Usate la classe `Esame` dell'esercizio 1 e definite `__repr__` nel formato dell'esempio.
+2. Definite `Libretto` con il nome dello studente e una lista `esami` inizialmente vuota (composizione).
+3. Scrivete `cerca(self, nome: str) -> Esame | None` per restituire l'esame oppure `None`. In `aggiungi(self, esame: Esame) -> bool` usate `cerca`. Restituite `False` se l'esame è già presente. Altrimenti inseritelo e restituite `True`.
+4. Calcolate la media ponderata con `media(self) -> float`. Inserite i tre esami dell'esercizio 1 e riprovate con Informatica (28). Se `aggiungi` restituisce `False`, stampate il messaggio. Cercate Statistica 1 e stampate il numero di esami e la media.
 
 ![Il libretto contiene una lista di oggetti Esame](../../presentazioni/img/L05_libretto.svg)
 
@@ -506,15 +511,15 @@ Esami: 3, media ponderata 27.89
 
 **Provate anche**
 
-- `print(lib.cerca("Algebra"))` → `None`
-- aggiungete `Esame("Algebra lineare", 9, 24)` → `Esami: 4, media ponderata 26.92`
-- `Libretto("Marco").media()` → `ZeroDivisionError`: un libretto vuoto non ha media
+- Verificate che `print(lib.cerca("Algebra"))` stampi `None`.
+- Inserite `Esame("Algebra lineare", 9, 24)`. Verificate `Esami: 4, media ponderata 26.92`.
+- `Libretto("Marco").media()` dà `ZeroDivisionError` perché la lista è vuota.
 
 ---
 
 ## Challenge a scelta
 
-Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e usano gli stessi strumenti: cambiano la storia e i dati. Ogni tema continua nei laboratori successivi.
+Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e richiedono gli stessi strumenti. Ogni tema ha dati propri e prosegue nei laboratori successivi.
 
 | Tema | Challenge | File |
 |---|---|---|
@@ -524,25 +529,25 @@ Scegliete un tema. Le cinque challenge hanno la stessa difficoltà e usano gli s
 | Salute e scienza | Lo studio clinico a oggetti | `ch_salute.py` |
 | Caso e probabilità | Il tavolo da gioco a oggetti | `ch_probabilita.py` |
 
-**Tutte le challenge chiedono:**
+**Consegna comune**
 
-- Definite una classe per l'elemento del tema. `__init__` salva i dati in attributi con type hints; il metodo `valido()` restituisce `False` se i dati non hanno senso, `True` altrimenti.
-- La classe ha due metodi che calcolano qualcosa dai dati, un `__repr__` per la stampa e una piccola funzione che restituisce il valore da usare come `key` di `sorted`.
-- Definite una classe contenitore che ha come attributo una lista di oggetti della prima classe (composizione), con i metodi `aggiungi` (inserisce l'oggetto solo se è valido e restituisce `True` o `False`), `cerca` (restituisce l'oggetto oppure `None`) e un metodo che calcola una statistica su tutti gli oggetti.
-- Create gli oggetti con i dati della consegna in un ciclo e aggiungeteli al contenitore. Uno dei dati è sbagliato: quando `aggiungi` restituisce `False`, stampate un messaggio con il nome dell'elemento.
-- Stampate gli oggetti in ordine con `sorted(..., key=...)`, il risultato di due ricerche (una riuscita e una no) e la statistica.
+- Definite una classe per l'elemento del tema. In `__init__` salvate i dati in attributi con type hints. Fate restituire a `valido()` `False` per dati non validi e `True` negli altri casi.
+- Scrivete due metodi di calcolo e `__repr__` per la stampa. Definite una funzione che restituisca il valore da usare come `key` in `sorted`.
+- Definite una classe con una lista di oggetti della prima classe (composizione). `aggiungi` inserisce solo oggetti validi e restituisce `True` o `False`. `cerca` restituisce l'oggetto o `None`. Aggiungete un metodo per calcolare una statistica su tutti gli oggetti.
+- In un ciclo create gli oggetti dai dati della consegna e inseriteli nel contenitore. Se `aggiungi` restituisce `False`, stampate un messaggio con il nome dell'elemento scartato.
+- Usate `sorted(..., key=...)` per stampare gli oggetti in ordine. Stampate due ricerche, una con esito positivo e una senza risultati, e la statistica.
 
 ---
 
-### Challenge · Mercati e finanza — Il portafoglio a oggetti (`ch_mercati.py`)
+### Challenge · Mercati e finanza — Il portafoglio (`ch_mercati.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-ch_mercati)
 **Consegna**
 
-1. Classe `Titolo` con sigla, numero di azioni e lista dei prezzi di chiusura. `valido()` restituisce `False` se le azioni non sono positive, se un prezzo non è positivo o se ci sono meno di due prezzi.
-2. Metodi `rendimento()`, dal primo all'ultimo prezzo, e `valore()`, azioni per ultimo prezzo. La funzione `per_rendimento(titolo)` restituisce il rendimento.
-3. Classe `Portafoglio` con il titolare e una lista di titoli; metodi `aggiungi` (solo i titoli validi; restituisce `True` o `False`), `cerca(sigla)` e `valore_totale()`.
-4. Create il portafoglio di Giulia con i titoli della tabella (per quello scartato stampate `MIB: azioni o prezzi non validi`) e stampate i titoli dal rendimento più alto (`sorted` con `key` e `reverse=True`), le ricerche di `BANK` e `MIB` e il valore totale.
+1. Definite `Titolo` con sigla, numero di azioni e prezzi di chiusura. `valido()` restituisce `False` con meno di due prezzi o con un numero di azioni o un prezzo non positivo.
+2. Calcolate con `rendimento()` il rendimento dal primo all'ultimo prezzo e con `valore()` le azioni per l'ultimo prezzo. Fate restituire il rendimento a `per_rendimento(titolo)`.
+3. Definite `Portafoglio` con titolare e lista di titoli. Scrivete `aggiungi` per i soli titoli validi (restituisce `True` o `False`), `cerca(sigla)` e `valore_totale()`.
+4. Create il portafoglio di Giulia con i dati in tabella. Per MIB stampate `MIB: azioni o prezzi non validi`. Stampate i titoli per rendimento decrescente (`sorted` con `key` e `reverse=True`), le ricerche di `BANK` e `MIB` e il valore totale.
 
 | Titolo, azioni | Prezzi 01/12 – 04/12 |
 |---|---|
@@ -565,21 +570,21 @@ Valore totale: 1659.00
 
 **Provate anche**
 
-- MIB con 5 azioni → `MIB: valore 170.50, rendimento 1.8%` in fondo, `Valore totale: 1829.50`
-- ENRG con 40 azioni → `ENRG: valore 1004.00, rendimento 4.1%`, `Valore totale: 2161.00`
-- `print(port.cerca("ENRG").rendimento() < port.cerca("TECH").rendimento())` → `True`
+- Provate MIB con 5 azioni → `MIB: valore 170.50, rendimento 1.8%` in fondo, `Valore totale: 1829.50`.
+- Usate 40 azioni per ENRG → `ENRG: valore 1004.00, rendimento 4.1%`, `Valore totale: 2161.00`.
+- Eseguite `print(port.cerca("ENRG").rendimento() < port.cerca("TECH").rendimento())` → `True`.
 
 ---
 
-### Challenge · Sport — Il campionato a oggetti (`ch_sport.py`)
+### Challenge · Sport — Il campionato (`ch_sport.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-ch_sport)
 **Consegna**
 
-1. Classe `Pilota` con nome, scuderia e lista dei tempi sul giro. `valido()` restituisce `False` se la lista è vuota o un tempo non è positivo.
-2. Metodi `media()` e `migliore()` (il tempo minimo). La funzione `per_media(pilota)` restituisce la media: viene prima il pilota più veloce.
-3. Classe `Gara` con il circuito e una lista di piloti; metodi `aggiungi` (solo i piloti validi; restituisce `True` o `False`), `cerca(nome)` e `giro_veloce()`, il miglior tempo tra tutti i piloti.
-4. Create la gara di Monza con i piloti della tabella (per quello scartato stampate `Neri: tempi non validi`) e stampate i piloti in ordine, le ricerche di `Lanza` e `Neri` e il giro più veloce.
+1. Definite `Pilota` con nome, scuderia e tempi sul giro. `valido()` restituisce `False` se la lista è vuota o contiene un tempo non positivo.
+2. Scrivete `media()` e `migliore()` per calcolare il tempo medio e il minimo. Usate `per_media(pilota)` per ordinare dal tempo medio più basso.
+3. Definite `Gara` con circuito e lista di piloti. Scrivete `aggiungi` per i soli piloti validi (restituisce `True` o `False`), `cerca(nome)` e `giro_veloce()` per il minimo fra tutti i tempi.
+4. Create la gara di Monza con i dati in tabella. Per il dato non valido stampate `Neri: tempi non validi`. Stampate la classifica, le ricerche di `Lanza` e `Neri` e il giro più veloce.
 
 | Pilota, scuderia | Tempi dei giri 1-3 |
 |---|---|
@@ -602,21 +607,21 @@ Giro più veloce: 92.10
 
 **Provate anche**
 
-- terzo giro di Neri `93.4` → `Neri: media 93.33, migliore 93.00` in fondo
-- terzo giro di Moro `91.9` → `Giro più veloce: 91.90` e Moro passa davanti a Lanza
-- `print(gara.cerca("Ferri").media() < gara.cerca("Moro").media())` → `True`
+- Con `93.4` al terzo giro ottenete in fondo `Neri: media 93.33, migliore 93.00`.
+- Con `91.9` al terzo giro, Moro precede Lanza. Verificate `Giro più veloce: 91.90`.
+- Eseguite `print(gara.cerca("Ferri").media() < gara.cerca("Moro").media())` → `True`.
 
 ---
 
-### Challenge · Imprese e marketing — Il negozio online a oggetti (`ch_negozio.py`)
+### Challenge · Imprese e marketing — Il negozio online (`ch_negozio.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-ch_negozio)
 **Consegna**
 
-1. Classe `Prodotto` con nome, prezzo e lista dei pezzi venduti ogni settimana. `valido()` restituisce `False` se il prezzo non è positivo, se una vendita è negativa o se la lista è vuota.
-2. Metodi `pezzi()`, il totale venduto, e `fatturato()`, prezzo per pezzi. La funzione `per_fatturato(prodotto)` restituisce il fatturato.
-3. Classe `Negozio` con il nome e una lista di prodotti; metodi `aggiungi` (solo i prodotti validi; restituisce `True` o `False`), `cerca(nome)` e `fatturato_totale()`.
-4. Create il negozio con i prodotti della tabella (per quello scartato stampate `lampada: prezzo o vendite non validi`) e stampate i prodotti dal fatturato più alto (`sorted` con `key` e `reverse=True`), le ricerche di `cuffie` e `lampada` e il fatturato totale.
+1. Definite `Prodotto` con nome, prezzo e vendite settimanali in pezzi. `valido()` restituisce `False` per prezzo non positivo, vendite negative o lista vuota.
+2. Scrivete `pezzi()` per sommare le vendite e `fatturato()` per moltiplicare il prezzo per i pezzi. Fate restituire il fatturato a `per_fatturato(prodotto)`.
+3. Definite `Negozio` con nome e lista di prodotti. Scrivete `aggiungi` per i soli prodotti validi (restituisce `True` o `False`), `cerca(nome)` e `fatturato_totale()`.
+4. Create il negozio con i dati in tabella. Per il dato non valido stampate `lampada: prezzo o vendite non validi`. Stampate i prodotti per fatturato decrescente (`sorted` con `key` e `reverse=True`), le ricerche di `cuffie` e `lampada` e il fatturato totale.
 
 | Prodotto, prezzo | Vendite settimana 1-3 |
 |---|---|
@@ -641,21 +646,21 @@ Fatturato totale: 1657.80
 
 **Provate anche**
 
-- vendite della lampada `[2, 1, 3]` → `lampada: 6 pezzi, fatturato 149.40` in fondo, `Fatturato totale: 1807.20`
-- cuffie a `49.00` → `cuffie: 8 pezzi, fatturato 392.00`, dopo la borraccia
-- `print(negozio.cerca("quaderno").fatturato() < negozio.cerca("zaino").fatturato())` → `True`
+- Provate vendite `[2, 1, 3]` → `lampada: 6 pezzi, fatturato 149.40` in fondo, `Fatturato totale: 1807.20`.
+- Con le cuffie a `49.00`, trovate `cuffie: 8 pezzi, fatturato 392.00` dopo la borraccia.
+- Eseguite `print(negozio.cerca("quaderno").fatturato() < negozio.cerca("zaino").fatturato())` → `True`.
 
 ---
 
-### Challenge · Salute e scienza — Lo studio clinico a oggetti (`ch_salute.py`)
+### Challenge · Salute e scienza — Lo studio clinico (`ch_salute.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-ch_salute)
 **Consegna**
 
-1. Classe `Paziente` con codice, gruppo e lista delle pressioni sistoliche misurate a ogni visita. `valido()` restituisce `False` se ci sono meno di due misure o una misura è fuori da 60–250 mmHg.
-2. Metodi `variazione()`, ultima misura meno prima, e `migliorato()`, vero se la pressione è scesa di almeno 10 mmHg. La funzione `per_variazione(paziente)` restituisce la variazione: viene prima chi è sceso di più.
-3. Classe `Studio` con il nome e una lista di pazienti; metodi `aggiungi` (solo i pazienti validi; restituisce `True` o `False`), `cerca(codice)` e `quota_migliorati()`.
-4. Create lo studio con i pazienti della tabella (per quello scartato stampate `P05: misure non valide`) e stampate i pazienti in ordine, le ricerche di `P02` e `P05` e la quota di migliorati.
+1. Definite `Paziente` con codice, gruppo e pressioni sistoliche delle visite. `valido()` restituisce `False` con meno di due misure o una misura fuori da 60–250 mmHg.
+2. In `variazione()` sottraete la prima misura dall'ultima. `migliorato()` indica se il calo è di almeno 10 mmHg. Usate la variazione restituita da `per_variazione(paziente)` per mettere prima chi è sceso di più.
+3. Definite `Studio` con nome e lista di pazienti. Scrivete `aggiungi` per i soli pazienti validi (restituisce `True` o `False`), `cerca(codice)` e `quota_migliorati()`.
+4. Create lo studio con i dati in tabella. Per il dato non valido stampate `P05: misure non valide`. Stampate i pazienti in ordine, le ricerche di `P02` e `P05` e la quota di migliorati.
 
 | Paziente, gruppo | Misure (mmHg) |
 |---|---|
@@ -680,21 +685,21 @@ Migliorati: 75.0%
 
 **Provate anche**
 
-- seconda misura di P05 `141` → `P05 (trattamento): variazione -6.0 mmHg` prima di P02, `Migliorati: 60.0%`
-- `print(studio.cerca("P03").migliorato())` → `True`
-- `print(studio.cerca("P01").variazione() < studio.cerca("P02").variazione())` → `True`
+- Con `141` alla seconda visita, `P05 (trattamento): variazione -6.0 mmHg` precede P02. Verificate `Migliorati: 60.0%`.
+- Eseguite `print(studio.cerca("P03").migliorato())` → `True`.
+- Eseguite `print(studio.cerca("P01").variazione() < studio.cerca("P02").variazione())` → `True`.
 
 ---
 
-### Challenge · Caso e probabilità — Il tavolo da gioco a oggetti (`ch_probabilita.py`)
+### Challenge · Caso e probabilità — Il tavolo da gioco (`ch_probabilita.py`)
 
 [Soluzione →](../../codice/L05_classi_oggetti/esercizi.html#sol-ch_probabilita)
 **Consegna**
 
-1. Classe `Dado` con il colore e la lista dei risultati dei lanci, registrati a mano. `valido()` restituisce `False` se la lista è vuota o un risultato è fuori da 1–6.
-2. Metodi `media()` e `quota(faccia)`, la frequenza relativa di una faccia. La funzione `per_media_dado(dado)` restituisce la media.
-3. Classe `Tavolo` con il nome e una lista di dadi; metodi `aggiungi` (solo i dadi validi; restituisce `True` o `False`), `cerca(colore)` e `media_generale()`, la media di tutti i lanci di tutti i dadi.
-4. Create il tavolo con i dadi della tabella (per quello scartato stampate `bianco: lanci non validi`) e stampate i dadi dalla media più alta (`reverse=True`), con la quota di 6, le ricerche di `blu` e `bianco` e la media generale.
+1. Definite `Dado` con colore e risultati dei lanci registrati a mano. `valido()` restituisce `False` se la lista è vuota o contiene un valore fuori da 1–6.
+2. Scrivete `media()` e calcolate con `quota(faccia)` la frequenza relativa della faccia. Fate restituire la media a `per_media_dado(dado)`.
+3. Definite `Tavolo` con nome e lista di dadi. Scrivete `aggiungi` per i soli dadi validi (restituisce `True` o `False`), `cerca(colore)` e `media_generale()` per la media di tutti i lanci.
+4. Create il tavolo con i dati in tabella. Per il dato non valido stampate `bianco: lanci non validi`. Stampate i dadi per media decrescente (`reverse=True`) con la quota di 6, le ricerche di `blu` e `bianco` e la media generale.
 
 | Dado | Lanci |
 |---|---|
@@ -717,9 +722,9 @@ Media di tutti i lanci: 3.72
 
 **Provate anche**
 
-- terzo lancio del bianco `6` → `bianco: media 3.50, quota di 6: 16.7%` dopo il blu, `Media di tutti i lanci: 3.67`
-- `print(tavolo.cerca("verde").quota(3))` → `0.3333333333333333`
-- `print(tavolo.cerca("verde").media() < tavolo.cerca("rosso").media())` → `True`
+- Con `6` al terzo lancio, `bianco: media 3.50, quota di 6: 16.7%` segue il blu. Verificate `Media di tutti i lanci: 3.67`.
+- Eseguite `print(tavolo.cerca("verde").quota(3))` → `0.3333333333333333`.
+- Eseguite `print(tavolo.cerca("verde").media() < tavolo.cerca("rosso").media())` → `True`.
 
 ---
 
@@ -727,11 +732,11 @@ Media di tutti i lanci: 3.72
 
 ## Domande di verifica
 
-1. Che differenza c'è tra la classe `Esame` e l'oggetto `Esame("Analisi 1", 12, 26)`? Quanti oggetti crea `esame.py`?
-2. Ogni metodo ha `self` come primo parametro, ma in `e.punti()` non lo scrivete. Chi lo passa?
-3. Perché `print(esami[0])` stampa `<__main__.Esame object at 0x...>` finché non definite `__repr__`?
-4. Nelle challenge, che cosa restituisce la funzione passata a `key=` e a cosa serve a `sorted`?
-5. Il libretto contiene esami (composizione): fate un altro esempio di oggetto che contiene altri oggetti.
+1. Che cosa definisce la classe `Esame` e che cosa crea la chiamata `Esame("Analisi 1", 12, 26)`? Quanti oggetti crea `esame.py`?
+2. Chi passa `self` quando chiamate `e.punti()`? Quale oggetto riceve il metodo?
+3. Perché `print(esami[0])` mostra `<__main__.Esame object at 0x...>` prima di definire `__repr__`?
+4. Che valore restituisce la funzione passata a `key=`? Come lo usa `sorted`?
+5. Il libretto contiene esami. Fate un altro esempio di composizione tra oggetti.
 
 ---
 
