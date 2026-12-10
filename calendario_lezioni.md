@@ -350,8 +350,8 @@ Lezione di soli esercizi: un facsimile d'esame (tre esercizi da 10 punti: una cl
 
 | Attività | Descrizione |
 |----------|-------------|
-| Esercizi 1-4 | Un esame del libretto; La tessera della mensa; La coda in segreteria; La graduatoria Erasmus |
-| Esercizi 5-8 | Un campione di misure; Il libretto: un oggetto che contiene oggetti; Abbonamenti ai mezzi pubblici; La biblioteca di dipartimento |
+| Riscaldamento | 12 passi brevi su classi e oggetti, da una classe con due attributi a un oggetto che contiene una lista di oggetti (`riscaldamento.py`) |
+| Esercizi 1-3 | Un esame del libretto; La tessera della mensa; Il libretto: un oggetto che contiene oggetti |
 | Challenge a scelta | Mercati e finanza: Il portafoglio a oggetti; Sport: Il campionato a oggetti; Imprese e marketing: Il negozio online a oggetti; Salute e scienza: Lo studio clinico a oggetti; Caso e probabilità: Il tavolo da gioco a oggetti |
 | Soluzioni | All'inizio del laboratorio L10 |
 

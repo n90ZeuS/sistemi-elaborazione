@@ -372,10 +372,11 @@
 
             <section>
                 <h2>Come funziona</h2>
-                <p style="font-size:0.8em">Oggi ci sono solo esercizi, in ordine di difficoltà, su classi e oggetti. Per ogni esercizio create un file <code>.py</code> con il nome indicato: dentro definite le classi richieste, con type hints su attributi e metodi, e poi usatele sui dati della consegna stampando i risultati. Non serve <code>input()</code>: i dati sono già scritti nella consegna. Tutto il codice di un esercizio sta in un solo file. Alla fine c'è una challenge a scelta tra 5 temi: sceglietene uno.</p>
+                <p style="font-size:0.8em">Oggi ci sono solo esercizi, in ordine di difficoltà, su classi e oggetti. Per ogni esercizio create un file <code>.py</code> con il nome indicato: dentro definite le classi richieste, con type hints su attributi e metodi, e poi usatele sui dati della consegna stampando i risultati. Non serve <code>input()</code>: i dati sono già scritti nella consegna. Tutto il codice di un esercizio sta in un solo file. Si comincia con un riscaldamento di 12 passi brevi, tutti nello stesso file. Alla fine c'è una challenge a scelta tra 5 temi: sceglietene uno.</p>
                 <table class="mini" style="font-size:0.6em">
                     <thead><tr><th>#</th><th>File</th><th>Esercizio</th></tr></thead>
                     <tbody>
+                        <tr><td>Passi 1-12</td><td><code>riscaldamento.py</code></td><td>Riscaldamento: classi, attributi e metodi passo per passo</td></tr>
                         <tr><td>1</td><td><code>esame.py</code></td><td>Un esame del libretto</td></tr>
                         <tr><td>2</td><td><code>tessera_mensa.py</code></td><td>La tessera della mensa</td></tr>
                         <tr><td>3</td><td><code>libretto.py</code></td><td>Il libretto: un oggetto che contiene oggetti</td></tr>
@@ -383,13 +384,13 @@
                     </tbody>
                 </table>
                 <div class="box box-blue" style="font-size:0.7em">
-                    Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Le soluzioni sono online, nel file del codice del laboratorio: il link Â«Soluzione âÂ» accanto a ogni esercizio porta al suo codice. In fondo, fuori programma, ci sono un esercizio e quattro extra. «Soluzione →» apre il codice: guardatelo dopo averci provato.
+                    Ogni esercizio ha la consegna, un esempio di esecuzione e alcuni casi da provare: il programma è corretto quando dà gli stessi risultati. Alla fine c'è una challenge a scelta tra 5 temi, che chiude il laboratorio. Le soluzioni sono online, nel file del codice del laboratorio: il link «Soluzione →» accanto a ogni esercizio porta al suo codice. In fondo, fuori programma, ci sono un esercizio e quattro extra. «Soluzione →» apre il codice: guardatelo dopo averci provato.
                 </div>
             </section>
 
             <section>
                 <h2>Promemoria</h2>
-                <p style="font-size:0.75em">Gli strumenti che servono oggi. <code>__init__</code> riceve i dati e li salva negli attributi con <code>self.</code>; ogni metodo ha <code>self</code> come primo parametro, ma quando lo chiamate non lo scrivete. <code>__repr__</code> decide cosa stampa <code>print</code>; <code>sorted(lista, key=funzione)</code> ordina in base al valore che la funzione restituisce. Se i dati non sono validi, <code>__init__</code> solleva un errore con <code>raise ValueError(...)</code>.</p>
+                <p style="font-size:0.75em">Gli strumenti che servono oggi. <code>__init__</code> riceve i dati e li salva negli attributi con <code>self.</code>; ogni metodo ha <code>self</code> come primo parametro, ma quando lo chiamate non lo scrivete. <code>__repr__</code> decide cosa stampa <code>print</code>; <code>sorted(lista, key=funzione)</code> ordina in base al valore che la funzione restituisce. Un metodo che può non riuscire (un pagamento, un inserimento) restituisce <code>True</code> o <code>False</code>: chi lo chiama controlla il risultato con un <code>if</code>.</p>
                 <pre class="small"><code class="language-python" data-trim data-noescape>class Studente:
     def __init__(self, nome: str, voti: list[int]) -&gt; None:
         self.nome: str = nome                       # attributi
@@ -406,6 +407,418 @@ gruppo: list[Studente] = [Studente("Anna", [28, 30]),
                           Studente("Luca", [24, 26])]
 for s in sorted(gruppo, key=per_media):
     print(s)                                        # Luca: 25.0 ...</code></pre>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Riscaldamento</h2>
+                <p style="font-size:0.75em">Dodici passi brevi, tutti nello stesso file <code>riscaldamento.py</code>: si parte da una classe con due attributi e si arriva a un oggetto che contiene una lista di altri oggetti.</p>
+                <ul style="font-size:0.7em">
+                    <li>Ogni classe e ogni metodo hanno i type hints; i metodi nuovi si aggiungono dentro la classe già scritta, sotto quelli che ci sono.</li>
+                    <li>Le classi dei primi passi servono di nuovo più avanti: non cancellatele.</li>
+                    <li>Prima di eseguire, provate a prevedere l'output; poi confrontatelo con quello atteso.</li>
+                    <li>Dopo ogni slide di passi ci sono le slide «Come si fa», che spiegano il codice di quei passi riga per riga: guardatele dopo averci provato.</li>
+                </ul>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 1-2</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Classe e oggetti</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 1 · La prima classe</div>
+                        <ul class="consegna"><li>Definite la classe <code>Libro</code> con <code>__init__(self, titolo: str, pagine: int) -&gt; None</code>, che salva i due valori in due attributi con <code>self.</code>.</li><li>Create <code>l1 = Libro("Il nome della rosa", 512)</code> e stampate i due attributi, uno per riga.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa
+512</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 2 · Due oggetti indipendenti</div>
+                        <ul class="consegna"><li>Create un secondo libro: <code>l2 = Libro("Se questo è un uomo", 208)</code>.</li><li>Correggete il numero di pagine del secondo: <code>l2.pagine = 210</code>.</li><li>Stampate titolo e pagine di tutti e due: <code>l1</code> non è cambiato.</li><li>Provate <code>print(l1)</code>: si vede solo l'indirizzo dell'oggetto (al passo 5 lo sistemiamo).</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa 512
+Se questo è un uomo 210</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 1</div>
+                <h2>La prima classe</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>class Libro:
+    """Un libro: titolo e numero di pagine."""
+
+    def __init__(self, titolo: str, pagine: int) -&gt; None:
+        self.titolo: str = titolo      # attributo: resta nell'oggetto
+        self.pagine: int = pagine
+
+l1: Libro = Libro("Il nome della rosa", 512)   # qui parte __init__
+print(l1.titolo)                 # oggetto.attributo
+print(l1.pagine)</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li><code>class Libro:</code> descrive com'è fatto un libro: da sola non crea niente.</li><li><code>Libro("Il nome della rosa", 512)</code> crea un oggetto: Python chiama <code>__init__</code> con <code>self</code> = il nuovo oggetto, <code>titolo</code> e <code>pagine</code> = gli argomenti.</li><li><code>self.titolo = titolo</code> copia il parametro in un attributo: il parametro sparisce alla fine di <code>__init__</code>, l'attributo resta nell'oggetto.</li><li>Fuori dalla classe si legge l'attributo con <code>l1.titolo</code>: nome dell'oggetto, punto, nome dell'attributo.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 2</div>
+                <h2>Due oggetti indipendenti</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>l2: Libro = Libro("Se questo è un uomo", 208)   # un altro oggetto
+l2.pagine = 210                  # cambia solo l'attributo di l2
+print(l1.titolo, l1.pagine)      # l1 è rimasto com'era
+print(l2.titolo, l2.pagine)
+# print(l1)      # &lt;__main__.Libro object at 0x...&gt;</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Stessa classe, due oggetti: ognuno ha i suoi attributi.</li><li><code>l2.pagine = 210</code> sostituisce il valore dell'attributo di <code>l2</code>; <code>l1.pagine</code> resta 512.</li><li>Un attributo si legge e si modifica come una variabile, ma va sempre scritto con l'oggetto davanti.</li><li><code>print(l1)</code> non sa ancora come mostrare un libro: stampa la classe e l'indirizzo in memoria.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 3-4</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Metodi</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 3 · Il primo metodo</div>
+                        <ul class="consegna"><li>Aggiungete alla classe <code>Libro</code> il metodo <code>lungo(self) -&gt; bool</code>, che restituisce <code>True</code> se il libro ha più di 300 pagine.</li><li>Stampate <code>l1.lungo()</code> e <code>l2.lungo()</code>.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>True
+False</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 4 · Un metodo con un parametro</div>
+                        <ul class="consegna"><li>Aggiungete <code>ore(self, pagine_all_ora: float) -&gt; float</code>, che restituisce le ore di lettura: pagine diviso pagine lette in un'ora.</li><li>Stampate le ore dei due libri leggendo 40 pagine all'ora, poi quelle del secondo leggendo 60 pagine all'ora, con un decimale.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa: 12.8 ore
+Se questo è un uomo: 5.2 ore
+Se questo è un uomo: 3.5 ore</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 3</div>
+                <h2>Il primo metodo</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>class Libro:
+    # ... __init__ come al passo 1 ...
+
+    def lungo(self) -&gt; bool:         # dentro la classe, indentato
+        """Vero se il libro ha più di 300 pagine."""
+        return self.pagine &gt; 300     # le pagine di QUESTO libro
+
+print(l1.lungo())                # self = l1: 512 &gt; 300
+print(l2.lungo())                # self = l2: 210 &gt; 300</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Un metodo è una funzione scritta dentro la classe: ha sempre <code>self</code> come primo parametro.</li><li>Nella chiamata <code>l1.lungo()</code> <code>self</code> non si scrive: Python lo riempie con l'oggetto prima del punto.</li><li>Dentro il metodo <code>self.pagine</code> è l'attributo di quell'oggetto: per <code>l1</code> vale 512, per <code>l2</code> 210.</li><li>Il metodo va scritto dentro la classe, sotto <code>__init__</code>: rieseguendo il file, <code>l1</code> e <code>l2</code> lo hanno già.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 4</div>
+                <h2>Un metodo con un parametro</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def ore(self, pagine_all_ora: float) -&gt; float:
+        """Ore di lettura, leggendo pagine_all_ora pagine all'ora."""
+        return self.pagine / pagine_all_ora   # attributo / parametro
+
+print(f"{l1.titolo}: {l1.ore(40):.1f} ore")   # 512 / 40
+print(f"{l2.titolo}: {l2.ore(40):.1f} ore")   # 210 / 40
+print(f"{l2.titolo}: {l2.ore(60):.1f} ore")   # 210 / 60</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Nella definizione i parametri sono due (<code>self</code>, <code>pagine_all_ora</code>), nella chiamata l'argomento è uno: <code>self</code> lo passa Python.</li><li>Il metodo usa insieme un dato dell'oggetto (<code>self.pagine</code>) e uno che arriva da fuori (<code>pagine_all_ora</code>).</li><li>Lo stesso metodo sullo stesso libro dà risultati diversi se cambia l'argomento.</li><li><code>l1.ore()</code> senza argomento dà <code>TypeError</code>: manca <code>pagine_all_ora</code>.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 5-6</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Stampa e stato</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 5 · Stampare un oggetto con __repr__</div>
+                        <ul class="consegna"><li>Aggiungete <code>__repr__(self) -&gt; str</code>, che restituisce titolo e pagine come nell'output.</li><li>Stampate <code>l1</code> e <code>l2</code> con <code>print</code>: ora si legge il contenuto.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa (512 pagine)
+Se questo è un uomo (210 pagine)</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 6 · Un metodo che cambia l'oggetto</div>
+                        <ul class="consegna"><li>Definite la classe <code>Salvadanaio</code> con <code>__init__(self, proprietario: str)</code>: salva il proprietario e mette l'attributo <code>saldo</code> a <code>0.0</code>, senza riceverlo come parametro.</li><li>Aggiungete <code>versa(self, importo: float) -&gt; None</code>, che aumenta il saldo, e un <code>__repr__</code> come nell'output.</li><li>Create il salvadanaio di Anna, stampatelo, versate 5 e poi 2.50 EUR e stampatelo di nuovo.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Salvadanaio di Anna: 0.00 EUR
+Salvadanaio di Anna: 7.50 EUR</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 5</div>
+                <h2>Stampare un oggetto con __repr__</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def __repr__(self) -&gt; str:
+        return f"{self.titolo} ({self.pagine} pagine)"   # restituisce
+
+print(l1)        # print chiama l1.__repr__() e stampa la stringa
+print(l2)</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li><code>__repr__</code> ha due trattini bassi prima e dopo: è un nome che Python conosce.</li><li>Non si chiama a mano: ci pensa <code>print</code> (e anche la stampa di una lista di oggetti).</li><li>Deve <em>restituire</em> una stringa con <code>return</code>, non stamparla.</li><li>Dopo <code>__repr__</code> anche <code>print(l1)</code> del passo 2 mostra il titolo al posto dell'indirizzo.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 6</div>
+                <h2>Un metodo che cambia l'oggetto</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>class Salvadanaio:
+    """Salvadanaio: il saldo parte da zero."""
+
+    def __init__(self, proprietario: str) -&gt; None:
+        self.proprietario: str = proprietario
+        self.saldo: float = 0.0          # non arriva da un parametro
+
+    def versa(self, importo: float) -&gt; None:
+        """Aggiunge importo al saldo."""
+        self.saldo += importo            # modifica l'oggetto
+
+    def __repr__(self) -&gt; str:
+        return f"Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR"
+
+s: Salvadanaio = Salvadanaio("Anna")
+print(s)
+s.versa(5.0)                     # saldo 5.0
+s.versa(2.5)                     # saldo 7.5
+print(s)</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Un attributo può partire da un valore fisso: ogni salvadanaio nuovo ha saldo 0.</li><li><code>versa</code> non restituisce niente (<code>-&gt; None</code>): il suo effetto è cambiare <code>self.saldo</code>.</li><li>Il saldo resta nell'oggetto tra una chiamata e l'altra: per questo il secondo versamento si somma al primo.</li><li><code>s.versa(5.0)</code> da solo non stampa: per vedere il saldo serve <code>print(s)</code>.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 7-8</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Esito e liste</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 7 · Un metodo che dice se ci è riuscito</div>
+                        <ul class="consegna"><li>Aggiungete <code>preleva(self, importo: float) -&gt; bool</code>: se l'importo è più del saldo restituisce <code>False</code> e non cambia niente; altrimenti toglie l'importo e restituisce <code>True</code>.</li><li>Stampate il risultato di un prelievo di 3 EUR e di uno di 10 EUR, poi il salvadanaio.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>True
+False
+Salvadanaio di Anna: 4.50 EUR</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 8 · Una lista di oggetti</div>
+                        <ul class="consegna"><li>Create la lista <code>libri</code> con tre libri: Il nome della rosa (512), Se questo è un uomo (210), Il barone rampante (288).</li><li>Con un ciclo stampate ogni libro e sommate le pagine; alla fine stampate il totale.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa (512 pagine)
+Se questo è un uomo (210 pagine)
+Il barone rampante (288 pagine)
+Pagine in tutto: 1010</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 7</div>
+                <h2>Un metodo che dice se ci è riuscito</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def preleva(self, importo: float) -&gt; bool:
+        """Toglie importo se il saldo basta; dice se ci è riuscito."""
+        if importo &gt; self.saldo:
+            return False             # esce subito: saldo invariato
+        self.saldo -= importo
+        return True
+
+print(s.preleva(3.0))            # 3 &lt;= 7.5: riesce, saldo 4.5
+print(s.preleva(10.0))           # 10 &gt; 4.5: non riesce
+print(s)</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Il metodo fa due cose: modifica l'oggetto e restituisce l'esito.</li><li>Il primo <code>return</code> chiude il metodo: se il saldo non basta la sottrazione non viene mai eseguita.</li><li>Chi chiama può usare l'esito in un <code>if</code>: <code>if s.preleva(10.0): ... else: ...</code>.</li><li>Così il salvadanaio non va mai sotto zero, anche se qualcuno prova a prelevare troppo.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 8</div>
+                <h2>Una lista di oggetti</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>libri: list[Libro] = [Libro("Il nome della rosa", 512),
+                      Libro("Se questo è un uomo", 210),
+                      Libro("Il barone rampante", 288)]
+totale: int = 0
+for libro in libri:              # libro è un oggetto Libro
+    print(libro)                 # usa __repr__
+    totale += libro.pagine       # attributo dell'oggetto corrente
+print(f"Pagine in tutto: {totale}")</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Una lista può contenere oggetti come contiene numeri: il tipo è <code>list[Libro]</code>.</li><li>A ogni giro la variabile <code>libro</code> è uno degli oggetti: si usano i suoi attributi e i suoi metodi.</li><li>È lo schema dell'accumulatore già visto con le liste di numeri, con <code>libro.pagine</code> al posto del numero.</li><li>Gli oggetti si possono creare direttamente dentro le parentesi quadre, senza dare un nome a ognuno.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 9-10</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Cercare e contenere</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 9 · Cercare in una lista di oggetti</div>
+                        <ul class="consegna"><li>Trovate il libro con più pagine con un ciclo (partite dal primo e tenete il più lungo visto finora) e stampatelo.</li><li>Contate i libri <em>non</em> lunghi usando il metodo <code>lungo()</code>.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il più lungo: Il nome della rosa (512 pagine)
+Libri corti: 2</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 10 · Un oggetto che contiene oggetti</div>
+                        <ul class="consegna"><li>Definite la classe <code>Scaffale</code> con un nome e una lista <code>libri</code>, vuota all'inizio.</li><li>Aggiungete <code>aggiungi(self, libro: Libro) -&gt; None</code> e <code>pagine_totali(self) -&gt; int</code>.</li><li>Create lo scaffale <code>Romanzi</code>, aggiungete con un ciclo i tre libri del passo 8 e stampate quanti sono e le pagine totali.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>3
+1010</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 9</div>
+                <h2>Cercare in una lista di oggetti</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>piu_lungo: Libro = libri[0]              # il primo, per cominciare
+for libro in libri:
+    if libro.pagine &gt; piu_lungo.pagine:  # confronto gli attributi
+        piu_lungo = libro                # tengo l'oggetto intero
+print(f"Il più lungo: {piu_lungo}")
+
+corti: int = 0
+for libro in libri:
+    if not libro.lungo():                # metodo nella condizione
+        corti += 1
+print(f"Libri corti: {corti}")</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Si confrontano gli attributi (<code>libro.pagine</code>), ma si salva tutto l'oggetto: così poi si stampano titolo e pagine insieme.</li><li><code>max(libri)</code> non funziona: Python non sa come confrontare due libri. Il ciclo sì.</li><li>Un metodo che restituisce <code>bool</code> si usa direttamente nell'<code>if</code>, anche con <code>not</code>.</li><li>Nessun libro è stato copiato: <code>piu_lungo</code> e <code>libri[0]</code> sono lo stesso oggetto.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 10</div>
+                <h2>Un oggetto che contiene oggetti</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>class Scaffale:
+    """Uno scaffale contiene una lista di libri."""
+
+    def __init__(self, nome: str) -&gt; None:
+        self.nome: str = nome
+        self.libri: list[Libro] = []     # vuota all'inizio
+
+    def aggiungi(self, libro: Libro) -&gt; None:
+        self.libri.append(libro)         # append sulla lista dell'oggetto
+
+    def pagine_totali(self) -&gt; int:
+        totale: int = 0
+        for libro in self.libri:         # i libri di QUESTO scaffale
+            totale += libro.pagine
+        return totale
+
+sc: Scaffale = Scaffale("Romanzi")
+for libro in libri:
+    sc.aggiungi(libro)
+print(len(sc.libri))
+print(sc.pagine_totali())</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Un attributo può essere una lista di altri oggetti: lo scaffale <em>ha</em> dei libri (composizione).</li><li>La lista si crea vuota in <code>__init__</code>: ogni scaffale ha la sua.</li><li>I metodi lavorano su <code>self.libri</code>: il ciclo del passo 8 ora sta dentro un metodo.</li><li>È lo stesso schema del libretto con gli esami dell'esercizio 3.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 11-12</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Ricerca e riepilogo</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 11 · Cercare: un oggetto oppure None</div>
+                        <ul class="consegna"><li>Aggiungete a <code>Scaffale</code> il metodo <code>cerca(self, titolo: str) -&gt; Libro | None</code>, che restituisce il libro con quel titolo, oppure <code>None</code> se non c'è.</li><li>Stampate il risultato della ricerca di <code>"Il barone rampante"</code> e di <code>"Pinocchio"</code>.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il barone rampante (288 pagine)
+None</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 12 · Mettere tutto insieme</div>
+                        <ul class="consegna"><li>Aggiungete a <code>Scaffale</code> il metodo <code>lunghi(self) -&gt; list[Libro]</code>, che restituisce una lista nuova con i libri lunghi (usate <code>lungo()</code>), e un <code>__repr__</code> con nome e numero di libri.</li><li>Aggiungete I promessi sposi (720 pagine), stampate lo scaffale e i libri lunghi.</li><li>Cercate I promessi sposi e stampate le ore di lettura a 40 pagine all'ora.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Scaffale Romanzi: 4 libri
+[Il nome della rosa (512 pagine), I promessi sposi (720 pagine)]
+I promessi sposi: 18.0 ore</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 11</div>
+                <h2>Cercare: un oggetto oppure None</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def cerca(self, titolo: str) -&gt; Libro | None:
+        """Restituisce il libro con quel titolo, oppure None."""
+        for libro in self.libri:
+            if libro.titolo == titolo:
+                return libro             # trovato: esce subito
+        return None                      # finito il ciclo: non c'è
+
+print(sc.cerca("Il barone rampante"))
+print(sc.cerca("Pinocchio"))</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li><code>Libro | None</code> nel type hint dice che il metodo restituisce un libro <em>oppure</em> <code>None</code>.</li><li>Il <code>return</code> dentro il ciclo esce appena trova il libro: gli altri non vengono guardati.</li><li><code>return None</code> sta <em>dopo</em> il ciclo, non in un <code>else</code> dentro: si arriva lì solo se nessun titolo coincide.</li><li>Su <code>None</code> non si possono chiamare metodi: <code>sc.cerca("Pinocchio").ore(40)</code> dà <code>AttributeError</code>.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 12</div>
+                <h2>Mettere tutto insieme</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def lunghi(self) -&gt; list[Libro]:
+        """Restituisce i libri con più di 300 pagine."""
+        risultato: list[Libro] = []
+        for libro in self.libri:
+            if libro.lungo():            # metodo di Libro
+                risultato.append(libro)
+        return risultato
+
+    def __repr__(self) -&gt; str:
+        return f"Scaffale {self.nome}: {len(self.libri)} libri"
+
+sc.aggiungi(Libro("I promessi sposi", 720))
+print(sc)                        # __repr__ di Scaffale
+print(sc.lunghi())               # lista: __repr__ di ogni Libro
+promessi: Libro | None = sc.cerca("I promessi sposi")
+print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Un metodo di <code>Scaffale</code> chiama un metodo di <code>Libro</code>: ogni classe fa la sua parte.</li><li>Stampando una lista di libri Python usa il <code>__repr__</code> di ogni elemento.</li><li><code>cerca</code> restituisce un oggetto <code>Libro</code>: sul risultato si usano i suoi attributi e i suoi metodi.</li><li>Ora avete tutti gli strumenti degli esercizi: classe, attributi, metodi, <code>__repr__</code>, lista di oggetti dentro un altro oggetto.</li></ul></div>
+                </div>
             </section>
 
             <section>
@@ -442,10 +855,10 @@ CFU: 27, media ponderata: 27.89</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Definite una classe <code>Tessera</code> con titolare e saldo. Se il saldo iniziale è negativo, <code>__init__</code> solleva <code>ValueError("Il saldo iniziale è negativo")</code>.</li>
-                            <li>Aggiungete <code>ricarica(self, importo: float)</code>, che solleva <code>ValueError</code> se l'importo non è positivo, e <code>paga(self, prezzo: float)</code>, che solleva <code>ValueError</code> se il saldo non basta. Nel messaggio scrivete il saldo con due decimali.</li>
+                            <li>Definite una classe <code>Tessera</code> con titolare e saldo.</li>
+                            <li>Aggiungete <code>ricarica(self, importo: float) -&gt; bool</code> e <code>paga(self, prezzo: float) -&gt; bool</code>. Se l'importo non è positivo, o se il saldo non basta per pagare, il saldo resta com'è e il metodo restituisce <code>False</code>; altrimenti aggiorna il saldo e restituisce <code>True</code>.</li>
                             <li>Aggiungete <code>__repr__</code> che restituisce titolare e saldo, come nell'esempio.</li>
-                            <li>Create la tessera di Anna Rossi con 10 EUR e provate a pagare tre pasti da 4.50 EUR, ognuno in un <code>try</code>. Poi ricaricate 20 EUR e stampate la tessera.</li>
+                            <li>Create la tessera di Anna Rossi con 10 EUR e, con un ciclo, provate a pagare tre pasti da 4.50 EUR: se <code>paga</code> restituisce <code>True</code> stampate il pagamento, altrimenti il saldo con due decimali. Poi ricaricate 20 EUR e stampate la tessera.</li>
                         </ol>
                     </div>
                     <div class="col">
@@ -456,7 +869,7 @@ Pagato 4.50 EUR, restano 1.00
 Saldo insufficiente: 1.00
 Tessera di Anna Rossi: 21.00 EUR</code></pre>
                         <div class="etichetta">Provate anche</div>
-                        <ul class="prove"><li>saldo iniziale <code>15.0</code> → tre pagamenti riusciti e alla fine <code>Tessera di Anna Rossi: 21.50 EUR</code></li><li><code>Tessera("Marco Bianchi", -5.0)</code> → <code>ValueError: Il saldo iniziale è negativo</code></li><li><code>tessera.ricarica(0)</code> → <code>ValueError: La ricarica deve essere positiva</code></li></ul>
+                        <ul class="prove"><li>saldo iniziale <code>15.0</code> → tre pagamenti riusciti e alla fine <code>Tessera di Anna Rossi: 21.50 EUR</code></li><li><code>print(tessera.paga(21.0))</code> alla fine → <code>True</code> e la tessera resta a <code>0.00 EUR</code></li><li><code>print(tessera.ricarica(0))</code> → <code>False</code>, e il saldo non cambia</li></ul>
                     </div>
                 </div>
             </section>
@@ -471,8 +884,8 @@ Tessera di Anna Rossi: 21.00 EUR</code></pre>
                         <ol class="consegna">
                             <li>Riprendete la classe <code>Esame</code> dell'esercizio 1 e aggiungete <code>__repr__</code> come nell'esempio.</li>
                             <li>Definite una classe <code>Libretto</code> con il nome dello studente e una lista <code>esami</code>, vuota all'inizio: il libretto contiene degli esami (composizione).</li>
-                            <li>Aggiungete <code>cerca(self, nome: str) -&gt; Esame | None</code>, che restituisce l'esame con quel nome oppure <code>None</code>, e <code>aggiungi(self, esame: Esame)</code>, che usa <code>cerca</code> e solleva <code>ValueError</code> se l'esame è già presente.</li>
-                            <li>Aggiungete <code>media(self) -&gt; float</code> con la media ponderata. Inserite i tre esami dell'esercizio 1, provate a inserire di nuovo Informatica (con 28) in un <code>try</code>, cercate Statistica 1 e stampate numero di esami e media.</li>
+                            <li>Aggiungete <code>cerca(self, nome: str) -&gt; Esame | None</code>, che restituisce l'esame con quel nome oppure <code>None</code>, e <code>aggiungi(self, esame: Esame) -&gt; bool</code>, che usa <code>cerca</code>: se l'esame è già presente non lo aggiunge e restituisce <code>False</code>, altrimenti lo aggiunge e restituisce <code>True</code>.</li>
+                            <li>Aggiungete <code>media(self) -&gt; float</code> con la media ponderata. Inserite i tre esami dell'esercizio 1, provate a inserire di nuovo Informatica (con 28) e, se <code>aggiungi</code> restituisce <code>False</code>, stampate il messaggio; cercate Statistica 1 e stampate numero di esami e media.</li>
                         </ol>
                     </div>
                     <div class="col">
@@ -497,7 +910,7 @@ Esami: 3, media ponderata 27.89</code></pre>
                     </div>
                     <div class="col-60">
                         <div class="etichetta">Tutte le challenge chiedono</div>
-                        <ul class="consegna" style="font-size:0.56em"><li>Definite una classe per l'elemento del tema. <code>__init__</code> riceve i dati e li controlla: se non sono validi solleva <code>ValueError</code> con un messaggio che contiene il nome dell'elemento; altrimenti li salva in attributi con type hints.</li><li>La classe ha due metodi che calcolano qualcosa dai dati, un <code>__repr__</code> per la stampa e una piccola funzione che restituisce il valore da usare come <code>key</code> di <code>sorted</code>.</li><li>Definite una classe contenitore che ha come attributo una lista di oggetti della prima classe (composizione), con i metodi <code>aggiungi</code>, <code>cerca</code> (restituisce l'oggetto oppure <code>None</code>) e un metodo che calcola una statistica su tutti gli oggetti.</li><li>Create gli oggetti con i dati della consegna in un ciclo e aggiungeteli al contenitore. Uno dei dati è sbagliato: catturate il <code>ValueError</code> con <code>try/except</code> e stampatene il messaggio.</li><li>Stampate gli oggetti in ordine con <code>sorted(..., key=...)</code>, il risultato di due ricerche (una riuscita e una no) e la statistica.</li></ul>
+                        <ul class="consegna" style="font-size:0.56em"><li>Definite una classe per l'elemento del tema. <code>__init__</code> salva i dati in attributi con type hints; il metodo <code>valido()</code> restituisce <code>False</code> se i dati non hanno senso, <code>True</code> altrimenti.</li><li>La classe ha due metodi che calcolano qualcosa dai dati, un <code>__repr__</code> per la stampa e una piccola funzione che restituisce il valore da usare come <code>key</code> di <code>sorted</code>.</li><li>Definite una classe contenitore che ha come attributo una lista di oggetti della prima classe (composizione), con i metodi <code>aggiungi</code> (inserisce l'oggetto solo se è valido e restituisce <code>True</code> o <code>False</code>), <code>cerca</code> (restituisce l'oggetto oppure <code>None</code>) e un metodo che calcola una statistica su tutti gli oggetti.</li><li>Create gli oggetti con i dati della consegna in un ciclo e aggiungeteli al contenitore. Uno dei dati è sbagliato: quando <code>aggiungi</code> restituisce <code>False</code>, stampate un messaggio con il nome dell'elemento.</li><li>Stampate gli oggetti in ordine con <code>sorted(..., key=...)</code>, il risultato di due ricerche (una riuscita e una no) e la statistica.</li></ul>
                     </div>
                 </div>
             </section>
@@ -510,10 +923,10 @@ Esami: 3, media ponderata 27.89</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Classe <code>Titolo</code> con sigla, numero di azioni e lista dei prezzi di chiusura. Se le azioni non sono positive o un prezzo non è positivo (o ci sono meno di due prezzi), <code>ValueError("MIB: azioni o prezzi non validi")</code>.</li>
+                            <li>Classe <code>Titolo</code> con sigla, numero di azioni e lista dei prezzi di chiusura. <code>valido()</code> restituisce <code>False</code> se le azioni non sono positive, se un prezzo non è positivo o se ci sono meno di due prezzi.</li>
                             <li>Metodi <code>rendimento()</code>, dal primo all'ultimo prezzo, e <code>valore()</code>, azioni per ultimo prezzo. La funzione <code>per_rendimento(titolo)</code> restituisce il rendimento.</li>
-                            <li>Classe <code>Portafoglio</code> con il titolare e una lista di titoli; metodi <code>aggiungi</code>, <code>cerca(sigla)</code> e <code>valore_totale()</code>.</li>
-                            <li>Create il portafoglio di Giulia con i titoli della tabella e stampate i titoli dal rendimento più alto (<code>sorted</code> con <code>key</code> e <code>reverse=True</code>), le ricerche di <code>BANK</code> e <code>MIB</code> e il valore totale.</li>
+                            <li>Classe <code>Portafoglio</code> con il titolare e una lista di titoli; metodi <code>aggiungi</code> (solo i titoli validi; restituisce <code>True</code> o <code>False</code>), <code>cerca(sigla)</code> e <code>valore_totale()</code>.</li>
+                            <li>Create il portafoglio di Giulia con i titoli della tabella (per quello scartato stampate <code>MIB: azioni o prezzi non validi</code>) e stampate i titoli dal rendimento più alto (<code>sorted</code> con <code>key</code> e <code>reverse=True</code>), le ricerche di <code>BANK</code> e <code>MIB</code> e il valore totale.</li>
                         </ol>
                         <table class="mini"><thead><tr><th>Titolo, azioni</th><th>Prezzi 01/12 – 04/12</th></tr></thead><tbody><tr><td>ENRG, 20</td><td>24.10, 24.60, 25.30, 25.10</td></tr><tr><td>BANK, 50</td><td>12.40, 12.20, 12.70, 12.90</td></tr><tr><td>TECH, 10</td><td>48.00, 49.20, 50.40, 51.20</td></tr><tr><td>MIB, 0</td><td>33.50, 33.90, 34.20, 34.10</td></tr></tbody></table>
                     </div>
@@ -540,10 +953,10 @@ Valore totale: 1659.00</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Classe <code>Pilota</code> con nome, scuderia e lista dei tempi sul giro. Se la lista è vuota o un tempo non è positivo, <code>ValueError("Neri: tempi non validi")</code>.</li>
+                            <li>Classe <code>Pilota</code> con nome, scuderia e lista dei tempi sul giro. <code>valido()</code> restituisce <code>False</code> se la lista è vuota o un tempo non è positivo.</li>
                             <li>Metodi <code>media()</code> e <code>migliore()</code> (il tempo minimo). La funzione <code>per_media(pilota)</code> restituisce la media: viene prima il pilota più veloce.</li>
-                            <li>Classe <code>Gara</code> con il circuito e una lista di piloti; metodi <code>aggiungi</code>, <code>cerca(nome)</code> e <code>giro_veloce()</code>, il miglior tempo tra tutti i piloti.</li>
-                            <li>Create la gara di Monza con i piloti della tabella e stampate i piloti in ordine, le ricerche di <code>Lanza</code> e <code>Neri</code> e il giro più veloce.</li>
+                            <li>Classe <code>Gara</code> con il circuito e una lista di piloti; metodi <code>aggiungi</code> (solo i piloti validi; restituisce <code>True</code> o <code>False</code>), <code>cerca(nome)</code> e <code>giro_veloce()</code>, il miglior tempo tra tutti i piloti.</li>
+                            <li>Create la gara di Monza con i piloti della tabella (per quello scartato stampate <code>Neri: tempi non validi</code>) e stampate i piloti in ordine, le ricerche di <code>Lanza</code> e <code>Neri</code> e il giro più veloce.</li>
                         </ol>
                         <table class="mini"><thead><tr><th>Pilota, scuderia</th><th>Tempi dei giri 1-3</th></tr></thead><tbody><tr><td>Ferri, Scuderia Rossa</td><td>92.4, 92.1, 92.6</td></tr><tr><td>Lanza, Scuderia Rossa</td><td>92.9, 92.7, 92.5</td></tr><tr><td>Moro, Scuderia Blu</td><td>93.1, 92.8, 92.3</td></tr><tr><td>Neri, Scuderia Blu</td><td>93.6, 93.0, 0.0</td></tr></tbody></table>
                     </div>
@@ -570,10 +983,10 @@ Giro più veloce: 92.10</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Classe <code>Prodotto</code> con nome, prezzo e lista dei pezzi venduti ogni settimana. Se il prezzo non è positivo o una vendita è negativa (o la lista è vuota), <code>ValueError("lampada: prezzo o vendite non validi")</code>.</li>
+                            <li>Classe <code>Prodotto</code> con nome, prezzo e lista dei pezzi venduti ogni settimana. <code>valido()</code> restituisce <code>False</code> se il prezzo non è positivo, se una vendita è negativa o se la lista è vuota.</li>
                             <li>Metodi <code>pezzi()</code>, il totale venduto, e <code>fatturato()</code>, prezzo per pezzi. La funzione <code>per_fatturato(prodotto)</code> restituisce il fatturato.</li>
-                            <li>Classe <code>Negozio</code> con il nome e una lista di prodotti; metodi <code>aggiungi</code>, <code>cerca(nome)</code> e <code>fatturato_totale()</code>.</li>
-                            <li>Create il negozio con i prodotti della tabella e stampate i prodotti dal fatturato più alto (<code>sorted</code> con <code>key</code> e <code>reverse=True</code>), le ricerche di <code>cuffie</code> e <code>lampada</code> e il fatturato totale.</li>
+                            <li>Classe <code>Negozio</code> con il nome e una lista di prodotti; metodi <code>aggiungi</code> (solo i prodotti validi; restituisce <code>True</code> o <code>False</code>), <code>cerca(nome)</code> e <code>fatturato_totale()</code>.</li>
+                            <li>Create il negozio con i prodotti della tabella (per quello scartato stampate <code>lampada: prezzo o vendite non validi</code>) e stampate i prodotti dal fatturato più alto (<code>sorted</code> con <code>key</code> e <code>reverse=True</code>), le ricerche di <code>cuffie</code> e <code>lampada</code> e il fatturato totale.</li>
                         </ol>
                         <table class="mini"><thead><tr><th>Prodotto, prezzo</th><th>Vendite settimana 1-3</th></tr></thead><tbody><tr><td>zaino, 39.90</td><td>3, 5, 4</td></tr><tr><td>borraccia, 14.50</td><td>10, 8, 12</td></tr><tr><td>quaderno, 3.20</td><td>30, 25, 30</td></tr><tr><td>cuffie, 59.00</td><td>2, 4, 2</td></tr><tr><td>lampada, 24.90</td><td>2, −1, 3</td></tr></tbody></table>
                     </div>
@@ -601,10 +1014,10 @@ Fatturato totale: 1657.80</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Classe <code>Paziente</code> con codice, gruppo e lista delle pressioni sistoliche misurate a ogni visita. Se ci sono meno di due misure o una misura è fuori da 60–250 mmHg, <code>ValueError("P05: misure non valide")</code>.</li>
+                            <li>Classe <code>Paziente</code> con codice, gruppo e lista delle pressioni sistoliche misurate a ogni visita. <code>valido()</code> restituisce <code>False</code> se ci sono meno di due misure o una misura è fuori da 60–250 mmHg.</li>
                             <li>Metodi <code>variazione()</code>, ultima misura meno prima, e <code>migliorato()</code>, vero se la pressione è scesa di almeno 10 mmHg. La funzione <code>per_variazione(paziente)</code> restituisce la variazione: viene prima chi è sceso di più.</li>
-                            <li>Classe <code>Studio</code> con il nome e una lista di pazienti; metodi <code>aggiungi</code>, <code>cerca(codice)</code> e <code>quota_migliorati()</code>.</li>
-                            <li>Create lo studio con i pazienti della tabella e stampate i pazienti in ordine, le ricerche di <code>P02</code> e <code>P05</code> e la quota di migliorati.</li>
+                            <li>Classe <code>Studio</code> con il nome e una lista di pazienti; metodi <code>aggiungi</code> (solo i pazienti validi; restituisce <code>True</code> o <code>False</code>), <code>cerca(codice)</code> e <code>quota_migliorati()</code>.</li>
+                            <li>Create lo studio con i pazienti della tabella (per quello scartato stampate <code>P05: misure non valide</code>) e stampate i pazienti in ordine, le ricerche di <code>P02</code> e <code>P05</code> e la quota di migliorati.</li>
                         </ol>
                         <table class="mini"><thead><tr><th>Paziente, gruppo</th><th>Misure (mmHg)</th></tr></thead><tbody><tr><td>P01, trattamento</td><td>152, 146, 138</td></tr><tr><td>P02, controllo</td><td>148, 147, 145</td></tr><tr><td>P03, trattamento</td><td>160, 151, 149</td></tr><tr><td>P04, controllo</td><td>155, 150, 144</td></tr><tr><td>P05, trattamento</td><td>145, 0, 139</td></tr></tbody></table>
                     </div>
@@ -632,10 +1045,10 @@ Migliorati: 75.0%</code></pre>
                     <div class="col">
                         <div class="etichetta">Consegna</div>
                         <ol class="consegna">
-                            <li>Classe <code>Dado</code> con il colore e la lista dei risultati dei lanci, registrati a mano. Se la lista è vuota o un risultato è fuori da 1–6, <code>ValueError("bianco: lanci non validi")</code>.</li>
+                            <li>Classe <code>Dado</code> con il colore e la lista dei risultati dei lanci, registrati a mano. <code>valido()</code> restituisce <code>False</code> se la lista è vuota o un risultato è fuori da 1–6.</li>
                             <li>Metodi <code>media()</code> e <code>quota(faccia)</code>, la frequenza relativa di una faccia. La funzione <code>per_media_dado(dado)</code> restituisce la media.</li>
-                            <li>Classe <code>Tavolo</code> con il nome e una lista di dadi; metodi <code>aggiungi</code>, <code>cerca(colore)</code> e <code>media_generale()</code>, la media di tutti i lanci di tutti i dadi.</li>
-                            <li>Create il tavolo con i dadi della tabella e stampate i dadi dalla media più alta (<code>reverse=True</code>), con la quota di 6, le ricerche di <code>blu</code> e <code>bianco</code> e la media generale.</li>
+                            <li>Classe <code>Tavolo</code> con il nome e una lista di dadi; metodi <code>aggiungi</code> (solo i dadi validi; restituisce <code>True</code> o <code>False</code>), <code>cerca(colore)</code> e <code>media_generale()</code>, la media di tutti i lanci di tutti i dadi.</li>
+                            <li>Create il tavolo con i dadi della tabella (per quello scartato stampate <code>bianco: lanci non validi</code>) e stampate i dadi dalla media più alta (<code>reverse=True</code>), con la quota di 6, le ricerche di <code>blu</code> e <code>bianco</code> e la media generale.</li>
                         </ol>
                         <table class="mini"><thead><tr><th>Dado</th><th>Lanci</th></tr></thead><tbody><tr><td>rosso</td><td>4, 6, 1, 6, 3, 6</td></tr><tr><td>blu</td><td>2, 5, 3, 1, 4, 6</td></tr><tr><td>verde</td><td>6, 2, 5, 3, 3, 1</td></tr><tr><td>bianco</td><td>1, 4, 7, 2, 5, 3</td></tr></tbody></table>
                     </div>
