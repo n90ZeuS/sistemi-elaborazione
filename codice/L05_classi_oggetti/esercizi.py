@@ -10,13 +10,14 @@
 # RISCALDAMENTO: dodici passi su classi e oggetti — riscaldamento.py
 # ============================================================================
 print("--- Riscaldamento ---")
-# Passi 1, 3, 4, 5 — la classe Libro (i metodi si aggiungono passo per passo)
+# Passi 1, 3, 4, 5, 6, 7 — la classe Libro (i metodi si aggiungono passo per passo)
 class Libro:
-    """Un libro: titolo e numero di pagine."""
+    """Un libro: titolo, numero di pagine e pagine già lette."""
 
-    def __init__(self, titolo: str, pagine: int) -> None:   # passo 1
+    def __init__(self, titolo: str, pagine: int) -> None:   # passi 1 e 6
         self.titolo: str = titolo
         self.pagine: int = pagine
+        self.lette: int = 0              # passo 6: non arriva da un parametro
 
     def lungo(self) -> bool:                                 # passo 3
         """Vero se il libro ha più di 300 pagine."""
@@ -29,65 +30,52 @@ class Libro:
     def __repr__(self) -> str:                               # passo 5
         return f"{self.titolo} ({self.pagine} pagine)"
 
-# Passo 1 — La prima classe
+    def mancanti(self) -> int:                               # passo 6
+        """Pagine ancora da leggere."""
+        return self.pagine - self.lette
+
+    def leggi(self, quante: int) -> bool:                    # passi 6 e 7
+        """Sposta il segnalibro; False se si andrebbe oltre la fine."""
+        if self.lette + quante > self.pagine:                # passo 7
+            return False                 # segnalibro invariato
+        self.lette += quante
+        return True
+
+# Passo 1 — Definire una classe
 l1: Libro = Libro("Il nome della rosa", 512)
 print(l1.titolo)
 print(l1.pagine)
 
-# Passo 2 — Due oggetti indipendenti
+# Passo 2 — Due oggetti
 l2: Libro = Libro("Se questo è un uomo", 208)
 l2.pagine = 210
 print(l1.titolo, l1.pagine)
 print(l2.titolo, l2.pagine)
 
-# Passo 3 — Il primo metodo
+# Passo 3 — Un metodo senza argomenti
 print(l1.lungo())
 print(l2.lungo())
 
-# Passo 4 — Un metodo con un parametro
+# Passo 4 — Un metodo con un argomento
 print(f"{l1.titolo}: {l1.ore(40):.1f} ore")
 print(f"{l2.titolo}: {l2.ore(40):.1f} ore")
 print(f"{l2.titolo}: {l2.ore(60):.1f} ore")
 
-# Passo 5 — __repr__
+# Passo 5 — Stampare con __repr__
 print(l1)
 print(l2)
 
-# Passi 6-7 — Il salvadanaio
-class Salvadanaio:
-    """Salvadanaio: il saldo parte da zero."""
+# Passo 6 — Il segnalibro
+l2.leggi(50)
+l2.leggi(70)
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")
 
-    def __init__(self, proprietario: str) -> None:           # passo 6
-        self.proprietario: str = proprietario
-        self.saldo: float = 0.0          # non arriva da un parametro
+# Passo 7 — Controllare una lettura
+print(l2.leggi(80))
+print(l2.leggi(20))
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")
 
-    def versa(self, importo: float) -> None:                 # passo 6
-        """Aggiunge importo al saldo."""
-        self.saldo += importo
-
-    def __repr__(self) -> str:                               # passo 6
-        return f"Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR"
-
-    def preleva(self, importo: float) -> bool:               # passo 7
-        """Toglie importo se il saldo basta; dice se ci è riuscito."""
-        if importo > self.saldo:
-            return False                 # saldo invariato
-        self.saldo -= importo
-        return True
-
-# Passo 6 — Un metodo che cambia l'oggetto
-s: Salvadanaio = Salvadanaio("Anna")
-print(s)
-s.versa(5.0)
-s.versa(2.5)
-print(s)
-
-# Passo 7 — Un metodo che dice se ci è riuscito
-print(s.preleva(3.0))
-print(s.preleva(10.0))
-print(s)
-
-# Passo 8 — Una lista di oggetti
+# Passo 8 — Una lista di libri
 libri: list[Libro] = [Libro("Il nome della rosa", 512),
                       Libro("Se questo è un uomo", 210),
                       Libro("Il barone rampante", 288)]
@@ -97,7 +85,7 @@ for libro in libri:
     totale += libro.pagine
 print(f"Pagine in tutto: {totale}")
 
-# Passo 9 — Cercare in una lista di oggetti
+# Passo 9 — Il libro con più pagine
 piu_lungo: Libro = libri[0]
 for libro in libri:
     if libro.pagine > piu_lungo.pagine:
@@ -117,10 +105,6 @@ class Scaffale:
         self.nome: str = nome
         self.libri: list[Libro] = []     # vuota all'inizio
 
-    def aggiungi(self, libro: Libro) -> None:                # passo 10
-        """Mette un libro sullo scaffale."""
-        self.libri.append(libro)
-
     def pagine_totali(self) -> int:                          # passo 10
         """Somma le pagine di tutti i libri."""
         totale: int = 0
@@ -135,34 +119,31 @@ class Scaffale:
                 return libro
         return None
 
-    def lunghi(self) -> list[Libro]:                         # passo 12
-        """Restituisce i libri con più di 300 pagine."""
-        risultato: list[Libro] = []
-        for libro in self.libri:
-            if libro.lungo():
-                risultato.append(libro)
-        return risultato
+    def aggiungi(self, libro: Libro) -> bool:                # passi 10 e 12
+        """Mette il libro sullo scaffale; False se c'è già."""
+        if self.cerca(libro.titolo) is not None:             # passo 12
+            return False
+        self.libri.append(libro)
+        return True
 
     def __repr__(self) -> str:                               # passo 12
         return f"Scaffale {self.nome}: {len(self.libri)} libri"
 
-# Passo 10 — Un oggetto che contiene oggetti
+# Passo 10 — Libri in uno scaffale
 sc: Scaffale = Scaffale("Romanzi")
 for libro in libri:
     sc.aggiungi(libro)
 print(len(sc.libri))
 print(sc.pagine_totali())
 
-# Passo 11 — Cercare: un oggetto oppure None
+# Passo 11 — Cercare per titolo
 print(sc.cerca("Il barone rampante"))
 print(sc.cerca("Pinocchio"))
 
-# Passo 12 — Mettere tutto insieme
-sc.aggiungi(Libro("I promessi sposi", 720))
+# Passo 12 — Niente doppioni
+print(sc.aggiungi(Libro("I promessi sposi", 720)))
+print(sc.aggiungi(Libro("Il barone rampante", 288)))
 print(sc)
-print(sc.lunghi())
-promessi: Libro | None = sc.cerca("I promessi sposi")
-print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")
 print()
 
 

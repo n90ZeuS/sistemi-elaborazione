@@ -219,13 +219,14 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 <span class="cm" id="sol-riscaldamento"># RISCALDAMENTO: dodici passi su classi e oggetti — riscaldamento.py</span>
 <span class="cm"># ============================================================================</span>
 <span class="nb">print</span>(<span class="st">&quot;--- Riscaldamento ---&quot;</span>)
-<span class="cm"># Passi 1, 3, 4, 5 — la classe Libro (i metodi si aggiungono passo per passo)</span>
+<span class="cm"># Passi 1, 3, 4, 5, 6, 7 — la classe Libro (i metodi si aggiungono passo per passo)</span>
 <span class="kw">class</span> <span class="fn">Libro</span>:
-    <span class="st">&quot;&quot;&quot;Un libro: titolo e numero di pagine.&quot;&quot;&quot;</span>
+    <span class="st">&quot;&quot;&quot;Un libro: titolo, numero di pagine e pagine già lette.&quot;&quot;&quot;</span>
 
-    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, titolo: <span class="nb">str</span>, pagine: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:   <span class="cm"># passo 1</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, titolo: <span class="nb">str</span>, pagine: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:   <span class="cm"># passi 1 e 6</span>
         self.titolo: <span class="nb">str</span> <span class="op">=</span> titolo
         self.pagine: <span class="nb">int</span> <span class="op">=</span> pagine
+        self.lette: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>              <span class="cm"># passo 6: non arriva da un parametro</span>
 
     <span class="kw">def</span> <span class="fn">lungo</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:                                 <span class="cm"># passo 3</span>
         <span class="st">&quot;&quot;&quot;Vero se il libro ha più di 300 pagine.&quot;&quot;&quot;</span>
@@ -238,65 +239,52 @@ nav.bottom-nav a:hover { text-decoration: underline; }
     <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:                               <span class="cm"># passo 5</span>
         <span class="kw">return</span> <span class="st">f&quot;{self.titolo} ({self.pagine} pagine)&quot;</span>
 
-<span class="cm"># Passo 1 — La prima classe</span>
+    <span class="kw">def</span> <span class="fn">mancanti</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:                               <span class="cm"># passo 6</span>
+        <span class="st">&quot;&quot;&quot;Pagine ancora da leggere.&quot;&quot;&quot;</span>
+        <span class="kw">return</span> self.pagine <span class="op">-</span> self.lette
+
+    <span class="kw">def</span> <span class="fn">leggi</span>(<span class="fn">self</span>, quante: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:                    <span class="cm"># passi 6 e 7</span>
+        <span class="st">&quot;&quot;&quot;Sposta il segnalibro; False se si andrebbe oltre la fine.&quot;&quot;&quot;</span>
+        <span class="kw">if</span> self.lette <span class="op">+</span> quante <span class="op">&gt;</span> self.pagine:                <span class="cm"># passo 7</span>
+            <span class="kw">return</span> <span class="kw">False</span>                 <span class="cm"># segnalibro invariato</span>
+        self.lette <span class="op">+</span><span class="op">=</span> quante
+        <span class="kw">return</span> <span class="kw">True</span>
+
+<span class="cm"># Passo 1 — Definire una classe</span>
 l1: Libro <span class="op">=</span> Libro(<span class="st">&quot;Il nome della rosa&quot;</span>, <span class="mi">512</span>)
 <span class="nb">print</span>(l1.titolo)
 <span class="nb">print</span>(l1.pagine)
 
-<span class="cm"># Passo 2 — Due oggetti indipendenti</span>
+<span class="cm"># Passo 2 — Due oggetti</span>
 l2: Libro <span class="op">=</span> Libro(<span class="st">&quot;Se questo è un uomo&quot;</span>, <span class="mi">208</span>)
 l2.pagine <span class="op">=</span> <span class="mi">210</span>
 <span class="nb">print</span>(l1.titolo, l1.pagine)
 <span class="nb">print</span>(l2.titolo, l2.pagine)
 
-<span class="cm"># Passo 3 — Il primo metodo</span>
+<span class="cm"># Passo 3 — Un metodo senza argomenti</span>
 <span class="nb">print</span>(l1.lungo())
 <span class="nb">print</span>(l2.lungo())
 
-<span class="cm"># Passo 4 — Un metodo con un parametro</span>
+<span class="cm"># Passo 4 — Un metodo con un argomento</span>
 <span class="nb">print</span>(<span class="st">f&quot;{l1.titolo}: {l1.ore(40):.1f} ore&quot;</span>)
 <span class="nb">print</span>(<span class="st">f&quot;{l2.titolo}: {l2.ore(40):.1f} ore&quot;</span>)
 <span class="nb">print</span>(<span class="st">f&quot;{l2.titolo}: {l2.ore(60):.1f} ore&quot;</span>)
 
-<span class="cm"># Passo 5 — __repr__</span>
+<span class="cm"># Passo 5 — Stampare con __repr__</span>
 <span class="nb">print</span>(l1)
 <span class="nb">print</span>(l2)
 
-<span class="cm"># Passi 6-7 — Il salvadanaio</span>
-<span class="kw">class</span> <span class="fn">Salvadanaio</span>:
-    <span class="st">&quot;&quot;&quot;Salvadanaio: il saldo parte da zero.&quot;&quot;&quot;</span>
+<span class="cm"># Passo 6 — Il segnalibro</span>
+l2.leggi(<span class="mi">50</span>)
+l2.leggi(<span class="mi">70</span>)
+<span class="nb">print</span>(<span class="st">f&quot;Lette {l2.lette}, mancano {l2.mancanti()}&quot;</span>)
 
-    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, proprietario: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:           <span class="cm"># passo 6</span>
-        self.proprietario: <span class="nb">str</span> <span class="op">=</span> proprietario
-        self.saldo: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>          <span class="cm"># non arriva da un parametro</span>
+<span class="cm"># Passo 7 — Controllare una lettura</span>
+<span class="nb">print</span>(l2.leggi(<span class="mi">80</span>))
+<span class="nb">print</span>(l2.leggi(<span class="mi">20</span>))
+<span class="nb">print</span>(<span class="st">f&quot;Lette {l2.lette}, mancano {l2.mancanti()}&quot;</span>)
 
-    <span class="kw">def</span> <span class="fn">versa</span>(<span class="fn">self</span>, importo: <span class="nb">float</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:                 <span class="cm"># passo 6</span>
-        <span class="st">&quot;&quot;&quot;Aggiunge importo al saldo.&quot;&quot;&quot;</span>
-        self.saldo <span class="op">+</span><span class="op">=</span> importo
-
-    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:                               <span class="cm"># passo 6</span>
-        <span class="kw">return</span> <span class="st">f&quot;Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR&quot;</span>
-
-    <span class="kw">def</span> <span class="fn">preleva</span>(<span class="fn">self</span>, importo: <span class="nb">float</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:               <span class="cm"># passo 7</span>
-        <span class="st">&quot;&quot;&quot;Toglie importo se il saldo basta; dice se ci è riuscito.&quot;&quot;&quot;</span>
-        <span class="kw">if</span> importo <span class="op">&gt;</span> self.saldo:
-            <span class="kw">return</span> <span class="kw">False</span>                 <span class="cm"># saldo invariato</span>
-        self.saldo <span class="op">-</span><span class="op">=</span> importo
-        <span class="kw">return</span> <span class="kw">True</span>
-
-<span class="cm"># Passo 6 — Un metodo che cambia l&#x27;oggetto</span>
-s: Salvadanaio <span class="op">=</span> Salvadanaio(<span class="st">&quot;Anna&quot;</span>)
-<span class="nb">print</span>(s)
-s.versa(<span class="mi">5.0</span>)
-s.versa(<span class="mi">2.5</span>)
-<span class="nb">print</span>(s)
-
-<span class="cm"># Passo 7 — Un metodo che dice se ci è riuscito</span>
-<span class="nb">print</span>(s.preleva(<span class="mi">3.0</span>))
-<span class="nb">print</span>(s.preleva(<span class="mi">10.0</span>))
-<span class="nb">print</span>(s)
-
-<span class="cm"># Passo 8 — Una lista di oggetti</span>
+<span class="cm"># Passo 8 — Una lista di libri</span>
 libri: <span class="nb">list</span>[Libro] <span class="op">=</span> [Libro(<span class="st">&quot;Il nome della rosa&quot;</span>, <span class="mi">512</span>),
                       Libro(<span class="st">&quot;Se questo è un uomo&quot;</span>, <span class="mi">210</span>),
                       Libro(<span class="st">&quot;Il barone rampante&quot;</span>, <span class="mi">288</span>)]
@@ -306,7 +294,7 @@ totale: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0
     totale <span class="op">+</span><span class="op">=</span> libro.pagine
 <span class="nb">print</span>(<span class="st">f&quot;Pagine in tutto: {totale}&quot;</span>)
 
-<span class="cm"># Passo 9 — Cercare in una lista di oggetti</span>
+<span class="cm"># Passo 9 — Il libro con più pagine</span>
 piu_lungo: Libro <span class="op">=</span> libri[<span class="mi">0</span>]
 <span class="kw">for</span> libro <span class="kw">in</span> libri:
     <span class="kw">if</span> libro.pagine <span class="op">&gt;</span> piu_lungo.pagine:
@@ -326,10 +314,6 @@ corti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0<
         self.nome: <span class="nb">str</span> <span class="op">=</span> nome
         self.libri: <span class="nb">list</span>[Libro] <span class="op">=</span> []     <span class="cm"># vuota all&#x27;inizio</span>
 
-    <span class="kw">def</span> <span class="fn">aggiungi</span>(<span class="fn">self</span>, libro: Libro) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:                <span class="cm"># passo 10</span>
-        <span class="st">&quot;&quot;&quot;Mette un libro sullo scaffale.&quot;&quot;&quot;</span>
-        self.libri.append(libro)
-
     <span class="kw">def</span> <span class="fn">pagine_totali</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:                          <span class="cm"># passo 10</span>
         <span class="st">&quot;&quot;&quot;Somma le pagine di tutti i libri.&quot;&quot;&quot;</span>
         totale: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>
@@ -344,34 +328,31 @@ corti: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0<
                 <span class="kw">return</span> libro
         <span class="kw">return</span> <span class="kw">None</span>
 
-    <span class="kw">def</span> <span class="fn">lunghi</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[Libro]:                         <span class="cm"># passo 12</span>
-        <span class="st">&quot;&quot;&quot;Restituisce i libri con più di 300 pagine.&quot;&quot;&quot;</span>
-        risultato: <span class="nb">list</span>[Libro] <span class="op">=</span> []
-        <span class="kw">for</span> libro <span class="kw">in</span> self.libri:
-            <span class="kw">if</span> libro.lungo():
-                risultato.append(libro)
-        <span class="kw">return</span> risultato
+    <span class="kw">def</span> <span class="fn">aggiungi</span>(<span class="fn">self</span>, libro: Libro) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:                <span class="cm"># passi 10 e 12</span>
+        <span class="st">&quot;&quot;&quot;Mette il libro sullo scaffale; False se c&#x27;è già.&quot;&quot;&quot;</span>
+        <span class="kw">if</span> self.cerca(libro.titolo) <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:             <span class="cm"># passo 12</span>
+            <span class="kw">return</span> <span class="kw">False</span>
+        self.libri.append(libro)
+        <span class="kw">return</span> <span class="kw">True</span>
 
     <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:                               <span class="cm"># passo 12</span>
         <span class="kw">return</span> <span class="st">f&quot;Scaffale {self.nome}: {len(self.libri)} libri&quot;</span>
 
-<span class="cm"># Passo 10 — Un oggetto che contiene oggetti</span>
+<span class="cm"># Passo 10 — Libri in uno scaffale</span>
 sc: Scaffale <span class="op">=</span> Scaffale(<span class="st">&quot;Romanzi&quot;</span>)
 <span class="kw">for</span> libro <span class="kw">in</span> libri:
     sc.aggiungi(libro)
 <span class="nb">print</span>(<span class="nb">len</span>(sc.libri))
 <span class="nb">print</span>(sc.pagine_totali())
 
-<span class="cm"># Passo 11 — Cercare: un oggetto oppure None</span>
+<span class="cm"># Passo 11 — Cercare per titolo</span>
 <span class="nb">print</span>(sc.cerca(<span class="st">&quot;Il barone rampante&quot;</span>))
 <span class="nb">print</span>(sc.cerca(<span class="st">&quot;Pinocchio&quot;</span>))
 
-<span class="cm"># Passo 12 — Mettere tutto insieme</span>
-sc.aggiungi(Libro(<span class="st">&quot;I promessi sposi&quot;</span>, <span class="mi">720</span>))
+<span class="cm"># Passo 12 — Niente doppioni</span>
+<span class="nb">print</span>(sc.aggiungi(Libro(<span class="st">&quot;I promessi sposi&quot;</span>, <span class="mi">720</span>)))
+<span class="nb">print</span>(sc.aggiungi(Libro(<span class="st">&quot;Il barone rampante&quot;</span>, <span class="mi">288</span>)))
 <span class="nb">print</span>(sc)
-<span class="nb">print</span>(sc.lunghi())
-promessi: Libro <span class="op">|</span> <span class="kw">None</span> <span class="op">=</span> sc.cerca(<span class="st">&quot;I promessi sposi&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;{promessi.titolo}: {promessi.ore(40):.1f} ore&quot;</span>)
 <span class="nb">print</span>()
 
 

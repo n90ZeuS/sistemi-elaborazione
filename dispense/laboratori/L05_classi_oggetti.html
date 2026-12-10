@@ -381,64 +381,60 @@ Se questo è un uomo (<span class="mi">210</span> pagine)</code></pre>
 <li>La stringa va <em>restituita</em> al chiamante con <code>return</code>.</li>
 <li>Con <code>__repr__</code>, il <code>print(l1)</code> del passo 2 mostra il titolo e le pagine.</li>
 </ul>
-<h3>Passo 6 — Aggiornare il saldo</h3>
+<h3>Passo 6 — Il segnalibro</h3>
 <ul>
-<li>Definite <code>Salvadanaio</code> con <code>__init__(self, proprietario: str)</code>. Salvate il proprietario e inizializzate <code>saldo</code> a <code>0.0</code>.</li>
-<li>Scrivete <code>versa(self, importo: float) -> None</code> per aumentare il saldo e <code>__repr__</code> per ottenere l'output.</li>
-<li>Stampate il salvadanaio di Anna prima e dopo due versamenti, uno di 5 e uno di 2.50 EUR.</li>
+<li>In <code>__init__</code> di <code>Libro</code> aggiungete <code>self.lette: int = 0</code>: all'inizio nessuna pagina è stata letta.</li>
+<li>Scrivete <code>leggi(self, quante: int)</code>, che aumenta <code>lette</code>, e <code>mancanti(self) -> int</code>, che restituisce le pagine ancora da leggere.</li>
+<li>Leggete 50 e poi 70 pagine di <code>l2</code> e stampate pagine lette e mancanti.</li>
 </ul>
-<pre><code>Salvadanaio di Anna: <span class="mi">0.00</span> EUR
-Salvadanaio di Anna: <span class="mi">7.50</span> EUR</code></pre>
+<pre><code>Lette <span class="mi">120</span>, mancano <span class="mi">90</span></code></pre>
 <h4>Come si fa — passo 6</h4>
-<pre><code><span class="kw">class</span> <span class="fn">Salvadanaio</span>:
-    <span class="st">&quot;&quot;&quot;Salvadanaio: il saldo parte da zero.&quot;&quot;&quot;</span>
+<pre><code>    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, titolo: <span class="nb">str</span>, pagine: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+        self.titolo: <span class="nb">str</span> <span class="op">=</span> titolo
+        self.pagine: <span class="nb">int</span> <span class="op">=</span> pagine
+        self.lette: <span class="nb">int</span> <span class="op">=</span> <span class="mi">0</span>              <span class="cm"># non arriva da un parametro</span>
 
-    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="fn">self</span>, proprietario: <span class="nb">str</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
-        self.proprietario: <span class="nb">str</span> <span class="op">=</span> proprietario
-        self.saldo: <span class="nb">float</span> <span class="op">=</span> <span class="mi">0.0</span>          <span class="cm"># non arriva da un parametro</span>
+    <span class="kw">def</span> <span class="fn">mancanti</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">int</span>:
+        <span class="st">&quot;&quot;&quot;Pagine ancora da leggere.&quot;&quot;&quot;</span>
+        <span class="kw">return</span> self.pagine <span class="op">-</span> self.lette
 
-    <span class="kw">def</span> <span class="fn">versa</span>(<span class="fn">self</span>, importo: <span class="nb">float</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
-        <span class="st">&quot;&quot;&quot;Aggiunge importo al saldo.&quot;&quot;&quot;</span>
-        self.saldo <span class="op">+</span><span class="op">=</span> importo            <span class="cm"># modifica l&#x27;oggetto</span>
+    <span class="kw">def</span> <span class="fn">leggi</span>(<span class="fn">self</span>, quante: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="kw">None</span>:
+        <span class="st">&quot;&quot;&quot;Sposta il segnalibro avanti di quante pagine.&quot;&quot;&quot;</span>
+        self.lette <span class="op">+</span><span class="op">=</span> quante             <span class="cm"># modifica l&#x27;oggetto</span>
 
-    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
-        <span class="kw">return</span> <span class="st">f&quot;Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR&quot;</span>
-
-s: Salvadanaio <span class="op">=</span> Salvadanaio(<span class="st">&quot;Anna&quot;</span>)
-<span class="nb">print</span>(s)
-s.versa(<span class="mi">5.0</span>)                     <span class="cm"># saldo 5.0</span>
-s.versa(<span class="mi">2.5</span>)                     <span class="cm"># saldo 7.5</span>
-<span class="nb">print</span>(s)</code></pre>
+l2.leggi(<span class="mi">50</span>)                     <span class="cm"># lette = 50</span>
+l2.leggi(<span class="mi">70</span>)                     <span class="cm"># lette = 120</span>
+<span class="nb">print</span>(<span class="st">f&quot;Lette {l2.lette}, mancano {l2.mancanti()}&quot;</span>)</code></pre>
 <ul>
-<li>Ogni salvadanaio parte con lo stesso saldo iniziale, pari a 0.</li>
-<li>Il metodo <code>versa</code> (<code>-> None</code>) aggiorna <code>self.saldo</code>.</li>
-<li>Il secondo versamento si aggiunge al saldo che il primo ha lasciato nell'oggetto.</li>
-<li>Dopo <code>s.versa(5.0)</code>, usate <code>print(s)</code> per vedere il saldo.</li>
+<li>Ogni libro nuovo parte con <code>lette</code> uguale a 0, anche se non lo passate a <code>Libro(...)</code>.</li>
+<li><code>leggi</code> non restituisce niente: cambia il valore di <code>self.lette</code>.</li>
+<li>La seconda chiamata parte da 50, il valore lasciato dalla prima: l'attributo resta nell'oggetto.</li>
+<li><code>mancanti</code> calcola il risultato dagli attributi, senza salvarlo.</li>
 </ul>
-<h3>Passo 7 — Controllare un prelievo</h3>
+<h3>Passo 7 — Controllare una lettura</h3>
 <ul>
-<li>Scrivete <code>preleva(self, importo: float) -> bool</code>. Se il saldo non basta, restituisce <code>False</code> e lascia il saldo com'è. Altrimenti sottrae l'importo e restituisce <code>True</code>.</li>
-<li>Stampate gli esiti dei prelievi di 3 e 10 EUR, poi stampate il salvadanaio.</li>
+<li>Modificate <code>leggi</code> in <code>leggi(self, quante: int) -> bool</code>: se con quelle pagine si andrebbe oltre la fine del libro, restituisce <code>False</code> e non cambia <code>lette</code>; altrimenti aggiorna <code>lette</code> e restituisce <code>True</code>.</li>
+<li>Su <code>l2</code> stampate il risultato di una lettura di 80 pagine e poi di 20, e di nuovo lette e mancanti.</li>
 </ul>
 <pre><code><span class="kw">True</span>
 <span class="kw">False</span>
-Salvadanaio di Anna: <span class="mi">4.50</span> EUR</code></pre>
+Lette <span class="mi">200</span>, mancano <span class="mi">10</span></code></pre>
 <h4>Come si fa — passo 7</h4>
-<pre><code>    <span class="kw">def</span> <span class="fn">preleva</span>(<span class="fn">self</span>, importo: <span class="nb">float</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
-        <span class="st">&quot;&quot;&quot;Toglie importo se il saldo basta; dice se ci è riuscito.&quot;&quot;&quot;</span>
-        <span class="kw">if</span> importo <span class="op">&gt;</span> self.saldo:
-            <span class="kw">return</span> <span class="kw">False</span>             <span class="cm"># esce subito: saldo invariato</span>
-        self.saldo <span class="op">-</span><span class="op">=</span> importo
+<pre><code>    <span class="kw">def</span> <span class="fn">leggi</span>(<span class="fn">self</span>, quante: <span class="nb">int</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+        <span class="st">&quot;&quot;&quot;Sposta il segnalibro; False se si andrebbe oltre la fine.&quot;&quot;&quot;</span>
+        <span class="kw">if</span> self.lette <span class="op">+</span> quante <span class="op">&gt;</span> self.pagine:
+            <span class="kw">return</span> <span class="kw">False</span>                 <span class="cm"># esce subito: lette non cambia</span>
+        self.lette <span class="op">+</span><span class="op">=</span> quante
         <span class="kw">return</span> <span class="kw">True</span>
 
-<span class="nb">print</span>(s.preleva(<span class="mi">3.0</span>))            <span class="cm"># 3 &lt;= 7.5: riesce, saldo 4.5</span>
-<span class="nb">print</span>(s.preleva(<span class="mi">10.0</span>))           <span class="cm"># 10 &gt; 4.5: non riesce</span>
-<span class="nb">print</span>(s)</code></pre>
+<span class="nb">print</span>(l2.leggi(<span class="mi">80</span>))              <span class="cm"># 120 + 80 = 200: si può</span>
+<span class="nb">print</span>(l2.leggi(<span class="mi">20</span>))              <span class="cm"># 200 + 20 = 220 &gt; 210: no</span>
+<span class="nb">print</span>(<span class="st">f&quot;Lette {l2.lette}, mancano {l2.mancanti()}&quot;</span>)</code></pre>
 <ul>
-<li>Il metodo restituisce l'esito del prelievo e, se riesce, aggiorna il saldo.</li>
-<li>Se il saldo è insufficiente, il primo <code>return</code> termina il metodo prima della sottrazione.</li>
-<li>Potete usare il risultato direttamente in un <code>if</code>, come in <code>if s.preleva(10.0): ... else: ...</code>.</li>
-<li>Il controllo evita che un prelievo porti il saldo sotto zero.</li>
+<li>Il metodo cambia l'oggetto solo se la lettura è possibile, e restituisce l'esito.</li>
+<li>Il primo <code>return</code> termina il metodo: se si va oltre la fine, l'aggiornamento non viene eseguito.</li>
+<li>Le chiamate del passo 6 funzionano ancora: il valore restituito si può anche ignorare.</li>
+<li>Chi chiama può usare l'esito in un <code>if</code>: <code>if l2.leggi(20): ... else: ...</code>. Gli esercizi 2 e 3 usano lo stesso schema.</li>
 </ul>
 <h3>Passo 8 — Una lista di libri</h3>
 <ul>
@@ -548,37 +544,34 @@ sc: Scaffale <span class="op">=</span> Scaffale(<span class="st">&quot;Romanzi&q
 <li>Scrivete <code>return None</code> <em>dopo</em> il ciclo. Un <code>else</code> nel ciclo fermerebbe la ricerca al primo titolo diverso.</li>
 <li>Se la ricerca dà <code>None</code>, una chiamata come <code>sc.cerca("Pinocchio").ore(40)</code> dà <code>AttributeError</code>.</li>
 </ul>
-<h3>Passo 12 — Selezionare i libri lunghi</h3>
+<h3>Passo 12 — Niente doppioni</h3>
 <ul>
-<li>In <code>Scaffale</code> scrivete <code>lunghi(self) -> list[Libro]</code>. Usate <code>lungo()</code> per creare una nuova lista di libri lunghi. Definite <code>__repr__</code> con nome e numero di libri.</li>
-<li>Inserite I promessi sposi (720 pagine) e stampate lo scaffale e la lista dei libri lunghi.</li>
-<li>Cercate I promessi sposi e stampate il tempo di lettura a 40 pagine all'ora.</li>
+<li>Modificate <code>aggiungi</code> in <code>aggiungi(self, libro: Libro) -> bool</code>: con <code>cerca</code> controllate se un libro con lo stesso titolo è già sullo scaffale. In quel caso restituite <code>False</code> senza aggiungerlo; altrimenti aggiungetelo e restituite <code>True</code>.</li>
+<li>Aggiungete a <code>Scaffale</code> un <code>__repr__</code> con nome e numero di libri.</li>
+<li>Provate ad aggiungere I promessi sposi (720 pagine) e di nuovo Il barone rampante (288), stampando gli esiti, poi stampate lo scaffale.</li>
 </ul>
-<pre><code>Scaffale Romanzi: <span class="mi">4</span> libri
-[Il nome della rosa (<span class="mi">512</span> pagine), I promessi sposi (<span class="mi">720</span> pagine)]
-I promessi sposi: <span class="mi">18.0</span> ore</code></pre>
+<pre><code><span class="kw">True</span>
+<span class="kw">False</span>
+Scaffale Romanzi: <span class="mi">4</span> libri</code></pre>
 <h4>Come si fa — passo 12</h4>
-<pre><code>    <span class="kw">def</span> <span class="fn">lunghi</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">list</span>[Libro]:
-        <span class="st">&quot;&quot;&quot;Restituisce i libri con più di 300 pagine.&quot;&quot;&quot;</span>
-        risultato: <span class="nb">list</span>[Libro] <span class="op">=</span> []
-        <span class="kw">for</span> libro <span class="kw">in</span> self.libri:
-            <span class="kw">if</span> libro.lungo():            <span class="cm"># metodo di Libro</span>
-                risultato.append(libro)
-        <span class="kw">return</span> risultato
+<pre><code>    <span class="kw">def</span> <span class="fn">aggiungi</span>(<span class="fn">self</span>, libro: Libro) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">bool</span>:
+        <span class="st">&quot;&quot;&quot;Mette il libro sullo scaffale; False se c&#x27;è già.&quot;&quot;&quot;</span>
+        <span class="kw">if</span> self.cerca(libro.titolo) <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>:   <span class="cm"># già presente</span>
+            <span class="kw">return</span> <span class="kw">False</span>
+        self.libri.append(libro)
+        <span class="kw">return</span> <span class="kw">True</span>
 
     <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="fn">self</span>) <span class="op">-</span><span class="op">&gt;</span> <span class="nb">str</span>:
         <span class="kw">return</span> <span class="st">f&quot;Scaffale {self.nome}: {len(self.libri)} libri&quot;</span>
 
-sc.aggiungi(Libro(<span class="st">&quot;I promessi sposi&quot;</span>, <span class="mi">720</span>))
-<span class="nb">print</span>(sc)                        <span class="cm"># __repr__ di Scaffale</span>
-<span class="nb">print</span>(sc.lunghi())               <span class="cm"># lista: __repr__ di ogni Libro</span>
-promessi: Libro <span class="op">|</span> <span class="kw">None</span> <span class="op">=</span> sc.cerca(<span class="st">&quot;I promessi sposi&quot;</span>)
-<span class="nb">print</span>(<span class="st">f&quot;{promessi.titolo}: {promessi.ore(40):.1f} ore&quot;</span>)</code></pre>
+<span class="nb">print</span>(sc.aggiungi(Libro(<span class="st">&quot;I promessi sposi&quot;</span>, <span class="mi">720</span>)))     <span class="cm"># nuovo</span>
+<span class="nb">print</span>(sc.aggiungi(Libro(<span class="st">&quot;Il barone rampante&quot;</span>, <span class="mi">288</span>)))   <span class="cm"># c&#x27;è già</span>
+<span class="nb">print</span>(sc)</code></pre>
 <ul>
-<li>Il metodo di <code>Scaffale</code> chiede a ciascun <code>Libro</code> se è lungo.</li>
-<li>Per stampare la lista, Python usa il <code>__repr__</code> di ogni libro.</li>
-<li>Se <code>cerca</code> trova un <code>Libro</code>, potete leggerne il titolo e calcolare le ore di lettura.</li>
-<li>Qui usate <code>__repr__</code> sia per lo scaffale sia per i libri che contiene.</li>
+<li>Un metodo della classe ne chiama un altro con <code>self.</code>: qui <code>aggiungi</code> usa <code>self.cerca</code>.</li>
+<li><code>is not None</code> controlla che <code>cerca</code> abbia trovato un libro.</li>
+<li>Il secondo Barone rampante è un oggetto nuovo, ma ha lo stesso titolo: per lo scaffale è un doppione.</li>
+<li>È lo schema di <code>aggiungi</code> nell'esercizio 3 e nelle challenge.</li>
 </ul>
 <hr>
 <h2>Esercizio 1 — Un esame del libretto (<code>esame.py</code>)</h2>

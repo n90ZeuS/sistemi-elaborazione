@@ -191,76 +191,72 @@ print(l2)
 - La stringa va *restituita* al chiamante con `return`.
 - Con `__repr__`, il `print(l1)` del passo 2 mostra il titolo e le pagine.
 
-### Passo 6 — Aggiornare il saldo
+### Passo 6 — Il segnalibro
 
-- Definite `Salvadanaio` con `__init__(self, proprietario: str)`. Salvate il proprietario e inizializzate `saldo` a `0.0`.
-- Scrivete `versa(self, importo: float) -> None` per aumentare il saldo e `__repr__` per ottenere l'output.
-- Stampate il salvadanaio di Anna prima e dopo due versamenti, uno di 5 e uno di 2.50 EUR.
+- In `__init__` di `Libro` aggiungete `self.lette: int = 0`: all'inizio nessuna pagina è stata letta.
+- Scrivete `leggi(self, quante: int)`, che aumenta `lette`, e `mancanti(self) -> int`, che restituisce le pagine ancora da leggere.
+- Leggete 50 e poi 70 pagine di `l2` e stampate pagine lette e mancanti.
 
 ```
-Salvadanaio di Anna: 0.00 EUR
-Salvadanaio di Anna: 7.50 EUR
+Lette 120, mancano 90
 ```
 
 #### Come si fa — passo 6
 
 ```python
-class Salvadanaio:
-    """Salvadanaio: il saldo parte da zero."""
+    def __init__(self, titolo: str, pagine: int) -> None:
+        self.titolo: str = titolo
+        self.pagine: int = pagine
+        self.lette: int = 0              # non arriva da un parametro
 
-    def __init__(self, proprietario: str) -> None:
-        self.proprietario: str = proprietario
-        self.saldo: float = 0.0          # non arriva da un parametro
+    def mancanti(self) -> int:
+        """Pagine ancora da leggere."""
+        return self.pagine - self.lette
 
-    def versa(self, importo: float) -> None:
-        """Aggiunge importo al saldo."""
-        self.saldo += importo            # modifica l'oggetto
+    def leggi(self, quante: int) -> None:
+        """Sposta il segnalibro avanti di quante pagine."""
+        self.lette += quante             # modifica l'oggetto
 
-    def __repr__(self) -> str:
-        return f"Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR"
-
-s: Salvadanaio = Salvadanaio("Anna")
-print(s)
-s.versa(5.0)                     # saldo 5.0
-s.versa(2.5)                     # saldo 7.5
-print(s)
+l2.leggi(50)                     # lette = 50
+l2.leggi(70)                     # lette = 120
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")
 ```
 
-- Ogni salvadanaio parte con lo stesso saldo iniziale, pari a 0.
-- Il metodo `versa` (`-> None`) aggiorna `self.saldo`.
-- Il secondo versamento si aggiunge al saldo che il primo ha lasciato nell'oggetto.
-- Dopo `s.versa(5.0)`, usate `print(s)` per vedere il saldo.
+- Ogni libro nuovo parte con `lette` uguale a 0, anche se non lo passate a `Libro(...)`.
+- `leggi` non restituisce niente: cambia il valore di `self.lette`.
+- La seconda chiamata parte da 50, il valore lasciato dalla prima: l'attributo resta nell'oggetto.
+- `mancanti` calcola il risultato dagli attributi, senza salvarlo.
 
-### Passo 7 — Controllare un prelievo
+### Passo 7 — Controllare una lettura
 
-- Scrivete `preleva(self, importo: float) -> bool`. Se il saldo non basta, restituisce `False` e lascia il saldo com'è. Altrimenti sottrae l'importo e restituisce `True`.
-- Stampate gli esiti dei prelievi di 3 e 10 EUR, poi stampate il salvadanaio.
+- Modificate `leggi` in `leggi(self, quante: int) -> bool`: se con quelle pagine si andrebbe oltre la fine del libro, restituisce `False` e non cambia `lette`; altrimenti aggiorna `lette` e restituisce `True`.
+- Su `l2` stampate il risultato di una lettura di 80 pagine e poi di 20, e di nuovo lette e mancanti.
 
 ```
 True
 False
-Salvadanaio di Anna: 4.50 EUR
+Lette 200, mancano 10
 ```
 
 #### Come si fa — passo 7
 
 ```python
-    def preleva(self, importo: float) -> bool:
-        """Toglie importo se il saldo basta; dice se ci è riuscito."""
-        if importo > self.saldo:
-            return False             # esce subito: saldo invariato
-        self.saldo -= importo
+    def leggi(self, quante: int) -> bool:
+        """Sposta il segnalibro; False se si andrebbe oltre la fine."""
+        if self.lette + quante > self.pagine:
+            return False                 # esce subito: lette non cambia
+        self.lette += quante
         return True
 
-print(s.preleva(3.0))            # 3 <= 7.5: riesce, saldo 4.5
-print(s.preleva(10.0))           # 10 > 4.5: non riesce
-print(s)
+print(l2.leggi(80))              # 120 + 80 = 200: si può
+print(l2.leggi(20))              # 200 + 20 = 220 > 210: no
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")
 ```
 
-- Il metodo restituisce l'esito del prelievo e, se riesce, aggiorna il saldo.
-- Se il saldo è insufficiente, il primo `return` termina il metodo prima della sottrazione.
-- Potete usare il risultato direttamente in un `if`, come in `if s.preleva(10.0): ... else: ...`.
-- Il controllo evita che un prelievo porti il saldo sotto zero.
+- Il metodo cambia l'oggetto solo se la lettura è possibile, e restituisce l'esito.
+- Il primo `return` termina il metodo: se si va oltre la fine, l'aggiornamento non viene eseguito.
+- Le chiamate del passo 6 funzionano ancora: il valore restituito si può anche ignorare.
+- Chi chiama può usare l'esito in un `if`: `if l2.leggi(20): ... else: ...`. Gli esercizi 2 e 3 usano lo stesso schema.
 
 ### Passo 8 — Una lista di libri
 
@@ -394,43 +390,40 @@ print(sc.cerca("Pinocchio"))
 - Scrivete `return None` *dopo* il ciclo. Un `else` nel ciclo fermerebbe la ricerca al primo titolo diverso.
 - Se la ricerca dà `None`, una chiamata come `sc.cerca("Pinocchio").ore(40)` dà `AttributeError`.
 
-### Passo 12 — Selezionare i libri lunghi
+### Passo 12 — Niente doppioni
 
-- In `Scaffale` scrivete `lunghi(self) -> list[Libro]`. Usate `lungo()` per creare una nuova lista di libri lunghi. Definite `__repr__` con nome e numero di libri.
-- Inserite I promessi sposi (720 pagine) e stampate lo scaffale e la lista dei libri lunghi.
-- Cercate I promessi sposi e stampate il tempo di lettura a 40 pagine all'ora.
+- Modificate `aggiungi` in `aggiungi(self, libro: Libro) -> bool`: con `cerca` controllate se un libro con lo stesso titolo è già sullo scaffale. In quel caso restituite `False` senza aggiungerlo; altrimenti aggiungetelo e restituite `True`.
+- Aggiungete a `Scaffale` un `__repr__` con nome e numero di libri.
+- Provate ad aggiungere I promessi sposi (720 pagine) e di nuovo Il barone rampante (288), stampando gli esiti, poi stampate lo scaffale.
 
 ```
+True
+False
 Scaffale Romanzi: 4 libri
-[Il nome della rosa (512 pagine), I promessi sposi (720 pagine)]
-I promessi sposi: 18.0 ore
 ```
 
 #### Come si fa — passo 12
 
 ```python
-    def lunghi(self) -> list[Libro]:
-        """Restituisce i libri con più di 300 pagine."""
-        risultato: list[Libro] = []
-        for libro in self.libri:
-            if libro.lungo():            # metodo di Libro
-                risultato.append(libro)
-        return risultato
+    def aggiungi(self, libro: Libro) -> bool:
+        """Mette il libro sullo scaffale; False se c'è già."""
+        if self.cerca(libro.titolo) is not None:   # già presente
+            return False
+        self.libri.append(libro)
+        return True
 
     def __repr__(self) -> str:
         return f"Scaffale {self.nome}: {len(self.libri)} libri"
 
-sc.aggiungi(Libro("I promessi sposi", 720))
-print(sc)                        # __repr__ di Scaffale
-print(sc.lunghi())               # lista: __repr__ di ogni Libro
-promessi: Libro | None = sc.cerca("I promessi sposi")
-print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")
+print(sc.aggiungi(Libro("I promessi sposi", 720)))     # nuovo
+print(sc.aggiungi(Libro("Il barone rampante", 288)))   # c'è già
+print(sc)
 ```
 
-- Il metodo di `Scaffale` chiede a ciascun `Libro` se è lungo.
-- Per stampare la lista, Python usa il `__repr__` di ogni libro.
-- Se `cerca` trova un `Libro`, potete leggerne il titolo e calcolare le ore di lettura.
-- Qui usate `__repr__` sia per lo scaffale sia per i libri che contiene.
+- Un metodo della classe ne chiama un altro con `self.`: qui `aggiungi` usa `self.cerca`.
+- `is not None` controlla che `cerca` abbia trovato un libro.
+- Il secondo Barone rampante è un oggetto nuovo, ma ha lo stesso titolo: per lo scaffale è un doppione.
+- È lo schema di `aggiungi` nell'esercizio 3 e nelle challenge.
 
 ---
 

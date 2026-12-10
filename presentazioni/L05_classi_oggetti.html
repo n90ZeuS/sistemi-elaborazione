@@ -543,9 +543,9 @@ print(f"{l2.titolo}: {l2.ore(60):.1f} ore")   # 210 / 60</code></pre></div>
             </section>
 
             <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 5-6</div>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passo 5</div>
                 <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
-                <h2>Stampa e saldo</h2>
+                <h2>Stampare con __repr__</h2>
                 <div class="columns passo">
                     <div class="col-60">
                         <div class="etichetta">Passo 5 · Stampare con __repr__</div>
@@ -555,17 +555,6 @@ print(f"{l2.titolo}: {l2.ore(60):.1f} ore")   # 210 / 60</code></pre></div>
                         <div class="etichetta">Output atteso</div>
                         <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il nome della rosa (512 pagine)
 Se questo è un uomo (210 pagine)</code></pre>
-                    </div>
-                </div>
-                <div class="columns passo">
-                    <div class="col-60">
-                        <div class="etichetta">Passo 6 · Aggiornare il saldo</div>
-                        <ul class="consegna"><li>Definite <code>Salvadanaio</code> con <code>__init__(self, proprietario: str)</code>. Salvate il proprietario e inizializzate <code>saldo</code> a <code>0.0</code>.</li><li>Scrivete <code>versa(self, importo: float) -&gt; None</code> per aumentare il saldo e <code>__repr__</code> per ottenere l'output.</li><li>Stampate il salvadanaio di Anna prima e dopo due versamenti, uno di 5 e uno di 2.50 EUR.</li></ul>
-                    </div>
-                    <div class="col-40">
-                        <div class="etichetta">Output atteso</div>
-                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Salvadanaio di Anna: 0.00 EUR
-Salvadanaio di Anna: 7.50 EUR</code></pre>
                     </div>
                 </div>
             </section>
@@ -584,48 +573,79 @@ print(l2)</code></pre></div>
             </section>
 
             <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 6</div>
-                <h2>Aggiornare il saldo</h2>
-                <div class="columns">
-                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>class Salvadanaio:
-    """Salvadanaio: il saldo parte da zero."""
-
-    def __init__(self, proprietario: str) -&gt; None:
-        self.proprietario: str = proprietario
-        self.saldo: float = 0.0          # non arriva da un parametro
-
-    def versa(self, importo: float) -&gt; None:
-        """Aggiunge importo al saldo."""
-        self.saldo += importo            # modifica l'oggetto
-
-    def __repr__(self) -&gt; str:
-        return f"Salvadanaio di {self.proprietario}: {self.saldo:.2f} EUR"
-
-s: Salvadanaio = Salvadanaio("Anna")
-print(s)
-s.versa(5.0)                     # saldo 5.0
-s.versa(2.5)                     # saldo 7.5
-print(s)</code></pre></div>
-                    <div class="col-40"><ul class="note-sol"><li>Ogni salvadanaio parte con lo stesso saldo iniziale, pari a 0.</li><li>Il metodo <code>versa</code> (<code>-&gt; None</code>) aggiorna <code>self.saldo</code>.</li><li>Il secondo versamento si aggiunge al saldo che il primo ha lasciato nell'oggetto.</li><li>Dopo <code>s.versa(5.0)</code>, usate <code>print(s)</code> per vedere il saldo.</li></ul></div>
-                </div>
-            </section>
-
-            <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 7-8</div>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 6-7</div>
                 <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
-                <h2>Prelievi e liste</h2>
+                <h2>Il segnalibro</h2>
                 <div class="columns passo">
                     <div class="col-60">
-                        <div class="etichetta">Passo 7 · Controllare un prelievo</div>
-                        <ul class="consegna"><li>Scrivete <code>preleva(self, importo: float) -&gt; bool</code>. Se il saldo non basta, restituisce <code>False</code> e lascia il saldo com'è. Altrimenti sottrae l'importo e restituisce <code>True</code>.</li><li>Stampate gli esiti dei prelievi di 3 e 10 EUR, poi stampate il salvadanaio.</li></ul>
+                        <div class="etichetta">Passo 6 · Il segnalibro</div>
+                        <ul class="consegna"><li>In <code>__init__</code> di <code>Libro</code> aggiungete <code>self.lette: int = 0</code>: all'inizio nessuna pagina è stata letta.</li><li>Scrivete <code>leggi(self, quante: int)</code>, che aumenta <code>lette</code>, e <code>mancanti(self) -&gt; int</code>, che restituisce le pagine ancora da leggere.</li><li>Leggete 50 e poi 70 pagine di <code>l2</code> e stampate pagine lette e mancanti.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Lette 120, mancano 90</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 7 · Controllare una lettura</div>
+                        <ul class="consegna"><li>Modificate <code>leggi</code> in <code>leggi(self, quante: int) -&gt; bool</code>: se con quelle pagine si andrebbe oltre la fine del libro, restituisce <code>False</code> e non cambia <code>lette</code>; altrimenti aggiorna <code>lette</code> e restituisce <code>True</code>.</li><li>Su <code>l2</code> stampate il risultato di una lettura di 80 pagine e poi di 20, e di nuovo lette e mancanti.</li></ul>
                     </div>
                     <div class="col-40">
                         <div class="etichetta">Output atteso</div>
                         <pre class="output"><code class="language-plaintext" data-trim data-noescape>True
 False
-Salvadanaio di Anna: 4.50 EUR</code></pre>
+Lette 200, mancano 10</code></pre>
                     </div>
                 </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 6</div>
+                <h2>Il segnalibro</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def __init__(self, titolo: str, pagine: int) -&gt; None:
+        self.titolo: str = titolo
+        self.pagine: int = pagine
+        self.lette: int = 0              # non arriva da un parametro
+
+    def mancanti(self) -&gt; int:
+        """Pagine ancora da leggere."""
+        return self.pagine - self.lette
+
+    def leggi(self, quante: int) -&gt; None:
+        """Sposta il segnalibro avanti di quante pagine."""
+        self.lette += quante             # modifica l'oggetto
+
+l2.leggi(50)                     # lette = 50
+l2.leggi(70)                     # lette = 120
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Ogni libro nuovo parte con <code>lette</code> uguale a 0, anche se non lo passate a <code>Libro(...)</code>.</li><li><code>leggi</code> non restituisce niente: cambia il valore di <code>self.lette</code>.</li><li>La seconda chiamata parte da 50, il valore lasciato dalla prima: l'attributo resta nell'oggetto.</li><li><code>mancanti</code> calcola il risultato dagli attributi, senza salvarlo.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 7</div>
+                <h2>Controllare una lettura</h2>
+                <div class="columns">
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def leggi(self, quante: int) -&gt; bool:
+        """Sposta il segnalibro; False se si andrebbe oltre la fine."""
+        if self.lette + quante &gt; self.pagine:
+            return False                 # esce subito: lette non cambia
+        self.lette += quante
+        return True
+
+print(l2.leggi(80))              # 120 + 80 = 200: si può
+print(l2.leggi(20))              # 200 + 20 = 220 &gt; 210: no
+print(f"Lette {l2.lette}, mancano {l2.mancanti()}")</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Il metodo cambia l'oggetto solo se la lettura è possibile, e restituisce l'esito.</li><li>Il primo <code>return</code> termina il metodo: se si va oltre la fine, l'aggiornamento non viene eseguito.</li><li>Le chiamate del passo 6 funzionano ancora: il valore restituito si può anche ignorare.</li><li>Chi chiama può usare l'esito in un <code>if</code>: <code>if l2.leggi(20): ... else: ...</code>. Gli esercizi 2 e 3 usano lo stesso schema.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 8-9</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Liste di libri</h2>
                 <div class="columns passo">
                     <div class="col-60">
                         <div class="etichetta">Passo 8 · Una lista di libri</div>
@@ -639,23 +659,16 @@ Il barone rampante (288 pagine)
 Pagine in tutto: 1010</code></pre>
                     </div>
                 </div>
-            </section>
-
-            <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 7</div>
-                <h2>Controllare un prelievo</h2>
-                <div class="columns">
-                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def preleva(self, importo: float) -&gt; bool:
-        """Toglie importo se il saldo basta; dice se ci è riuscito."""
-        if importo &gt; self.saldo:
-            return False             # esce subito: saldo invariato
-        self.saldo -= importo
-        return True
-
-print(s.preleva(3.0))            # 3 &lt;= 7.5: riesce, saldo 4.5
-print(s.preleva(10.0))           # 10 &gt; 4.5: non riesce
-print(s)</code></pre></div>
-                    <div class="col-40"><ul class="note-sol"><li>Il metodo restituisce l'esito del prelievo e, se riesce, aggiorna il saldo.</li><li>Se il saldo è insufficiente, il primo <code>return</code> termina il metodo prima della sottrazione.</li><li>Potete usare il risultato direttamente in un <code>if</code>, come in <code>if s.preleva(10.0): ... else: ...</code>.</li><li>Il controllo evita che un prelievo porti il saldo sotto zero.</li></ul></div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 9 · Il libro con più pagine</div>
+                        <ul class="consegna"><li>Partite dal primo libro e tenete quello con più pagine a ogni giro. Alla fine stampatelo.</li><li>Contate i libri <em>non</em> lunghi con <code>lungo()</code>.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il più lungo: Il nome della rosa (512 pagine)
+Libri corti: 2</code></pre>
+                    </div>
                 </div>
             </section>
 
@@ -676,34 +689,6 @@ print(f"Pagine in tutto: {totale}")</code></pre></div>
             </section>
 
             <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 9-10</div>
-                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
-                <h2>Libri e scaffali</h2>
-                <div class="columns passo">
-                    <div class="col-60">
-                        <div class="etichetta">Passo 9 · Il libro con più pagine</div>
-                        <ul class="consegna"><li>Partite dal primo libro e tenete quello con più pagine a ogni giro. Alla fine stampatelo.</li><li>Contate i libri <em>non</em> lunghi con <code>lungo()</code>.</li></ul>
-                    </div>
-                    <div class="col-40">
-                        <div class="etichetta">Output atteso</div>
-                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il più lungo: Il nome della rosa (512 pagine)
-Libri corti: 2</code></pre>
-                    </div>
-                </div>
-                <div class="columns passo">
-                    <div class="col-60">
-                        <div class="etichetta">Passo 10 · Libri in uno scaffale</div>
-                        <ul class="consegna"><li>Definite <code>Scaffale</code> con un nome e una lista <code>libri</code> inizialmente vuota.</li><li>Scrivete i metodi <code>aggiungi(self, libro: Libro) -&gt; None</code> e <code>pagine_totali(self) -&gt; int</code>.</li><li>Create lo scaffale <code>Romanzi</code> e inserite in un ciclo i tre libri del passo 8. Stampate il numero di libri e il totale delle pagine.</li></ul>
-                    </div>
-                    <div class="col-40">
-                        <div class="etichetta">Output atteso</div>
-                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>3
-1010</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section>
                 <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 9</div>
                 <h2>Il libro con più pagine</h2>
                 <div class="columns">
@@ -719,6 +704,34 @@ for libro in libri:
         corti += 1
 print(f"Libri corti: {corti}")</code></pre></div>
                     <div class="col-40"><ul class="note-sol"><li>Confrontate <code>libro.pagine</code> con le pagine del libro scelto finora. Conservate il libro per stamparne anche il titolo.</li><li>Per trovare il massimo, confrontate le pagine nel ciclo. <code>max(libri)</code> richiederebbe un confronto tra libri.</li><li>Usate il risultato di tipo <code>bool</code> direttamente nell'<code>if</code>, con <code>not</code> se volete negarlo.</li><li><code>piu_lungo</code> e <code>libri[0]</code> indicano lo stesso libro.</li></ul></div>
+                </div>
+            </section>
+
+            <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 10-11</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Lo scaffale</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 10 · Libri in uno scaffale</div>
+                        <ul class="consegna"><li>Definite <code>Scaffale</code> con un nome e una lista <code>libri</code> inizialmente vuota.</li><li>Scrivete i metodi <code>aggiungi(self, libro: Libro) -&gt; None</code> e <code>pagine_totali(self) -&gt; int</code>.</li><li>Create lo scaffale <code>Romanzi</code> e inserite in un ciclo i tre libri del passo 8. Stampate il numero di libri e il totale delle pagine.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>3
+1010</code></pre>
+                    </div>
+                </div>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 11 · Cercare per titolo</div>
+                        <ul class="consegna"><li>In <code>Scaffale</code> definite <code>cerca(self, titolo: str) -&gt; Libro | None</code>. Restituite il libro richiesto o <code>None</code> se manca.</li><li>Cercate <code>"Il barone rampante"</code> e <code>"Pinocchio"</code> e stampate i risultati.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il barone rampante (288 pagine)
+None</code></pre>
+                    </div>
                 </div>
             </section>
 
@@ -752,35 +765,6 @@ print(sc.pagine_totali())</code></pre></div>
             </section>
 
             <section>
-                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passi 11-12</div>
-                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
-                <h2>Ricerche nello scaffale</h2>
-                <div class="columns passo">
-                    <div class="col-60">
-                        <div class="etichetta">Passo 11 · Cercare per titolo</div>
-                        <ul class="consegna"><li>In <code>Scaffale</code> definite <code>cerca(self, titolo: str) -&gt; Libro | None</code>. Restituite il libro richiesto o <code>None</code> se manca.</li><li>Cercate <code>"Il barone rampante"</code> e <code>"Pinocchio"</code> e stampate i risultati.</li></ul>
-                    </div>
-                    <div class="col-40">
-                        <div class="etichetta">Output atteso</div>
-                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Il barone rampante (288 pagine)
-None</code></pre>
-                    </div>
-                </div>
-                <div class="columns passo">
-                    <div class="col-60">
-                        <div class="etichetta">Passo 12 · Selezionare i libri lunghi</div>
-                        <ul class="consegna"><li>In <code>Scaffale</code> scrivete <code>lunghi(self) -&gt; list[Libro]</code>. Usate <code>lungo()</code> per creare una nuova lista di libri lunghi. Definite <code>__repr__</code> con nome e numero di libri.</li><li>Inserite I promessi sposi (720 pagine) e stampate lo scaffale e la lista dei libri lunghi.</li><li>Cercate I promessi sposi e stampate il tempo di lettura a 40 pagine all'ora.</li></ul>
-                    </div>
-                    <div class="col-40">
-                        <div class="etichetta">Output atteso</div>
-                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>Scaffale Romanzi: 4 libri
-[Il nome della rosa (512 pagine), I promessi sposi (720 pagine)]
-I promessi sposi: 18.0 ore</code></pre>
-                    </div>
-                </div>
-            </section>
-
-            <section>
                 <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 11</div>
                 <h2>Cercare per titolo</h2>
                 <div class="columns">
@@ -798,26 +782,41 @@ print(sc.cerca("Pinocchio"))</code></pre></div>
             </section>
 
             <section>
+                <div class="tag tag-riscaldamento">Riscaldamento · riscaldamento.py · passo 12</div>
+                <a class="link-soluzione" href="../codice/L05_classi_oggetti/esercizi.html#sol-riscaldamento" target="_blank">Soluzione →</a>
+                <h2>Niente doppioni</h2>
+                <div class="columns passo">
+                    <div class="col-60">
+                        <div class="etichetta">Passo 12 · Niente doppioni</div>
+                        <ul class="consegna"><li>Modificate <code>aggiungi</code> in <code>aggiungi(self, libro: Libro) -&gt; bool</code>: con <code>cerca</code> controllate se un libro con lo stesso titolo è già sullo scaffale. In quel caso restituite <code>False</code> senza aggiungerlo; altrimenti aggiungetelo e restituite <code>True</code>.</li><li>Aggiungete a <code>Scaffale</code> un <code>__repr__</code> con nome e numero di libri.</li><li>Provate ad aggiungere I promessi sposi (720 pagine) e di nuovo Il barone rampante (288), stampando gli esiti, poi stampate lo scaffale.</li></ul>
+                    </div>
+                    <div class="col-40">
+                        <div class="etichetta">Output atteso</div>
+                        <pre class="output"><code class="language-plaintext" data-trim data-noescape>True
+False
+Scaffale Romanzi: 4 libri</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section>
                 <div class="tag tag-riscaldamento">Riscaldamento · come si fa · passo 12</div>
-                <h2>Selezionare i libri lunghi</h2>
+                <h2>Niente doppioni</h2>
                 <div class="columns">
-                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def lunghi(self) -&gt; list[Libro]:
-        """Restituisce i libri con più di 300 pagine."""
-        risultato: list[Libro] = []
-        for libro in self.libri:
-            if libro.lungo():            # metodo di Libro
-                risultato.append(libro)
-        return risultato
+                    <div class="col-60"><pre class="small"><code class="language-python" data-trim data-noescape>    def aggiungi(self, libro: Libro) -&gt; bool:
+        """Mette il libro sullo scaffale; False se c'è già."""
+        if self.cerca(libro.titolo) is not None:   # già presente
+            return False
+        self.libri.append(libro)
+        return True
 
     def __repr__(self) -&gt; str:
         return f"Scaffale {self.nome}: {len(self.libri)} libri"
 
-sc.aggiungi(Libro("I promessi sposi", 720))
-print(sc)                        # __repr__ di Scaffale
-print(sc.lunghi())               # lista: __repr__ di ogni Libro
-promessi: Libro | None = sc.cerca("I promessi sposi")
-print(f"{promessi.titolo}: {promessi.ore(40):.1f} ore")</code></pre></div>
-                    <div class="col-40"><ul class="note-sol"><li>Il metodo di <code>Scaffale</code> chiede a ciascun <code>Libro</code> se è lungo.</li><li>Per stampare la lista, Python usa il <code>__repr__</code> di ogni libro.</li><li>Se <code>cerca</code> trova un <code>Libro</code>, potete leggerne il titolo e calcolare le ore di lettura.</li><li>Qui usate <code>__repr__</code> sia per lo scaffale sia per i libri che contiene.</li></ul></div>
+print(sc.aggiungi(Libro("I promessi sposi", 720)))     # nuovo
+print(sc.aggiungi(Libro("Il barone rampante", 288)))   # c'è già
+print(sc)</code></pre></div>
+                    <div class="col-40"><ul class="note-sol"><li>Un metodo della classe ne chiama un altro con <code>self.</code>: qui <code>aggiungi</code> usa <code>self.cerca</code>.</li><li><code>is not None</code> controlla che <code>cerca</code> abbia trovato un libro.</li><li>Il secondo Barone rampante è un oggetto nuovo, ma ha lo stesso titolo: per lo scaffale è un doppione.</li><li>È lo schema di <code>aggiungi</code> nell'esercizio 3 e nelle challenge.</li></ul></div>
                 </div>
             </section>
 
