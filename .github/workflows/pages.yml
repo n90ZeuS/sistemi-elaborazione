@@ -34,6 +34,12 @@ jobs:
           rsync -a --exclude .git --exclude .github --exclude '*.pptx' ./ _site/
           touch _site/.nojekyll
 
+      - name: Data dell'ultimo aggiornamento in home
+        run: |
+          # data e ora dell'ultimo commit, in ora italiana (TZ del job)
+          data=$(git log -1 --date=format-local:'%d/%m/%Y alle %H:%M' --format=%cd)
+          sed -i "s|<!-- AGGIORNATO -->|Ultimo aggiornamento: $data|" _site/index.html
+
       - name: Pianificazione e potatura
         working-directory: _site
         run: |
