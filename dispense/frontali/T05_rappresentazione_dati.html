@@ -215,14 +215,21 @@ nav.bottom-nav a:hover { text-decoration: underline; }
 <h2>Numeri interi</h2>
 <h3>Rappresentazione in binario</h3>
 <p>I numeri interi positivi si rappresentano in binario nel modo naturale che abbiamo visto nella prima lezione: il numero 42 in base 10 diventa 101010 in base 2. Con <em>n</em> bit si possono rappresentare i numeri da 0 a 2ⁿ − 1: con 8 bit, da 0 a 255; con 32 bit, da 0 a circa 4,3 miliardi.</p>
+<p><img src="../../presentazioni/img/T05_bin42.svg" alt="42 su 8 bit: 00101010, con i pesi 128 64 32 16 8 4 2 1" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Ogni posizione ha un <strong>peso</strong>, che raddoppia andando da destra verso sinistra: 1, 2, 4, 8, … Il valore del numero è la somma dei pesi delle posizioni dove c'è un 1. Per 42: 32 + 8 + 2.</p>
 <h3>Il problema dei numeri negativi</h3>
 <p>Ma come rappresentare i numeri negativi? Servono le stesse sequenze di bit per codificare sia positivi che negativi. Nel corso della storia sono state proposte diverse soluzioni.</p>
 <p><strong>Modulo e segno:</strong> il primo bit indica il segno (0 = positivo, 1 = negativo) e i restanti bit il valore assoluto. Semplice da capire, ma problematico: esistono due rappresentazioni dello zero (+0 e -0) e la sottrazione richiede circuiti speciali.</p>
 <p><strong>Complemento a uno:</strong> per ottenere il negativo di un numero, si invertono tutti i bit. Anche qui, due zeri e complicazioni aritmetiche.</p>
 <p><strong>Complemento a due:</strong> la soluzione elegante adottata universalmente. Per ottenere il negativo di un numero: si invertono tutti i bit e si aggiunge 1. La proprietà geniale del complemento a due è che <strong>la sottrazione diventa un'addizione</strong>: per calcolare A − B, basta calcolare A + (−B), usando lo stesso circuito sommatore. Con un unico circuito si eseguono sia somme che sottrazioni. Inoltre, esiste un solo zero.</p>
 <p>Con <em>n</em> bit in complemento a due si rappresentano i numeri da −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1. Con 32 bit: da −2.147.483.648 a 2.147.483.647 (circa ±2,1 miliardi).</p>
+<p>Il modo più semplice per vedere il complemento a due è disporre tutte le combinazioni su un cerchio. Con 4 bit le combinazioni sono 16. Lette senza segno valgono da 0 a 15; in complemento a due quelle che iniziano con 1 diventano negative: 1111 è −1, 1110 è −2, fino a 1000 che è −8. Il primo bit indica quindi il segno.</p>
+<p><img src="../../presentazioni/img/T05_cerchio.svg" alt="Le 16 combinazioni di 4 bit su un cerchio, lette senza segno (0..15) e in complemento a due (-8..7)" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Girando in senso orario si somma 1. Dal valore più grande si ricade all'inizio del cerchio: senza segno 15 + 1 dà 0, in complemento a due 7 + 1 dà −8. È l'overflow, il tema del prossimo paragrafo.</p>
 <h3>Overflow: quando i numeri "traboccano"</h3>
 <p>Cosa succede quando il risultato di un'operazione è troppo grande per la rappresentazione? Si verifica un <strong>overflow</strong>: i bit in eccesso vengono persi e il risultato è sbagliato, spesso silenziosamente (senza messaggi di errore).</p>
+<p>Con 8 bit senza segno il numero più grande è 255, cioè 11111111. Aggiungendo 1 il risultato avrebbe bisogno di un nono bit, che non c'è: il bit si perde e restano otto zeri.</p>
+<p><img src="../../presentazioni/img/T05_overflow.svg" alt="11111111 + 00000001 = 1 00000000: il nono bit si perde e il risultato è 0" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <p>Due casi celebri mostrano la gravità del problema:</p>
 <p><strong>Il bug dell'anno 2038.</strong> Molti sistemi Unix rappresentano il tempo come il numero di secondi trascorsi dal 1° gennaio 1970 (il cosiddetto <em>Unix epoch</em>), memorizzato come un intero con segno a 32 bit. Il 19 gennaio 2038 alle ore 03:14:07 UTC, questo contatore raggiungerà il valore massimo (2.147.483.647) e andrà in overflow, tornando a un valore negativo. I sistemi che non saranno aggiornati interpreteranno la data come il 13 dicembre 1901. La soluzione: passare a interi a 64 bit (già in corso nei sistemi moderni).</p>
 <p><strong>L'esplosione dell'Ariane 5 (1996).</strong> Il razzo europeo Ariane 5 esplose 37 secondi dopo il lancio. La causa: un software ereditato dal predecessore Ariane 4 convertiva un valore di velocità orizzontale da un numero in virgola mobile a 64 bit in un intero con segno a 16 bit. L'Ariane 5, più veloce dell'Ariane 4, generava un valore che non stava in 16 bit: overflow, errore di navigazione, autodistruzione. Danni: 370 milioni di dollari. Un bug di conversione di tipo.</p>
@@ -252,6 +259,13 @@ fattoriale_100: <span class="nb">int</span> <span class="op">=</span> <span clas
 <li><strong>mantissa</strong> (o significando) contiene le cifre significative</li>
 <li><strong>esponente</strong> determina l'ordine di grandezza</li>
 </ul>
+<p>Un esempio con il formato a 32 bit: il numero 13,25.</p>
+<ol>
+<li>In binario la parte intera 13 è 1101 e la parte decimale 0,25 è 0,01: quindi 13,25 = 1101,01.</li>
+<li>Si sposta la virgola dopo la prima cifra: 1,10101 × 2³, come in base 10 si scrive 1,325 × 10¹.</li>
+<li>Si salvano il segno (0, positivo), l'esponente e le cifre dopo la virgola. La prima cifra è sempre 1 e non si salva. All'esponente si somma un valore fisso, il <em>bias</em> (127 nel formato a 32 bit), così non serve salvare esponenti negativi: 3 + 127 = 130 = 10000010.</li>
+</ol>
+<p><img src="../../presentazioni/img/T05_float1325.svg" alt="13,25 in un float a 32 bit: segno 0, esponente 10000010, mantissa 10101 seguita da zeri" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <p>Esistono due formati principali:</p>
 <table>
 <thead><tr>
@@ -285,12 +299,18 @@ fattoriale_100: <span class="nb">int</span> <span class="op">=</span> <span clas
 <li><strong>+∞ e −∞:</strong> risultato di divisioni come <code>1.0 / 0.0</code> (in Python: <code>float('inf')</code>)</li>
 <li><strong>NaN</strong> (<em>Not a Number</em>): risultato di operazioni indeterminate come <code>0.0 / 0.0</code> o <code>float('inf') - float('inf')</code>. NaN ha la proprietà unica che <code>NaN != NaN</code> è <code>True</code> — è l'unico valore non uguale a se stesso.</li>
 </ul>
+<h3>I float non coprono tutta la retta</h3>
+<p>Con un numero finito di bit si rappresenta un numero finito di valori: tra un float e il successivo c'è un buco. La figura usa un float giocattolo con soli 3 bit di mantissa.</p>
+<p><img src="../../presentazioni/img/T05_retta_float.svg" alt="Float con 3 bit di mantissa sulla retta da 0 a 16: 8 valori tra ogni coppia di potenze di 2" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Tra due potenze di 2 ci sono sempre lo stesso numero di float (qui 8): tra 1 e 2 sono fitti, tra 8 e 16 il passo è 1. Un numero che cade in un buco viene arrotondato al float più vicino: 5,3 diventa 5,5. Con i 52 bit di mantissa del double i buchi sono piccolissimi, ma ci sono sempre.</p>
 <h3>Perché 0.1 + 0.2 ≠ 0.3</h3>
 <p>Questo è il momento della verità. Aprite un qualsiasi interprete Python e digitate:</p>
 <pre><code><span class="op">&gt;</span><span class="op">&gt;</span><span class="op">&gt;</span> <span class="mi">0.1</span> <span class="op">+</span> <span class="mi">0.2</span>
 <span class="mi">0.30000000000000004</span></code></pre>
 <p>Non è un bug di Python. Succede in <strong>qualsiasi</strong> linguaggio di programmazione che usa IEEE 754 (cioè praticamente tutti). Il motivo è fondamentale: il numero 0,1 in base 10 è un <strong>numero periodico</strong> in base 2, esattamente come 1/3 = 0,333... è periodico in base 10.</p>
 <p>Non potendo rappresentare esattamente 0,1 in binario, il computer memorizza l'approssimazione più vicina possibile a 64 bit. Lo stesso per 0,2. La somma di queste due approssimazioni produce un risultato che è <em>quasi</em> 0,3, ma non esattamente.</p>
+<p><img src="../../presentazioni/img/T05_zoom01.svg" alt="Tre float consecutivi intorno a 0,1: il vero 0,1 cade tra due di essi" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Ingrandendo la retta intorno a 0,1 si vedono tre float consecutivi. Il vero 0,1 cade tra due di essi e Python salva il più vicino, che vale 0,1000000000000000055… <code>print(0.1)</code> mostra comunque <code>0.1</code>, perché Python stampa la scrittura più corta che individua quel float.</p>
 <h3>Implicazioni per la statistica</h3>
 <p>Questo ha conseguenze importanti:</p>
 <p><strong>Mai confrontare float con <code>==</code>.</strong> Il codice <code>if media == 0.3:</code> potrebbe non funzionare come vi aspettate. Usate invece:</p>
@@ -341,6 +361,10 @@ fattoriale_100: <span class="nb">int</span> <span class="op">=</span> <span clas
 <li><strong>Auto-sincronizzante:</strong> è impossibile confondere un byte iniziale con un byte di continuazione, rendendo la decodifica robusta.</li>
 </ul>
 <p>Oggi, oltre il 97% delle pagine web usa UTF-8. È lo standard de facto di internet.</p>
+<p>Un esempio con la parola «caffè». Unicode dà a ogni carattere un code point; UTF-8 lo scrive in byte. Le quattro lettere ASCII usano un byte ciascuna, con lo stesso valore del codice ASCII. La «è» ha code point 232, che non sta in 7 bit: UTF-8 la scrive con due byte, C3 e A8.</p>
+<p><img src="../../presentazioni/img/T05_caffe.svg" alt="La parola caffè: caratteri, code point, byte UTF-8 e bit" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>I byte di un file non dicono con quale codifica sono stati scritti. Se gli stessi sei byte vengono letti in Latin-1, che usa sempre un byte per carattere, C3 diventa «Ã» e A8 diventa «¨»: ecco da dove viene il «caffÃ¨» citato sopra.</p>
+<p><img src="../../presentazioni/img/T05_mojibake.svg" alt="Gli stessi byte letti in UTF-8 danno caffè, letti in Latin-1 danno caffÃ¨" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <h3>Python 3 e Unicode</h3>
 <p>Python 3 ha fatto una scelta radicale: le stringhe (<code>str</code>) sono Unicode nativamente. Ogni stringa Python è una sequenza di caratteri Unicode, indipendentemente dalla lingua:</p>
 <pre><code>nome: <span class="nb">str</span> <span class="op">=</span> <span class="st">&quot;François&quot;</span>
@@ -355,17 +379,34 @@ saluto: <span class="nb">str</span> <span class="op">=</span> <span class="st">&
 <span class="cm"># Soluzione: specificare la codifica corretta</span>
 <span class="kw">with</span> <span class="nb">open</span>(<span class="st">&quot;dati.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;latin-1&quot;</span>) <span class="kw">as</span> f:
     f.read()  <span class="cm"># Funziona!</span></code></pre>
-<p><strong>Consiglio pratico:</strong> salvate sempre i vostri file in UTF-8. Quando leggete file di terze parti e ottenete errori di codifica, provate <code>encoding="latin-1"</code> o <code>encoding="cp1252"</code> (la codifica di Windows per l'Europa occidentale).</p>
+<p><strong>Consiglio pratico:</strong> un file si legge con la codifica con cui è stato salvato. Salvate sempre i vostri file in UTF-8. Quando un file di terze parti dà errore con UTF-8, provate <code>encoding="latin-1"</code> o <code>encoding="cp1252"</code> (la codifica di Windows per l'Europa occidentale). Attenzione: Latin-1 non dà mai errore, perché ogni byte corrisponde a un carattere; se il file era in realtà UTF-8 legge caratteri sbagliati senza avvisare.</p>
 <hr>
 <h2>Immagini, audio e video</h2>
+<h3>Dal mondo reale ai bit</h3>
+<p>Suoni e immagini sono <strong>analogici</strong>: variano con continuità, nel tempo o nello spazio. Per salvarli in un computer si seguono sempre gli stessi passi.</p>
+<p><img src="../../presentazioni/img/T05_schema.svg" alt="I cinque passi dal fenomeno ai bit, con gli esempi del suono e dell'immagine" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<ol>
+<li><strong>Fenomeno:</strong> qualcosa del mondo reale, come un suono o la luce di una scena.</li>
+<li><strong>Misura:</strong> un sensore lo trasforma in una grandezza misurabile. Il microfono trasforma la pressione dell'aria in una tensione elettrica; il sensore della fotocamera misura quanta luce arriva in ogni punto.</li>
+<li><strong>Campionamento:</strong> non si può misurare in ogni istante o in ogni punto, quindi si misura a intervalli regolari (nel tempo per il suono, su una griglia per l'immagine).</li>
+<li><strong>Quantizzazione:</strong> ogni misura ha in teoria infinite cifre; si arrotonda a uno di un numero fisso di livelli.</li>
+<li><strong>Codifica:</strong> il numero del livello si scrive in binario.</li>
+</ol>
+<p>Campionamento e quantizzazione perdono informazione: il dato digitale è sempre un'approssimazione della realtà.</p>
 <h3>Immagini digitali</h3>
-<p>Un'immagine digitale è una griglia di <strong>pixel</strong> (<em>picture element</em>). Ogni pixel ha un colore, e il colore è rappresentato da numeri.</p>
+<p>Una scena reale ha luce in ogni punto. Il sensore della fotocamera la divide in una griglia di quadratini: ognuno diventa un <strong>pixel</strong> (<em>picture element</em>), con il colore medio del suo quadratino. Più quadratini ci sono, più dettagli si vedono.</p>
+<p><img src="../../presentazioni/img/T05_img_griglia.svg" alt="Una scena divisa in una griglia di 16 per 10 quadratini, e l'immagine digitale risultante di 160 pixel" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Ogni pixel ha un colore, e il colore è rappresentato da numeri.</p>
 <p>Il modello di colore più comune è <strong>RGB</strong> (<em>Red, Green, Blue</em>): ogni pixel è definito da tre valori, uno per l'intensità di rosso, verde e blu. Con 8 bit per canale (256 livelli), un pixel richiede 24 bit (3 byte) e può assumere 256³ = 16.777.216 colori diversi.</p>
+<p><img src="../../presentazioni/img/T05_img_rgb.svg" alt="Un pixel del sole scomposto in rosso 251, verde 191, blu 36, ognuno scritto con 8 bit" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Ogni cella del sensore misura la luce dietro un filtro rosso, verde o blu. Lo schermo fa il contrario: per ogni pixel accende tre piccole luci con quelle intensità.</p>
 <ul>
 <li><strong>Risoluzione:</strong> il numero di pixel (es: 1920×1080 = circa 2 milioni di pixel = 2 megapixel).</li>
 <li><strong>Profondità di colore:</strong> il numero di bit per canale (8, 16, 32 bit).</li>
 </ul>
 <p><strong>L'intuizione fondamentale:</strong> un'immagine è una <strong>matrice di numeri</strong>. Un'immagine RGB 1920×1080 è un array tridimensionale di dimensione 1080 × 1920 × 3. Questo è esattamente il tipo di dato che NumPy gestisce in modo nativo. L'analisi di immagini è, in fondo, algebra lineare applicata.</p>
+<p>In bianco e nero basta un numero per pixel, da 0 (nero) a 255 (bianco), e l'immagine diventa una tabella di numeri. A colori le tabelle sono tre, una per canale.</p>
+<p><img src="../../presentazioni/img/T05_img_tabella.svg" alt="Un'immagine in bianco e nero di 10 per 6 pixel e la tabella dei suoi valori da 0 a 255" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <p>I formati più comuni:</p>
 <ul>
 <li><strong>BMP:</strong> non compresso. Un'immagine 1920×1080 a 24 bit occupa circa 6 MB.</li>
@@ -373,14 +414,56 @@ saluto: <span class="nb">str</span> <span class="op">=</span> <span class="st">&
 <li><strong>PNG:</strong> compressione <strong>senza perdita</strong> (<em>lossless</em>). Il file è più piccolo del BMP ma identico all'originale. Supporta la trasparenza.</li>
 </ul>
 <h3>Audio digitale</h3>
-<p>Un suono è un'onda continua. Per digitalizzarlo, lo si <strong>campiona</strong>: si misura l'ampiezza dell'onda a intervalli regolari.</p>
+<p>Il suono è aria che vibra: la pressione dell'aria cambia nel tempo. Il microfono trasforma la pressione in una <strong>tensione elettrica</strong>, cioè in una grandezza che si può misurare. Il risultato è ancora una curva continua: in ogni istante c'è un valore.</p>
+<p><img src="../../presentazioni/img/T05_audio_misura.svg" alt="Una sorgente fa vibrare l'aria, il microfono trasforma la pressione in una tensione che varia nel tempo" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Per digitalizzarlo, lo si <strong>campiona</strong>: si misura la tensione a intervalli regolari, ogni Δt secondi. Quello che succede tra due campioni si perde.</p>
+<p><img src="../../presentazioni/img/T05_audio_campiona.svg" alt="La curva della tensione misurata a intervalli regolari: 16 campioni" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>Ogni campione è ancora un numero con tante cifre. Lo si <strong>quantizza</strong>: si arrotonda al più vicino di un numero fisso di livelli, e si scrive il numero del livello in binario. Con 3 bit ci sono solo 8 livelli e l'approssimazione è grossolana; il CD usa 16 bit, cioè 65.536 livelli. La differenza tra il valore misurato e il livello scelto si chiama errore di quantizzazione.</p>
+<p><img src="../../presentazioni/img/T05_audio_quantizza.svg" alt="Quantizzazione a 3 bit: ogni campione arrotondato a uno di 8 livelli, da 000 a 111" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <p>Il <strong>teorema di Nyquist-Shannon</strong> stabilisce che per catturare fedelmente un suono, bisogna campionarlo ad almeno <strong>il doppio della sua frequenza massima</strong>. L'orecchio umano percepisce suoni fino a circa 20.000 Hz, quindi servono almeno 40.000 campioni al secondo. Il CD audio usa 44.100 Hz e 16 bit per campione — ecco perché questi numeri non sono arbitrari.</p>
 <h3>Video digitale</h3>
-<p>Un video è una sequenza di immagini (frame) accompagnata da una traccia audio. A 30 frame al secondo, un video Full HD non compresso richiederebbe circa 6 MB × 30 = 180 MB al secondo, cioè circa 650 GB per un'ora. La <strong>compressione video</strong> (codec H.264, H.265, AV1) sfrutta la ridondanza tra frame consecutivi per ridurre enormemente la dimensione.</p>
+<p>Un video è una sequenza di immagini (frame) accompagnata da una traccia audio.</p>
+<p><img src="../../presentazioni/img/T05_video.svg" alt="Quattro frame di un video: la scena con il sole che scende" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
+<p>È un campionamento nel tempo di immagini, che a loro volta sono campionate nello spazio. A 30 frame al secondo, un video Full HD non compresso richiederebbe circa 6 MB × 30 = 180 MB al secondo, cioè circa 650 GB per un'ora. La <strong>compressione video</strong> (codec H.264, H.265, AV1) sfrutta la ridondanza tra frame consecutivi per ridurre enormemente la dimensione.</p>
 <h3>Perché è rilevante per la statistica</h3>
 <p>I dati statistici moderni non sono solo tabelle di numeri. L'analisi di immagini mediche (radiografie, risonanze), i dati satellitari, l'analisi del parlato, il riconoscimento di pattern in video — tutto questo richiede che uno statistico comprenda la natura digitale di questi dati.</p>
+<p>Lo schema è sempre lo stesso, anche per i dati che userete nelle analisi:</p>
+<table>
+<thead><tr>
+<th>Dato</th>
+<th>Cosa si misura</th>
+<th>Campionamento</th>
+<th>Quantizzazione</th>
+</tr></thead><tbody>
+<tr>
+<td>Suono</td>
+<td>pressione dell'aria → tensione</td>
+<td>44.100 misure al secondo</td>
+<td>16 bit per misura</td>
+</tr>
+<tr>
+<td>Immagine</td>
+<td>luce rossa, verde, blu</td>
+<td>griglia di pixel (1920 × 1080)</td>
+<td>8 bit per colore</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>immagini nel tempo</td>
+<td>30 immagini al secondo</td>
+<td>come le immagini</td>
+</tr>
+<tr>
+<td>Temperatura</td>
+<td>sensore → gradi</td>
+<td>una misura all'ora</td>
+<td>un decimale (0,1 °C)</td>
+</tr>
+</tbody></table>
 <hr>
 <h2>Formati di dati strutturati</h2>
+<p>I formati testuali (CSV, JSON, XML) sono testo, quindi alla fine caratteri e byte come visto sopra. Cambia il modo di indicare la struttura: separatori nel CSV, parentesi graffe e quadre nel JSON, tag nell'XML. La figura mostra la stessa tabella nei tre formati, con il numero di caratteri di ciascuno.</p>
+<p><img src="../../presentazioni/img/T05_tre_formati.svg" alt="La stessa tabella di due studenti in CSV, JSON e XML: 47, 138 e 214 caratteri" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <h3>CSV (Comma-Separated Values)</h3>
 <p>Il formato più semplice e più usato in statistica: un file di testo dove ogni riga è un record e i campi sono separati da un delimitatore (tipicamente la virgola).</p>
 <pre><code>nome,cognome,voto,data_esame
@@ -388,7 +471,8 @@ Mario,Rossi,<span class="mi">28</span>,<span class="mi">2024</span><span class="
 Anna,Bianchi,<span class="mi">30</span>,<span class="mi">2024</span><span class="op">-</span><span class="mi">01</span><span class="op">-</span><span class="mi">15</span></code></pre>
 <p><strong>Vantaggi:</strong> universale, leggibile, supportato da qualsiasi software.</p>
 <p><strong>Problemi:</strong> nessun tipo di dato (tutto è testo), ambiguità con i separatori (cosa succede se un campo contiene una virgola?), nessuno standard rigido sui dettagli.</p>
-<p><strong>La trappola europea:</strong> in Italia e in molti paesi europei, il separatore decimale è la virgola (3,14 non 3.14). Per evitare conflitti con il separatore CSV, si usa il <strong>punto e virgola</strong> come separatore di campo. Quando leggete un CSV e vedete dati illeggibili, verificate sempre il separatore.</p>
+<p><strong>La trappola europea:</strong> in Italia e in molti paesi europei, il separatore decimale è la virgola (3,14 non 3.14). Per evitare conflitti con il separatore CSV, si usa il <strong>punto e virgola</strong> come separatore di campo. Il CSV non sa che 27,5 è un numero: vede solo caratteri e separatori. Con la virgola come separatore, la riga <code>Anna,27,5</code> si spezza in tre colonne. Quando leggete un CSV e vedete dati illeggibili o colonne in più, verificate sempre il separatore.</p>
+<p><img src="../../presentazioni/img/T05_trappola_csv.svg" alt="Anna,27,5 diventa tre colonne; Anna;27,5 diventa due colonne" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <h3>JSON (JavaScript Object Notation)</h3>
 <p>Formato per dati strutturati gerarchicamente, nato dal mondo JavaScript ma ormai universale. È il formato standard delle API web.</p>
 <pre><code>{
@@ -424,6 +508,8 @@ Anna,Bianchi,<span class="mi">30</span>,<span class="mi">2024</span><span class=
 <li><strong>HDF5:</strong> formato gerarchico per dati scientifici, usato in fisica, astronomia, bioinformatica.</li>
 <li><strong>Feather:</strong> formato ottimizzato per lo scambio veloce di DataFrame tra Python e R.</li>
 </ul>
+<p>Perché salvare per colonne aiuta: nelle analisi si usano spesso poche colonne di una tabella enorme. In un CSV i valori di una colonna sono sparsi in tutto il file; in Parquet sono vicini, quindi si legge solo quel pezzo. In più, valori simili vicini si comprimono meglio.</p>
+<p><img src="../../presentazioni/img/T05_righe_colonne.svg" alt="La stessa tabella salvata per righe (CSV) e per colonne (Parquet)" style="max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px;"></p>
 <hr>
 <h2>Domande di verifica</h2>
 <ol>
