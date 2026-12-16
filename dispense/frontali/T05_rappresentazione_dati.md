@@ -374,5 +374,3 @@ Per uno statistico, questa consapevolezza è particolarmente importante:
 2. **Conoscete i vostri dati.** Prima di analizzare un dataset, chiedetevi: come sono codificati i numeri? Qual è l'encoding del testo? Ci sono valori mancanti rappresentati come NaN? Ci sono conversioni implicite?
 
 3. **Scegliete il formato giusto.** CSV per la semplicità e la portabilità. Parquet per le prestazioni su grandi dataset. JSON per i dati gerarchici. Mai Excel per il lavoro scientifico serio.
-
-Nella prossima lezione faremo il grande salto dalla macchina al pensiero: parleremo di algoritmi, programmi, processi e del pensiero computazionale — il ponte tra capire il computer e dirgli cosa fare.
