@@ -797,6 +797,25 @@ def convert_python_files() -> None:
         print(f"  ✓ {out_file.relative_to(BASE)}")
 
 
+def convert_esami() -> None:
+    """Converte le soluzioni degli appelli passati (esami/<anno>/<prova>/*.py)."""
+    esami: Path = BASE / "esami"
+    if not esami.exists():
+        return
+    for py_file in sorted(esami.rglob("*.py")):
+        body: str = f'<pre><code>{highlight_python(py_file.read_text(encoding="utf-8"))}</code></pre>'
+        anno: str = py_file.parent.parent.name
+        prova: str = py_file.parent.name.split("_", 1)[1].replace("_", " ").capitalize()
+        title: str = f"{prova} {anno} · {py_file.stem.replace('_', ' ')}"
+        nav: dict[str, str] = {"Home": "../../../index.html#esami", "Traccia": "traccia.pdf"}
+        for sibling in sorted(py_file.parent.glob("*.py")):
+            if sibling != py_file:
+                nav[sibling.stem.replace("_", " ").capitalize()] = f"{sibling.stem}.html"
+        out_file: Path = py_file.with_suffix(".html")
+        out_file.write_text(make_html_page(title, body, nav, download_link=py_file.name), encoding="utf-8")
+        print(f"  ✓ {out_file.relative_to(BASE)}")
+
+
 # ─── Conversione documenti root ───
 
 def convert_root_docs() -> None:
@@ -1036,6 +1055,7 @@ def main() -> None:
 
     print("\n🐍 Conversione file Python → HTML...")
     convert_python_files()
+    convert_esami()
 
     print("\n📋 Conversione documenti root → HTML...")
     convert_root_docs()
